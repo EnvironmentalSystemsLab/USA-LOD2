@@ -1,6 +1,6 @@
 USA-LOD2
 
-USA-LOD2 Noncommercial License 1.0
+USA-LOD2 Noncommercial License 1.1
 Copyright (c) 2026 ESL (Environmental Systems Lab)
 
 1. Scope
@@ -48,7 +48,22 @@ and using them to generate synthetic training examples. This condition
 applies to commercial and noncommercial training, including research.
 A commercial license does not by itself authorize AI training.
 
-5. Reservation, termination and disclaimer
+5. Research citation
+
+If you use the Materials for research, cite the USA-LOD2 methods paper
+in each publication, preprint, thesis, report or presentation that reports
+results based on the Materials. Use the paper reference listed at
+https://es.aap.cornell.edu/USA-LOD2/citation.txt at the time you submit
+or first share the work, whichever comes first. If a paper reference is
+not yet listed or the page is unavailable, cite the USA-LOD2 dataset
+using the accompanying citation and identify the version or date used.
+No retroactive changes to submitted or shared work are required.
+
+This condition applies only to research relying on this license. It does
+not add conditions to the ODbL or other independent permissions. Citation
+does not authorize commercial use or AI training.
+
+6. Reservation, termination and disclaimer
 
 ESL reserves all rights it has not expressly granted. No trademark rights
 or endorsement are granted. Your permissions under this license end

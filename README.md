@@ -5,6 +5,14 @@ USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equiva
 
 **Use terms** — The [USA-LOD2 Noncommercial License](LICENSE) permits noncommercial use of original ESL materials. Commercial use requires a [separate written license](mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license). **AI and machine learning training are prohibited**, including for research. [Data and third-party exceptions](#sources-and-licenses) apply.
 
+## Research citation
+
+Research that relies on the [USA-LOD2 project license, section 5](LICENSE) must cite the methods paper. Until its reference appears in the [citation instructions](https://es.aap.cornell.edu/USA-LOD2/citation.txt), cite the dataset and identify the version or date used.
+
+> Environmental Systems Lab, Cornell University (2026). *USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles* (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
+
+[Download citation metadata](CITATION.cff). For ODbL material this citation is a request for scholarly credit. Follow the [terms for each layer](licenses/data-notice.txt) and credit separate sources such as Ithaca3d.
+
 ## Explore locally
 
 Use Node.js 24 and Python 3.9 or newer.

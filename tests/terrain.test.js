@@ -44,7 +44,10 @@ test("downloads preserve exactly the requested compressed layers", async () => {
   for (const selection of [layers, ["buildings", "terrain"], ["terrain"]]) {
     const [name, blob] = await tileFile(tile, selection);
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    if (selection.length > 1) assert.ok(Buffer.from(bytes).includes("USA-LOD2/data-notice.txt"));
+    if (selection.length > 1) {
+      assert.ok(Buffer.from(bytes).includes("USA-LOD2/data-notice.txt"));
+      assert.ok(Buffer.from(bytes).includes("USA-LOD2/citation.txt"));
+    }
     const files = selection.length === 1 ? { [name]: bytes } : unzipSync(bytes);
     assert.equal(Object.keys(files).length, selection.length);
     for (const layer of selection) {

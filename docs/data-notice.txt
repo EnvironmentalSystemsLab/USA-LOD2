@@ -4,10 +4,13 @@ Check the source of each layer. Bundling files in a ZIP does not change
 their individual terms.
 
 USA-LOD2 original material
-The USA-LOD2 Noncommercial License 1.0 covers original ESL contributions,
+The USA-LOD2 Noncommercial License 1.1 covers original ESL contributions,
 including any independently protected rights ESL controls in the standalone
 terrain compilation. Commercial use requires a separate written license.
 AI and machine learning training are prohibited, including for research.
+Research outputs relying on this license must cite the methods paper
+or, pending a paper reference, the dataset. See section 5 and
+https://es.aap.cornell.edu/USA-LOD2/citation.txt
 These conditions do not restrict source facts, public domain data, separately
 licensed databases or rights granted independently.
 https://es.aap.cornell.edu/USA-LOD2/license.txt
