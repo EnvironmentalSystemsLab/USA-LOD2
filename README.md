@@ -14,6 +14,11 @@ npm run dev
 
 Open [the local explorer](http://127.0.0.1:5173/). Search by county name, state, or GEOID. Links like `#county=36109` open the corresponding county. The build also writes a machine-readable `catalog.json` in the website root.
 
+### Explore Ithaca in 3D
+
+Select Tompkins County, choose **Explore 3D tiles**, then select a 500 m cell or use the tile list.
+The explorer loads the selected building tile on demand and keeps the original building and vegetation downloads on the [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/) host. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution; the separate USA-LOD2 sample ZIP remains covered by the license in the Tompkins County manifest.
+
 ## Repository layout
 
 ```text

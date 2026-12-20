@@ -1,0 +1,60 @@
+import proj4 from "proj4";
+
+const utm18N = "+proj=utm +zone=18 +ellps=GRS80 +units=m +no_defs";
+const toWgs84 = proj4(utm18N, "EPSG:4326");
+const filePattern = /^(buildings|vegetation)\/(-?\d+)_(-?\d+)\.city\.jsonl\.gz$/;
+
+export async function loadCityTiles(source, signal) {
+  const response = await fetch(source.catalogue, { signal });
+  if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+  const data = await response.json();
+  const epsg = data.dataset?.expectedEpsg;
+  const size = data.dataset?.tileSize;
+  if (epsg !== 6347 || !Number.isFinite(size) || size <= 0 || !Array.isArray(data.tiles)) {
+    throw new Error("Unsupported city tile catalogue");
+  }
+
+  const cells = new Map();
+  for (const asset of data.tiles) {
+    const file = filePattern.exec(asset.file);
+    if (!file || file[1] !== asset.layer || asset.east !== Number(file[2]) || asset.north !== Number(file[3])
+        || !Number.isSafeInteger(asset.count) || asset.count < 0) continue;
+    const id = `${file[2]}_${file[3]}`;
+    const cell = cells.get(id) ?? { id, east: asset.east, north: asset.north, size, epsg };
+    cell[asset.layer] = { url: new URL(asset.file, source.catalogue).href, count: asset.count };
+    cells.set(id, cell);
+  }
+
+  const tiles = [...cells.values()].filter((cell) => cell.buildings?.count).map((cell) => {
+    const { east, north } = cell;
+    const ring = [[east, north], [east + size, north], [east + size, north + size],
+      [east, north + size], [east, north]].map((point) => toWgs84.forward(point));
+    return { ...cell, feature: { type: "Feature", geometry: {
+      type: "Polygon", coordinates: [ring],
+    } } };
+  });
+  if (!tiles.length) throw new Error("No building tiles are listed");
+  return tiles.sort((a, b) => b.buildings.count - a.buildings.count || a.id.localeCompare(b.id));
+}
+
+export async function loadBuildingTile(tile, signal) {
+  const response = await fetch(tile.buildings.url, { signal });
+  if (!response.ok) throw new Error(`Building tile request failed (${response.status})`);
+  const blob = await response.blob();
+  const magic = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+  const text = magic[0] === 31 && magic[1] === 139
+    ? await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).text()
+    : await blob.text();
+  const [first, ...lines] = text.trim().split("\n");
+  const header = JSON.parse(first);
+  const transform = header.transform;
+  if (header.type !== "CityJSON" || !header.metadata?.referenceSystem?.endsWith(`/${tile.epsg}`)
+      || ![transform?.scale, transform?.translate].every((values) =>
+        Array.isArray(values) && values.length === 3 && values.every(Number.isFinite))) {
+    throw new Error("Unexpected CityJSON tile header");
+  }
+  const features = lines.filter((line) => line.trim()).map((line) => JSON.parse(line));
+  if (!features.length || features.some((feature) => feature.type !== "CityJSONFeature"
+      || !feature.CityObjects || !Array.isArray(feature.vertices))) throw new Error("Invalid building tile");
+  return { header, features };
+}

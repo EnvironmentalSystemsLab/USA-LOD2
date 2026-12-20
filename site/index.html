@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore public LiDAR-derived LoD2 building model coverage across U.S. counties and county equivalents.">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#ffffff">
   <title>Open LoD2 US · Coverage Explorer</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./explorer.js"></script>
@@ -12,24 +12,25 @@
 <body>
   <header class="masthead">
     <div class="container header-inner">
-      <a class="brand" href="./" aria-label="Open LoD2 US home"><span class="brand-mark" aria-hidden="true">⌂</span> Open LoD2 <span class="brand-country">US</span></a>
+      <a class="brand" href="https://es.aap.cornell.edu/"><img src="./assets/eslab-logo.svg" width="180" height="36" alt="Environmental Systems Lab"></a>
       <nav aria-label="Primary">
-        <a href="#explorer">Coverage explorer</a>
+        <a class="lab-nav" href="https://es.aap.cornell.edu/research/">Research</a>
+        <a class="section-nav" href="#explorer">Coverage explorer</a>
         <a href="./catalog.json">Catalog JSON <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="container">
-    <section class="intro">
-      <div>
-        <h1>U.S. building coverage</h1>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">U.S. building coverage</h1>
+      <div class="intro-body">
         <p>Find LiDAR-derived LoD2 building models by county and see where reconstruction is underway.</p>
+        <dl class="stats" aria-label="Catalog totals">
+          <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
+          <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
+          <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
+        </dl>
       </div>
-      <dl class="stats" aria-label="Catalog totals">
-        <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
-        <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
-        <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
-      </dl>
     </section>
     <p id="load-status" role="status">Loading the coverage catalog…</p>
     <section id="explorer" class="explorer" aria-label="Coverage explorer" hidden>
@@ -37,6 +38,7 @@
         <div class="map-head">
           <div><h2 id="map-title">United States</h2><p id="map-description">Select a county to see its coverage.</p></div>
           <div class="map-actions">
+            <button type="button" id="explore-city" class="primary-action" hidden>Explore 3D tiles</button>
             <button type="button" id="focus" hidden>Focus county</button>
             <button type="button" id="reset">U.S. overview</button>
           </div>
@@ -46,15 +48,37 @@
           <span id="tooltip" class="tooltip" hidden></span>
         </div>
         <div class="map-footer">
-          <ul class="legend" aria-label="Coverage status legend">
+          <ul id="coverage-legend" class="legend" aria-label="Coverage status legend">
             <li><i class="swatch available"></i> Available</li>
             <li><i class="swatch partial"></i> Partial</li>
             <li><i class="swatch sample"></i> Sample</li>
             <li><i class="swatch processing"></i> Processing</li>
             <li><i class="swatch untracked"></i> Untracked</li>
           </ul>
-          <span>2025 Census boundaries</span>
+          <span id="map-note">2025 Census boundaries</span>
         </div>
+        <section id="city-panel" class="city-panel" aria-labelledby="city-title" hidden>
+          <div class="city-header">
+            <div><h2 id="city-title">Ithaca 3D tiles</h2><p>Select a 500 m tile on the map or in the list.</p></div>
+            <a id="city-source">Open the full Ithaca3d viewer</a>
+          </div>
+          <div id="city-controls" class="city-controls" hidden>
+            <label>City tile<select id="city-tile"></select></label>
+            <div id="tile-links" class="tile-links"></div>
+          </div>
+          <p id="city-status" role="status"></p>
+          <div id="viewer-layout" class="viewer-layout" hidden>
+            <div id="viewer-stage" class="viewer-stage"></div>
+            <div class="building-panel">
+              <label>Building<select id="city-building"></select></label>
+              <div id="building-detail" aria-live="polite"></div>
+              <div class="viewer-actions">
+                <button type="button" id="viewer-reset">Reset view</button>
+                <button type="button" id="viewer-plan">Plan view</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
       <aside class="sidebar" aria-label="County directory and details">
         <div class="directory">
@@ -76,6 +100,6 @@
       <p>Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
     </details>
   </main>
-  <footer class="footer"><div class="container">Open LoD2 US <span>U.S. building model catalog</span></div></footer>
+  <footer class="footer"><div class="container">Open LoD2 US <span><a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a></span></div></footer>
 </body>
 </html>

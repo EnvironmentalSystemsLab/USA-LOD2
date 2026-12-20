@@ -57,6 +57,14 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         }
       }
     }
+    if (entry.viewer) {
+      const viewer = new URL(entry.viewer.url);
+      const catalogue = new URL(entry.viewer.catalogue);
+      assert(typeof entry.viewer.name === "string" && entry.viewer.name && viewer.protocol === "https:"
+        && !viewer.username && !viewer.password && !viewer.search && !viewer.hash
+        && viewer.href.endsWith("/") && catalogue.href === new URL("catalogue.json", viewer).href,
+      `Invalid 3D catalogue in ${path}`);
+    }
     if (entry.coverageFile !== undefined) {
       assert(entry.coverageFile === "coverage.geojson", `Invalid coverage path in ${path}`);
     }
@@ -71,7 +79,7 @@ assert(new Set(entries.map(({ geoid }) => geoid)).size === entries.length, "Dupl
 const output = process.argv.includes("--pages") ? "docs" : "dist";
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
-for (const name of ["index.html", "styles.css", "geo", "samples"]) {
+for (const name of ["index.html", "styles.css", "assets", "geo", "samples"]) {
   const path = join("site", name);
   if (await stat(path).catch((error) => { if (error.code !== "ENOENT") throw error; })) {
     await cp(path, join(output, name), { recursive: true });
@@ -81,11 +89,16 @@ await cp("catalog", join(output, "catalog"), { recursive: true });
 await writeFile(join(output, ".nojekyll"), "");
 await cp("licenses/data-notice.txt", join(output, "data-notice.txt"));
 const softwareLicenses = [["USA-LOD2", "LICENSE"],
-  ...["d3-geo", "d3-array", "internmap"].map((name) => [name, join("node_modules", name, "LICENSE")])];
+  ...["d3-geo", "d3-array", "internmap", "three"].map((name) => [name, join("node_modules", name, "LICENSE")]),
+  ["Proj4js", "node_modules/proj4/LICENSE.md"],
+  ["wkt-parser", "node_modules/wkt-parser/LICENSE.md"],
+  ["mgrs", "node_modules/mgrs/license.md"],
+  ["Open Sans", "site/assets/open-sans-OFL.txt"],
+  ["Roboto Condensed", "site/assets/roboto-condensed-OFL.txt"]];
 const notices = await Promise.all(softwareLicenses.map(async ([name, path]) =>
   `${name}\n\n${(await readFile(path, "utf8")).trim()}`));
-await writeFile(join(output, "software-notices.txt"), notices.join("\n\n---\n\n") + "\n");
+await writeFile(join(output, "software-notices.txt"), notices.join("\n\n---\n\n").replace(/[ \t]+$/gm, "") + "\n");
 await writeFile(join(output, "catalog.json"), JSON.stringify({ schemaVersion: 1, entries }) + "\n");
 await build({ entryPoints: ["site/explorer.js"], bundle: true, format: "esm", minify: true,
-  outfile: join(output, "explorer.js"), legalComments: "linked" });
+  outdir: output, splitting: true, chunkNames: "assets/[name]-[hash]", legalComments: "linked" });
 console.log(`Built ${allCounties.size} county equivalents, ${allStates.size} jurisdictions, and ${entries.length} catalog entries.`);

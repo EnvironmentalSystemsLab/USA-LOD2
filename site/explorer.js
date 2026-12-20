@@ -4,8 +4,11 @@ const $ = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat("en-US");
 const labels = { available: "Available", partial: "Partial", sample: "Sample",
   processing: "Processing", untracked: "Untracked" };
-const colors = { available: "#166852", partial: "#3877a0", sample: "#6945a7",
-  processing: "#a45b18", untracked: "#d8e2d9" };
+const theme = getComputedStyle(document.documentElement);
+const color = (name) => theme.getPropertyValue(`--${name}`).trim();
+const colors = Object.fromEntries(
+  ["available", "partial", "sample", "processing", "untracked"].map((status) => [status, color(status)]),
+);
 const canvas = $("map");
 const ctx = canvas.getContext("2d");
 const region = $("state");
@@ -77,6 +80,12 @@ async function start() {
   const scopeStates = (state) => !region.value || state.id === region.value;
   let selected = counties.find((county) => statusOf(county) === "sample") ?? counties.find((county) => entries.has(county.id));
   let focused = false;
+  let city = null;
+  let cityRequest;
+  let tileRequest;
+  let preview;
+  let tileShapes = [];
+  let hoveredTile;
   let mapShapes = [];
   let markers = [];
   let hovered = null;
@@ -96,9 +105,106 @@ async function start() {
   $("load-status").hidden = true;
   $("explorer").hidden = false;
 
+  function disposePreview() {
+    preview?.dispose();
+    preview = null;
+    $("viewer-layout").hidden = true;
+  }
+
+  function closeCity() {
+    cityRequest?.abort();
+    tileRequest?.abort();
+    cityRequest = tileRequest = undefined;
+    disposePreview();
+    city = null;
+    tileShapes = [];
+    hoveredTile = undefined;
+    $("city-panel").hidden = true;
+    $("city-controls").hidden = true;
+    $("tooltip").hidden = true;
+    canvas.style.cursor = "";
+  }
+
+  async function exploreCity(requestedTile, updateHash = true) {
+    const source = entries.get(selected?.id)?.viewer;
+    if (!source) return;
+    closeCity();
+    focused = false;
+    const request = new AbortController();
+    cityRequest = request;
+    $("city-panel").hidden = false;
+    $("city-title").textContent = source.name + " tiles";
+    $("city-source").href = source.url;
+    $("city-status").textContent = "Loading the published tile catalogue…";
+    drawMap();
+    try {
+      const tilesModule = await import("./city-tiles.js");
+      const tiles = await tilesModule.loadCityTiles(source, request.signal);
+      if (request.signal.aborted) return;
+      city = { tiles, source, tilesModule, active: null };
+      const picker = $("city-tile");
+      picker.replaceChildren(...tiles.map((tile) =>
+        new Option(`${tile.id.replace("_", ", ")} · ${format(tile.buildings.count)} buildings`, tile.id)));
+      $("city-controls").hidden = false;
+      const tile = tiles.find((item) => item.id === requestedTile) ?? tiles[0];
+      await chooseTile(tile, { updateHash });
+    } catch (error) {
+      if (!request.signal.aborted) {
+        $("city-status").textContent = "The tile catalogue is unavailable. Try the full Ithaca3d viewer.";
+        console.error(error);
+      }
+    } finally {
+      if (cityRequest === request) cityRequest = undefined;
+    }
+  }
+
+  async function chooseTile(tile, { updateHash = true, scroll = false } = {}) {
+    if (!city || !tile) return;
+    if (city.active?.id === tile.id && (tileRequest || preview)) {
+      if (scroll) $("city-panel").scrollIntoView({ block: "nearest" });
+      return;
+    }
+    tileRequest?.abort();
+    disposePreview();
+    const request = new AbortController();
+    tileRequest = request;
+    city.active = tile;
+    $("city-tile").value = tile.id;
+    const downloads = [link("Download building tile", tile.buildings.url)];
+    if (tile.vegetation) downloads.push(link("Download vegetation tile", tile.vegetation.url));
+    for (const download of downloads) download.setAttribute("download", "");
+    $("tile-links").replaceChildren(...downloads);
+    $("city-status").textContent = `Loading ${format(tile.buildings.count)} buildings…`;
+    drawMap();
+    if (updateHash) history.replaceState(null, "", `#county=${selected.id}&tile=${tile.id}`);
+    if (scroll) $("city-panel").scrollIntoView({ block: "nearest" });
+
+    try {
+      const [{ previewTile }, models] = await Promise.all([
+        import("./city-viewer.js"), city.tilesModule.loadBuildingTile(tile, request.signal),
+      ]);
+      if (request.signal.aborted) return;
+      $("viewer-layout").hidden = false;
+      preview = previewTile({
+        host: $("viewer-stage"), picker: $("city-building"), detail: $("building-detail"),
+        reset: $("viewer-reset"), plan: $("viewer-plan"),
+      }, models, tile);
+      $("city-status").textContent = `${format(preview.count)} buildings · Drag to orbit · Scroll to zoom`;
+    } catch (error) {
+      if (!request.signal.aborted) {
+        $("viewer-layout").hidden = true;
+        $("city-status").textContent = "The 3D preview is unavailable. Download this tile or open it in the full Ithaca3d viewer.";
+        console.error(error);
+      }
+    } finally {
+      if (tileRequest === request) tileRequest = undefined;
+    }
+  }
+
   function details() {
     const panel = $("details");
     panel.replaceChildren();
+    $("explore-city").hidden = !entries.get(selected?.id)?.viewer;
     if (!selected) {
       panel.append(elem("p", "Choose a county to see sources, progress, and downloads."));
       return;
@@ -169,30 +275,38 @@ async function start() {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, mapWidth, mapHeight);
     ctx.lineJoin = "round";
+    for (const { tile, path } of tileShapes) {
+      const active = tile.id === city?.active?.id;
+      ctx.fillStyle = color(active ? "blue-border" : "untracked");
+      ctx.fill(path);
+      ctx.strokeStyle = color(active || tile.id === hoveredTile ? "map-selection" : "state-line");
+      ctx.lineWidth = active ? 2 : 1;
+      ctx.stroke(path);
+    }
     for (const shape of mapShapes) {
       ctx.fillStyle = colors[shape.status];
       ctx.globalAlpha = shape.status === "untracked" ? 1 : .79;
       ctx.fill(shape.path);
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = "#f4f8f3";
+      ctx.strokeStyle = color("county-line");
       ctx.lineWidth = .55;
       ctx.stroke(shape.path);
     }
     for (const path of outline) {
       ctx.lineWidth = .9;
-      ctx.strokeStyle = "#8ea99a";
+      ctx.strokeStyle = color("state-line");
       ctx.stroke(path);
     }
     for (const path of extent) {
-      ctx.fillStyle = "#e9c5fd";
-      ctx.strokeStyle = "#4d287e";
+      ctx.fillStyle = color("sample-extent");
+      ctx.strokeStyle = color("sample");
       ctx.lineWidth = 1.8;
       ctx.fill(path);
       ctx.stroke(path);
     }
     for (const shape of mapShapes) {
       if (shape.county.id !== selected?.id && shape.county.id !== hovered?.id) continue;
-      ctx.strokeStyle = "#172f27";
+      ctx.strokeStyle = color("map-selection");
       ctx.lineWidth = 1.7;
       ctx.stroke(shape.path);
     }
@@ -218,6 +332,26 @@ async function start() {
     canvas.height = Math.round(mapHeight * ratio);
     const padding = Math.min(36, mapWidth * .065);
     const fit = [[padding, padding], [mapWidth - padding, mapHeight - padding]];
+    canvas.setAttribute("aria-label", city
+      ? "Ithaca3d building tile map. Use the tile list for keyboard selection."
+      : "Coverage map. Use the county list for keyboard selection.");
+    $("coverage-legend").hidden = !!city;
+    $("map-note").textContent = city ? "Ithaca3d building tiles · 500 m grid" : "2025 Census boundaries";
+    tileShapes = [];
+    if (city) {
+      const tiles = city.tiles.map((tile) => ({ tile, feature: rewind(tile.feature) }));
+      const projection = geoMercator().fitExtent(fit, collection(tiles.map(({ feature }) => feature)));
+      const path = geoPath(projection);
+      tileShapes = tiles.map(({ tile, feature }) => ({
+        tile, path: new Path2D(path(feature)), bounds: path.bounds(feature),
+      }));
+      mapShapes = [];
+      outline = extent = markers = [];
+      $("map-title").textContent = city.source.name + " · building coverage";
+      $("map-description").textContent = "Select a tile to view or download its buildings.";
+      draw();
+      return;
+    }
     const selectedEntry = entries.get(selected?.id);
     const regions = states.filter(scopeStates);
     const nationwide = !region.value && !focused;
@@ -247,7 +381,8 @@ async function start() {
   }
 
   function select(county, { updateHash = true, reveal = false } = {}) {
-    const previousFocus = focused;
+    const previousFocus = focused || !!city || !!cityRequest;
+    closeCity();
     const showTerritory = !region.value && Number(county.id.slice(0, 2)) >= 60;
     if (showTerritory) region.value = county.id.slice(0, 2);
     selected = county;
@@ -269,39 +404,59 @@ async function start() {
     const rect = canvas.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    const marker = !focused && markers.find(({ center }) => Math.hypot(center[0] - x, center[1] - y) <= 8);
-    if (marker) return marker.county;
+    const marker = !city && !focused && markers.find(({ center }) => Math.hypot(center[0] - x, center[1] - y) <= 8);
+    if (marker) return marker;
     ctx.save();
     ctx.resetTransform();
-    const shape = mapShapes.find(({ bounds: [[x0, y0], [x1, y1]], path }) =>
+    const shape = (city ? tileShapes : mapShapes).find(({ bounds: [[x0, y0], [x1, y1]], path }) =>
       x >= x0 && x <= x1 && y >= y0 && y <= y1 && ctx.isPointInPath(path, x, y));
     ctx.restore();
-    return shape?.county;
+    return shape;
   }
 
   canvas.addEventListener("pointermove", (event) => {
-    const county = locate(event);
+    const hit = locate(event);
+    const county = hit?.county;
+    const tile = hit?.tile;
     const tooltip = $("tooltip");
-    tooltip.hidden = !county;
-    if (county) {
-      tooltip.textContent = `${county.properties.name} · ${labels[statusOf(county)]}`;
+    tooltip.hidden = !hit;
+    if (hit) {
+      tooltip.textContent = tile ? `${tile.id.replace("_", ", ")} · ${format(tile.buildings.count)} buildings`
+        : `${county.properties.name} · ${labels[statusOf(county)]}`;
       const rect = canvas.getBoundingClientRect();
       tooltip.style.left = `${Math.max(3, Math.min(event.clientX - rect.left + 12, mapWidth - tooltip.offsetWidth - 5))}px`;
       tooltip.style.top = `${Math.min(event.clientY - rect.top + 13, mapHeight - tooltip.offsetHeight - 4)}px`;
     }
-    canvas.style.cursor = county ? "pointer" : "";
-    if (county?.id !== hovered?.id) { hovered = county; draw(); }
+    canvas.style.cursor = hit ? "pointer" : "";
+    if (county?.id !== hovered?.id || tile?.id !== hoveredTile) {
+      hovered = county;
+      hoveredTile = tile?.id;
+      draw();
+    }
   });
   canvas.addEventListener("pointerleave", () => {
     $("tooltip").hidden = true;
     hovered = null;
+    hoveredTile = undefined;
     draw();
   });
   canvas.addEventListener("click", (event) => {
-    const county = locate(event);
-    if (county) select(county, { reveal: true });
+    const hit = locate(event);
+    if (hit?.tile) chooseTile(hit.tile, { scroll: true });
+    else if (hit?.county) select(hit.county, { reveal: true });
   });
+  $("city-tile").addEventListener("change", (event) => {
+    if (city) chooseTile(city.tiles.find((tile) => tile.id === event.target.value));
+  });
+  $("explore-city").addEventListener("click", () => exploreCity());
+  function clearTileLink() {
+    if (selected && new URLSearchParams(location.hash.slice(1)).has("tile")) {
+      history.replaceState(null, "", `#county=${selected.id}`);
+    }
+  }
   region.addEventListener("change", () => {
+    closeCity();
+    clearTileLink();
     focused = false;
     if (selected && !scoped(selected)) {
       selected = null;
@@ -322,22 +477,28 @@ async function start() {
   });
   $("focus").addEventListener("click", () => {
     if (!selected) return;
+    closeCity();
+    clearTileLink();
     focused = true;
     hovered = null;
     drawMap();
   });
   $("reset").addEventListener("click", () => {
+    closeCity();
+    clearTileLink();
     region.value = "";
     focused = false;
     listing();
     drawMap();
   });
   function deepLink() {
-    const match = /^#county=(\d{5})$/.exec(location.hash);
-    const county = match && byId.get(match[1]);
+    const params = new URLSearchParams(location.hash.slice(1));
+    const county = byId.get(params.get("county"));
     if (county) {
       if (Number(county.id.slice(0, 2)) >= 60) region.value = county.id.slice(0, 2);
       select(county, { updateHash: false, reveal: true });
+      const tile = params.get("tile");
+      if (tile) exploreCity(tile, false);
     }
   }
   window.addEventListener("hashchange", deepLink);

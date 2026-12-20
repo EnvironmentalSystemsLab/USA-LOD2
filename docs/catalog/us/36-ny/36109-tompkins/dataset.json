@@ -59,5 +59,10 @@
   "sample": {
     "fitted": 40,
     "inferred": 15
+  },
+  "viewer": {
+    "name": "Ithaca3d",
+    "url": "https://es.aap.cornell.edu/Ithaca3d/",
+    "catalogue": "https://es.aap.cornell.edu/Ithaca3d/catalogue.json"
   }
 }
