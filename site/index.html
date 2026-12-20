@@ -70,6 +70,15 @@
             <section class="building-panel floating" id="custom-panel" hidden>
               <div class="detail-head"><strong>Customize view</strong>
                 <button id="close-custom" aria-label="Close customization">✕</button></div>
+              <div id="sun-controls">
+                <label class="toggle"><input type="checkbox" id="show-shadows" checked> Show shadows</label>
+                <div class="sun-fields">
+                  <label>Date<input type="date" id="sun-date" min="1900-01-01" max="2100-12-31"></label>
+                  <label>Local time<input type="time" id="sun-time" value="16:00" step="60"></label>
+                </div>
+                <input type="range" id="sun-slider" aria-label="Local time of day" min="0" max="1439" step="1" value="960">
+                <p id="sun-status" aria-live="polite"></p>
+              </div>
               <label class="toggle"><input type="checkbox" id="mesh-wires"> Building mesh wires</label>
               <div id="tree-toggle" hidden>
                 <label class="toggle"><input type="checkbox" id="show-trees" checked> Show trees</label>

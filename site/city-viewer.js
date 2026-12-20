@@ -1,3 +1,4 @@
+import { localSun } from "./sun.js";
 import { roofConfidence } from "./roof-fit.js";
 import { interpolateTurbo } from "d3-scale-chromatic";
 import {
@@ -290,7 +291,7 @@ function buildingLines(group, wires) {
   return lines;
 }
 
-export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick, display }, data, tile, forest) {
+export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick, display, sunStatus }, data, tile, forest) {
   const { header } = data;
   const origin = [tile.east + tile.size / 2, tile.north + tile.size / 2,
     header.metadata.geographicalExtent?.[2] ?? 0];
@@ -346,7 +347,30 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   scene.add(outlines);
   const confidenceCounts = { high: 0, medium: 0, low: 0 };
   for (const mesh of group.children) confidenceCounts[mesh.userData.confidence]++;
-  function customize({ trees, transparency, meshWires }) {
+  const positionAt = localSun(tile.location);
+  let previousSun;
+  function updateSun(date, time, shadows) {
+    const key = date + time + shadows;
+    if (previousSun === key) return;
+    previousSun = key;
+    const sun = positionAt(date, time);
+    const daylight = sun && sun.elevation > 0;
+    const cast = Boolean(shadows && daylight);
+    if (daylight) {
+      sunlight.position.copy(center).addScaledVector(new Vector3(...sun.direction), span * 1.6);
+    }
+    sunlight.visible = Boolean(daylight);
+    sunlight.castShadow = cast;
+    ground.visible = cast;
+    renderer.shadowMap.enabled = cast;
+    renderer.shadowMap.needsUpdate = cast;
+    sunStatus.textContent = !sun ? "Clock change · Choose another local time"
+      : time + " " + sun.zone + " · " + (daylight
+        ? "Sun elevation " + sun.elevation.toFixed(1) + "°"
+        : "Sun below horizon · No shadows");
+  }
+  function customize({ trees, transparency, meshWires, shadows, date, time }) {
+    updateSun(date, time, shadows);
     if (meshWires && !wires) {
       wires = buildingLines(group, true);
       scene.add(wires);
@@ -373,11 +397,9 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
       mat.opacity = 1 - transparency / 100;
     }
   }
-  customize(display);
   const sunlight = new DirectionalLight("#fff", 2.24);
-  sunlight.position.copy(center).addScaledVector(new Vector3(-1, 1.25, .48), span);
   sunlight.target.position.copy(center);
-  sunlight.castShadow = true;
+  customize(display);
   const edge = span * .53;
   Object.assign(sunlight.shadow.camera, {
     left: -edge, right: edge, top: edge, bottom: -edge, near: .1, far: span * 3,

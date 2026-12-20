@@ -169,15 +169,35 @@ async function start() {
   $("close-inspector").addEventListener("click", () => inspector(false));
   $("customize").addEventListener("click", () => customization($("custom-panel").hidden));
   $("close-custom").addEventListener("click", () => customization(false));
+  const date = $("sun-date");
+  const time = $("sun-time");
+  const slider = $("sun-slider");
+  date.value = new Date().getUTCFullYear() + "-06-21";
+  let sunDate = date.value;
+  let sunTime = time.value;
+  function syncTime() {
+    slider.value = time.valueAsNumber / 60000;
+    slider.setAttribute("aria-valuetext", time.value);
+  }
+  syncTime();
   const settings = () => ({
+    shadows: $("show-shadows").checked, date: sunDate, time: sunTime,
     trees: $("show-trees").checked, transparency: $("transparency").valueAsNumber, meshWires: $("mesh-wires").checked,
   });
-  function customize() {
+  function customize(event) {
+    if (event.target === slider) time.valueAsNumber = slider.valueAsNumber * 60000;
+    if (date.value && date.validity.valid) sunDate = date.value;
+    if (time.value && time.validity.valid) {
+      sunTime = time.value;
+      syncTime();
+    }
     const display = settings();
     $("alpha").value = display.transparency + "%";
     $("transparency").disabled = !display.trees;
     preview?.customize(display);
   }
+  date.addEventListener("blur", () => { date.value = sunDate; });
+  time.addEventListener("blur", () => { time.value = sunTime; });
   $("custom-panel").addEventListener("input", customize);
   $("confidence-summary").addEventListener("click", () => {
     $("mode").value = $("mode").value === "confidence" ? "massing" : "confidence";
@@ -363,7 +383,7 @@ async function start() {
       preview = previewTile({
         host: $("viewer-stage"), picker: $("city-building"), detail: $("building-detail"),
         reset: $("viewer-reset"), plan: $("viewer-plan"), scale: $("scale"),
-        mode: $("mode").value, display: settings(), onPick(active) {
+        mode: $("mode").value, display: settings(), sunStatus: $("sun-status"), onPick(active) {
           $("selection-key").hidden = !active;
           inspector(active);
         },

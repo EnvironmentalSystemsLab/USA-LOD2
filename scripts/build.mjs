@@ -58,7 +58,9 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
       }
     }
     if (entry.viewer) {
-      const { city, center, basemap } = entry.viewer;
+      const { city, center, basemap, timeZone } = entry.viewer;
+      assert(typeof timeZone === "string" && timeZone.length, `Missing viewer time zone in ${path}`);
+      new Intl.DateTimeFormat("en-US", { timeZone });
       assert(city && center?.length === 2 && center.every(Number.isFinite), `Missing city or map center in ${path}`);
       if (basemap) {
         assert(/^geo\/[a-z0-9-]+\.json$/.test(basemap), `Invalid basemap in ${path}`);
@@ -97,7 +99,7 @@ await cp("catalog", join(output, "catalog"), { recursive: true });
 await writeFile(join(output, ".nojekyll"), "");
 await cp("licenses/data-notice.txt", join(output, "data-notice.txt"));
 const softwareLicenses = [["USA-LOD2", "LICENSE"],
-  ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "internmap", "three"].map((name) => [name, join("node_modules", name, "LICENSE")]),
+  ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "internmap", "three", "suncalc"].map((name) => [name, join("node_modules", name, "LICENSE")]),
   ["Proj4js", "node_modules/proj4/LICENSE.md"],
   ["wkt-parser", "node_modules/wkt-parser/LICENSE.md"],
   ["mgrs", "node_modules/mgrs/license.md"],

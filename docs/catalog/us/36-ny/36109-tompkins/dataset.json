@@ -64,6 +64,7 @@
     "name": "Ithaca3d",
     "location": "Ithaca, NY",
     "city": "Ithaca",
+    "timeZone": "America/New_York",
     "center": [-76.4966, 42.4396],
     "basemap": "geo/ithaca.json",
     "featuredTile": "376500_4699500",

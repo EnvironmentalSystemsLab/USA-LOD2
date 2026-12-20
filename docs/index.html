@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#ffffff">
   <title>USA LoD2 · Building explorer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23007aff' d='M12 1L23 7V17L12 23L1 17V7Z'/%3E%3Cpath stroke='white' stroke-width='1.5' fill='none' d='M1 7L12 13L23 7M12 13V23'/%3E%3C/svg%3E">
-  <link id="catalog-data" rel="preload" href="./catalog.json?v=229e7c75a873" as="fetch" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=3bd6aeebf8a7">
-  <script type="module" src="./explorer-T6EODTBS.js"></script>
+  <link id="catalog-data" rel="preload" href="./catalog.json?v=2be27aedf895" as="fetch" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=8c5fc5dd81ae">
+  <script type="module" src="./explorer-6LMFYJYK.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -70,6 +70,15 @@
             <section class="building-panel floating" id="custom-panel" hidden>
               <div class="detail-head"><strong>Customize view</strong>
                 <button id="close-custom" aria-label="Close customization">✕</button></div>
+              <div id="sun-controls">
+                <label class="toggle"><input type="checkbox" id="show-shadows" checked> Show shadows</label>
+                <div class="sun-fields">
+                  <label>Date<input type="date" id="sun-date" min="1900-01-01" max="2100-12-31"></label>
+                  <label>Local time<input type="time" id="sun-time" value="16:00" step="60"></label>
+                </div>
+                <input type="range" id="sun-slider" aria-label="Local time of day" min="0" max="1439" step="1" value="960">
+                <p id="sun-status" aria-live="polite"></p>
+              </div>
               <label class="toggle"><input type="checkbox" id="mesh-wires"> Building mesh wires</label>
               <div id="tree-toggle" hidden>
                 <label class="toggle"><input type="checkbox" id="show-trees" checked> Show trees</label>

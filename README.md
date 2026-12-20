@@ -24,6 +24,8 @@ On the [Ithaca grid](https://es.aap.cornell.edu/USA-LOD2/#county=36109&city=Itha
 
 The default massing view pairs outlined buildings with green tree canopies. **Customize** shows tree visibility, tree transparency and building mesh wires. These settings carry over between tiles in the same session. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
 
+In **Customize**, toggle **Show shadows** or set **Date** and **Local time**. Drag the time slider to see the sun move across the tile. The initial view uses June 21 at 4 p.m. in the city’s time zone. The date, time and shadow preference carry over between tiles. SunCalc estimates the sun direction from the tile center. Below the horizon the viewer keeps ambient lighting and hides cast shadows. A skipped daylight-saving hour has no solar position, and a repeated hour uses the earlier occurrence. Shadows are illustrative, with approximate ground and no surrounding tiles.
+
 The explorer loads the selected building tile on demand and keeps the original building and vegetation downloads on the [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/) host. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution; the separate USA-LOD2 sample ZIP remains covered by the license in the Tompkins County manifest.
 
 ### Reading roof confidence

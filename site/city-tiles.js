@@ -29,7 +29,12 @@ export async function loadCityTiles(source, signal) {
     const { east, north } = cell;
     const ring = [[east, north], [east + size, north], [east + size, north + size],
       [east, north + size], [east, north]].map((point) => toWgs84.forward(point));
-    return { ...cell, feature: { type: "Feature", geometry: {
+    const [lon, lat] = toWgs84.forward([east + size / 2, north + size / 2]);
+    // Account for the angle between UTM grid north and true north.
+    const [x, y] = toWgs84.inverse([lon, lat + .001]);
+    const northAngle = Math.atan2(x - east - size / 2, y - north - size / 2);
+    const location = { lon, lat, northAngle, timeZone: source.timeZone };
+    return { ...cell, location, feature: { type: "Feature", geometry: {
       type: "Polygon", coordinates: [ring],
     } } };
   });
