@@ -1,16 +1,13 @@
+import { interpolateTurbo } from "d3-scale-chromatic";
 import {
   Box3, BufferGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute,
-  GridHelper, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, OrthographicCamera,
+  PCFShadowMap, PlaneGeometry, ShadowMaterial, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, OrthographicCamera,
   Raycaster, Scene, ShapeUtils, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const surfaceColors = {
-  WallSurface: new Color("#e0e9f2"),
-  GroundSurface: new Color("#a4b8cb"),
-};
 const cityToView = new Matrix4().makeRotationX(-Math.PI / 2);
-const angle = new Vector3(1.05, 1.2, 1.4);
+const angle = new Vector3(1.1, 1.32, 1.5);
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
 function triangulate(rings, points) {
@@ -52,7 +49,7 @@ function decodeVertex(point, { scale, translate }, origin) {
   return new Vector3(...point.map((coordinate, axis) => coordinate * scale[axis] + translate[axis] - origin[axis]));
 }
 
-function buildingMeshes(data, origin, material, palette) {
+function buildingMeshes(data, origin, material) {
   const group = new Group();
   const { header, features } = data;
   try {
@@ -63,7 +60,7 @@ function buildingMeshes(data, origin, material, palette) {
         if (!["Building", "BuildingPart"].includes(building.type)) continue;
         const attrs = building.attributes ?? {};
         const positions = [];
-        const colors = [];
+        const roofs = [];
         for (const geometry of (building.geometry ?? [])) {
           const solid = geometry.type === "Solid";
           if (!solid && !["MultiSurface", "CompositeSurface"].includes(geometry.type)) continue;
@@ -73,12 +70,10 @@ function buildingMeshes(data, origin, material, palette) {
               const values = geometry.semantics?.values;
               const roleIndex = solid ? values?.[shellIndex]?.[faceIndex] : values?.[faceIndex];
               const role = geometry.semantics?.surfaces?.[roleIndex]?.type;
-              const color = role === "RoofSurface" ? (attrs.inferred ? palette.inferred : palette.fitted)
-                : surfaceColors[role] ?? surfaceColors.WallSurface;
               for (const triangle of triangulate(face, points)) {
                 for (const index of triangle) {
                   positions.push(...points[index]);
-                  colors.push(color.r, color.g, color.b);
+                  roofs.push(role === "RoofSurface");
                 }
               }
             }
@@ -87,10 +82,13 @@ function buildingMeshes(data, origin, material, palette) {
         if (!positions.length) continue;
         const geometry = new BufferGeometry();
         geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-        geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
+        geometry.setAttribute("color", new Float32BufferAttribute(positions.length, 3));
         geometry.computeVertexNormals();
         const mesh = new Mesh(geometry, material);
-        mesh.userData = { id, attrs, feature };
+        geometry.computeBoundingBox();
+        const height = geometry.boundingBox.max.y - geometry.boundingBox.min.y;
+        mesh.castShadow = mesh.receiveShadow = true;
+        mesh.userData = { id, attrs, feature, roofs, height };
         group.add(mesh);
       }
     }
@@ -125,7 +123,7 @@ function disposeVegetation(group) {
   }
 }
 
-function vegetationMeshes({ header, features }, origin, palette) {
+function vegetationMeshes({ header, features }, origin) {
   const definitions = header["geometry-templates"];
   if (!definitions?.templates?.length || !Array.isArray(definitions["vertices-templates"])) {
     throw new Error("The vegetation tile has no tree templates");
@@ -162,9 +160,10 @@ function vegetationMeshes({ header, features }, origin, palette) {
     for (const [template, transforms] of instances) {
       const geometry = templateGeometry(definitions.templates[template], points);
       // The Ithaca3d catalogue uses template 0 for crowns and template 1 for trunks.
-      const material = new MeshStandardMaterial({ color: template === 0 ? palette.crown : palette.trunk,
-        side: DoubleSide, roughness: 1 });
+      const material = new MeshStandardMaterial({ side: DoubleSide, roughness: 1 });
       const mesh = new InstancedMesh(geometry, material, transforms.length);
+      mesh.userData.tone = template === 0 ? "--tree-crown" : "--tree-trunk";
+      mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
       transforms.forEach((transform, index) => mesh.setMatrixAt(index, transform));
       mesh.instanceMatrix.needsUpdate = true;
@@ -187,6 +186,7 @@ function inspect(panel, mesh, header) {
   const { attrs, id, feature } = mesh.userData;
   const list = document.createElement("dl");
   const values = [["Building", attrs.ubid || id],
+    ["Model height", number.format(mesh.userData.height) + " m"],
     ["Roof", attrs.inferred === true ? "Inferred" : attrs.inferred === false ? "LiDAR-fitted" : null],
     ["P90 roof error", Number.isFinite(attrs.p90Error) ? `${number.format(attrs.p90Error)} m` : null],
     ["Roof returns", Number.isFinite(attrs.samples) ? number.format(attrs.samples) : null]];
@@ -219,28 +219,65 @@ function inspect(panel, mesh, header) {
   panel.append(list, download);
 }
 
-export function previewTile({ host, picker, detail, reset, plan }, data, tile, forest, treesVisible) {
+// Only shadows are drawn on this interpolated surface. The source coordinates stay intact.
+function shadowSurface(group, vegetation, bounds) {
+  const anchors = group.children.map(({ geometry: { boundingBox: box } }) => {
+    const point = box.getCenter(new Vector3());
+    point.y = box.min.y;
+    return point;
+  });
+  const matrix = new Matrix4();
+  for (const tree of vegetation?.group.children ?? []) {
+    if (tree.userData.tone !== "--tree-trunk") continue;
+    tree.geometry.computeBoundingBox();
+    for (let i = 0; i < tree.count; i++) {
+      tree.getMatrixAt(i, matrix);
+      anchors.push(new Vector3(0, 0, tree.geometry.boundingBox.min.z).applyMatrix4(matrix));
+    }
+  }
+  const size = bounds.getSize(new Vector3());
+  const center = bounds.getCenter(new Vector3());
+  const geometry = new PlaneGeometry(size.x + 180, size.z + 180, 64, 64);
+  geometry.rotateX(-Math.PI / 2);
+  geometry.translate(center.x, 0, center.z);
+  const positions = geometry.attributes.position;
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i), z = positions.getZ(i);
+    let sum = 0, weight = 0;
+    for (const point of anchors) {
+      const d2 = (x - point.x) ** 2 + (z - point.z) ** 2;
+      const w = 1 / (d2 + 64) ** 2;
+      sum += w * point.y;
+      weight += w;
+    }
+    positions.setY(i, sum / weight - .18);
+  }
+  geometry.computeVertexNormals();
+  const floor = new Mesh(geometry, new ShadowMaterial({ opacity: .25 }));
+  floor.receiveShadow = true;
+  return floor;
+}
+
+export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick }, data, tile, forest, treesVisible) {
   const { header } = data;
   const origin = [tile.east + tile.size / 2, tile.north + tile.size / 2,
     header.metadata.geographicalExtent?.[2] ?? 0];
   const theme = getComputedStyle(host);
   const color = (property) => new Color(theme.getPropertyValue(property).trim());
-  const palette = { fitted: color("--roof-fitted"), inferred: color("--roof-inferred"),
-    crown: color("--tree-crown"), trunk: color("--tree-trunk") };
   const material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: .88 });
   const selectedMaterial = material.clone();
-  selectedMaterial.emissive.copy(color("--building-highlight"));
-  selectedMaterial.emissiveIntensity = .55;
+  selectedMaterial.vertexColors = false;
+  selectedMaterial.emissiveIntensity = .35;
   let group;
   let vegetation;
   let vegetationError;
   let renderer;
   try {
-    group = buildingMeshes(data, origin, material, palette);
+    group = buildingMeshes(data, origin, material);
     if (!group.children.length) throw new Error("This tile contains no renderable building meshes");
     if (forest) {
       try {
-        vegetation = vegetationMeshes(forest, origin, palette);
+        vegetation = vegetationMeshes(forest, origin);
         vegetation.group.visible = treesVisible;
       } catch (error) {
         vegetationError = error;
@@ -256,14 +293,14 @@ export function previewTile({ host, picker, detail, reset, plan }, data, tile, f
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor("#edf6fd");
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute("aria-label", "Interactive 3D tile. Use the building list to inspect a model.");
   host.replaceChildren(renderer.domElement);
   const scene = new Scene();
-  const sunlight = new DirectionalLight("#fff", 2);
-  sunlight.position.set(-1, 2, 1);
-  scene.add(group, new HemisphereLight("#fff", "#a9bad0", 2), sunlight);
   const bounds = new Box3().setFromObject(group);
   if (vegetation) {
     scene.add(vegetation.group);
@@ -271,22 +308,71 @@ export function previewTile({ host, picker, detail, reset, plan }, data, tile, f
   }
   const center = bounds.getCenter(new Vector3());
   const span = Math.max(bounds.getSize(new Vector3()).length(), 45);
-  const grid = new GridHelper(tile.size, Math.max(1, Math.round(tile.size / 50)), "#a8bfd1", "#d0e0ec");
-  grid.position.y = bounds.min.y - .1;
-  scene.add(grid);
+  const ground = shadowSurface(group, vegetation, bounds);
+  const sunlight = new DirectionalLight("#fff", 2.24);
+  sunlight.position.copy(center).addScaledVector(new Vector3(-1, 1.25, .48), span);
+  sunlight.target.position.copy(center);
+  sunlight.castShadow = true;
+  const edge = span * .53;
+  Object.assign(sunlight.shadow.camera, {
+    left: -edge, right: edge, top: edge, bottom: -edge, near: .1, far: span * 3,
+  });
+  sunlight.shadow.camera.updateProjectionMatrix();
+  const resolution = Math.min(renderer.capabilities.maxTextureSize, 2048);
+  sunlight.shadow.mapSize.set(resolution, resolution);
+  sunlight.shadow.radius = 2.6;
+  sunlight.shadow.normalBias = .28;
+  sunlight.shadow.bias = -.00004;
+  scene.add(group, ground, new HemisphereLight("#fff", "#949494", 1.55), sunlight, sunlight.target);
+  const heightMax = Math.max(5, Math.ceil(Math.max(...group.children.map(
+    (mesh) => mesh.userData.height)) / 5) * 5);
+  function paint() {
+    renderer.setClearColor(color("--canvas"));
+    selectedMaterial.color.copy(color("--accent"));
+    selectedMaterial.emissive.copy(selectedMaterial.color);
+    ground.material.opacity = document.documentElement.dataset.theme === "dark" ? .68 : .26;
+    for (const tree of vegetation?.group.children ?? []) tree.material.color.copy(color(tree.userData.tone));
+    const plaster = color("--plaster");
+    const fitted = color("--roof-fitted");
+    const inferred = color("--roof-inferred");
+    for (const mesh of group.children) {
+      const { attrs, roofs, height } = mesh.userData;
+      const base = mode === "height" ? new Color(interpolateTurbo(height / heightMax)) : plaster;
+      const roof = mode === "roof" && typeof attrs.inferred === "boolean"
+        ? (attrs.inferred ? inferred : fitted) : base;
+      const buffer = mesh.geometry.attributes.color;
+      for (let i = 0; i < buffer.count; i++) {
+        const tone = roofs[i] ? roof : base;
+        buffer.setXYZ(i, tone.r, tone.g, tone.b);
+      }
+      buffer.needsUpdate = true;
+    }
+  }
 
   const camera = new OrthographicCamera();
   camera.near = .1;
   camera.far = span * 9;
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.minZoom = .5;
+  controls.minZoom = .2;
+  controls.maxPolarAngle = Math.PI * .48;
   controls.maxZoom = 22;
-  const render = () => renderer.render(scene, camera);
+  let planMode = false;
+  const render = () => {
+    const pxPerMetre = host.clientWidth * camera.zoom / (camera.right - camera.left);
+    const metres = [500, 200, 100, 50, 25, 10, 5, 2, 1, .5, .2, .1, .05, .02, .01]
+      .find((length) => length * pxPerMetre <= 90) ?? .01;
+    scale.textContent = metres + " m";
+    scale.style.width = (metres * pxPerMetre) + "px";
+    renderer.render(scene, camera);
+  };
   const fit = () => {
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
     const aspect = width / height;
-    const half = span * .57 / Math.min(aspect, 1);
+    // Fill the view with the district. Plan view always fits the entire tile.
+    const size = bounds.getSize(new Vector3());
+    const half = planMode ? Math.max(size.x / aspect, size.z) * .54
+      : Math.max(size.x, size.z, 45) * .41 / Math.min(1.9, Math.max(.85, aspect));
     camera.left = -half * aspect;
     camera.right = half * aspect;
     camera.top = half;
@@ -295,21 +381,22 @@ export function previewTile({ host, picker, detail, reset, plan }, data, tile, f
     renderer.setSize(width, height, false);
     render();
   };
-  const setView = (direction) => {
+  const setView = (direction, overhead = false) => {
+    planMode = overhead;
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(direction, span * 1.75);
     camera.zoom = 1;
     camera.updateProjectionMatrix();
     controls.update();
-    render();
+    fit();
   };
   const resetView = () => setView(angle);
-  const planView = () => setView(new Vector3(0, 1.85, .00001));
+  const planView = () => setView(new Vector3(0, 1.85, .00001), true);
   reset.addEventListener("click", resetView);
   plan.addEventListener("click", planView);
-  controls.addEventListener("change", render);
+  paint();
   resetView();
-  fit();
+  controls.addEventListener("change", render);
   const resize = new ResizeObserver(fit);
   resize.observe(host);
 
@@ -323,9 +410,19 @@ export function previewTile({ host, picker, detail, reset, plan }, data, tile, f
     if (selection) selection.material = selectedMaterial;
     picker.value = mesh?.userData.id ?? "";
     inspect(detail, mesh, header);
+    onPick(Boolean(mesh));
     render();
   }
-  const choose = () => select(byId.get(picker.value));
+  const choose = () => {
+    const mesh = byId.get(picker.value);
+    if (mesh) {
+      const target = mesh.geometry.boundingBox.getCenter(new Vector3());
+      camera.position.add(target.clone().sub(controls.target));
+      controls.target.copy(target);
+      controls.update();
+    }
+    select(mesh);
+  };
   picker.addEventListener("change", choose);
   inspect(detail, null, header);
   const pointer = new Vector2();
@@ -344,12 +441,23 @@ export function previewTile({ host, picker, detail, reset, plan }, data, tile, f
   });
 
   return {
-    count: byId.size,
+    count: byId.size, heightMax,
+    recolor(next = mode) {
+      mode = next;
+      paint();
+      render();
+    },
+    zoom(amount) {
+      camera.zoom = Math.max(controls.minZoom, Math.min(controls.maxZoom, camera.zoom * amount));
+      camera.updateProjectionMatrix();
+      render();
+    },
     treeCount: vegetation?.count ?? 0,
     vegetationError,
     showTrees(visible) {
       if (!vegetation) return;
       vegetation.group.visible = visible;
+      renderer.shadowMap.needsUpdate = true;
       render();
     },
     dispose() {
@@ -360,8 +468,9 @@ export function previewTile({ host, picker, detail, reset, plan }, data, tile, f
       controls.dispose();
       for (const mesh of group.children) mesh.geometry.dispose();
       disposeVegetation(vegetation?.group);
-      grid.geometry.dispose();
-      grid.material.dispose();
+      ground.geometry.dispose();
+      ground.material.dispose();
+      sunlight.shadow.dispose();
       material.dispose();
       selectedMaterial.dispose();
       renderer.dispose();

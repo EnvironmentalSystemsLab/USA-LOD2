@@ -5,110 +5,146 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore public LiDAR-derived LoD2 building model coverage across U.S. counties and county equivalents.">
   <meta name="theme-color" content="#ffffff">
-  <title>Open LoD2 US · Coverage Explorer</title>
-  <link rel="stylesheet" href="./styles.css?v=d2f17b87a0ad">
-  <script type="module" src="./explorer-CFSP3NVN.js"></script>
+  <title>USA LoD2 · Building explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23007aff' d='M12 1L23 7V17L12 23L1 17V7Z'/%3E%3Cpath stroke='white' stroke-width='1.5' fill='none' d='M1 7L12 13L23 7M12 13V23'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css?v=66b3cd32a2c9">
+  <script type="module" src="./explorer-WLMA4TU5.js"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="container header-inner">
       <a class="brand" href="https://es.aap.cornell.edu/"><img src="./assets/eslab-logo.svg" width="180" height="36" alt="Environmental Systems Lab"></a>
-      <nav aria-label="Primary">
-        <a class="lab-nav" href="https://es.aap.cornell.edu/research/">Research</a>
-        <a class="section-nav" href="#explorer">Coverage explorer</a>
-        <a href="./catalog.json">Catalog JSON <span aria-hidden="true">↗</span></a>
+      <h1>USA LoD2</h1>
+      <nav aria-label="Explorer views">
+        <button id="model-nav"><svg class="icon cube" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10"/></svg> 3D model</button>
+        <button id="coverage-nav"><svg class="icon map" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15"/></svg> U.S. coverage</button>
       </nav>
+      <div class="utilities">
+        <a href="./catalog.json">Catalog ↗</a>
+        <button id="theme" title="Dark mode" aria-label="Dark mode" aria-pressed="false"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      </div>
     </div>
   </header>
-  <main class="container">
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">U.S. building coverage</h1>
-      <div class="intro-body">
-        <p>Find LiDAR-derived LoD2 building models by county and see where reconstruction is underway.</p>
-        <dl class="stats" aria-label="Catalog totals">
-          <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
-          <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
-          <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
-        </dl>
-      </div>
-    </section>
+  <main>
     <p id="load-status" role="status">Loading the coverage catalog…</p>
-    <section id="explorer" class="explorer" aria-label="Coverage explorer" hidden>
-      <div class="map-card">
-        <div class="map-head">
-          <div><h2 id="map-title">United States</h2><p id="map-description">Select a county to see its coverage.</p></div>
-          <div class="map-actions">
-            <button type="button" id="explore-city" class="primary-action" hidden>Explore 3D tiles</button>
-            <button type="button" id="focus" hidden>Focus county</button>
-            <button type="button" id="reset">U.S. overview</button>
-          </div>
-        </div>
-        <div class="map-stage" id="map-stage">
-          <canvas id="map" aria-label="Coverage map. Use the county list for keyboard selection." role="img"></canvas>
-          <span id="tooltip" class="tooltip" hidden></span>
-        </div>
-        <div class="map-footer">
-          <ul id="coverage-legend" class="legend" aria-label="Coverage status legend">
-            <li><i class="swatch available"></i> Available</li>
-            <li><i class="swatch partial"></i> Partial</li>
-            <li><i class="swatch sample"></i> Sample</li>
-            <li><i class="swatch processing"></i> Processing</li>
-            <li><i class="swatch untracked"></i> Untracked</li>
-          </ul>
-          <span id="map-note">2025 Census boundaries</span>
-        </div>
-        <section id="city-panel" class="city-panel" aria-labelledby="city-title" hidden>
-          <div class="city-header">
-            <div><h2 id="city-title">Ithaca 3D tiles</h2><p>Select a 500 m tile on the map or in the list.</p></div>
-            <a id="city-source">Open the full Ithaca3d viewer</a>
-          </div>
-          <div id="city-controls" class="city-controls" hidden>
-            <label>City tile<select id="city-tile"></select></label>
-            <div id="tile-links" class="tile-links"></div>
-          </div>
-          <p id="city-status" role="status"></p>
-          <div id="viewer-key" class="viewer-key" hidden>
-            <ul class="legend" aria-label="3D model color legend">
-              <li><i class="swatch fitted-roof" aria-hidden="true"></i> LiDAR-fitted roof</li>
-              <li><i class="swatch inferred-roof" aria-hidden="true"></i> Inferred roof</li>
-              <li><i class="swatch selected-building" aria-hidden="true"></i> Selected building</li>
-              <li id="tree-key" hidden><i class="swatch tree-crown" aria-hidden="true"></i> Estimated trees</li>
-            </ul>
-            <label id="tree-toggle" class="toggle" hidden><input type="checkbox" id="show-trees" checked> Show trees</label>
-          </div>
-          <div id="viewer-layout" class="viewer-layout" hidden>
-            <div id="viewer-stage" class="viewer-stage"></div>
-            <div class="building-panel">
-              <label>Building<select id="city-building"></select></label>
-              <div id="building-detail" aria-live="polite"></div>
-              <div class="viewer-actions">
-                <button type="button" id="viewer-reset">Reset view</button>
-                <button type="button" id="viewer-plan">Plan view</button>
-              </div>
+    <section id="explorer" aria-label="Coverage explorer" hidden>
+      <section id="city-panel" aria-labelledby="city-title" hidden>
+        <div class="scene">
+          <div id="viewer-stage"></div>
+          <div class="location floating">
+            <h2 id="city-title">Ithaca, NY</h2>
+            <p id="city-status" role="status"></p>
+            <div id="city-controls" hidden>
+              <details id="tile-picker" class="popover">
+                <summary><svg class="icon grid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tile map<span id="tile-label"></span></summary>
+                <div class="sheet">
+                  <label for="city-tile">500 m tiles</label>
+                  <select id="city-tile"></select>
+                  <div id="tile-map"></div>
+                  <div class="ramp"><span>1</span><i></i><span id="tile-max"></span> buildings</div>
+                </div>
+              </details>
+              <button id="prev" title="Previous tile" aria-label="Previous tile"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button id="next" title="Next tile" aria-label="Next tile"><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           </div>
-        </section>
-      </div>
-      <aside class="sidebar" aria-label="County directory and details">
-        <div class="directory">
-          <h2>County directory</h2>
-          <label for="query">Search counties</label>
-          <input type="search" id="query" placeholder="County, state, or GEOID" autocomplete="off">
-          <label class="sr-only" for="state">State or territory</label>
-          <select id="state"><option value="">All states and territories</option></select>
-          <label class="toggle"><input id="tracked" type="checkbox" checked> Tracked counties only</label>
-          <ul id="results" class="results" aria-label="Matching counties"></ul>
-          <p id="result-count" class="result-count" aria-live="polite"></p>
+          <template id="download-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg></template>
+          <div id="tile-links" aria-label="Tile downloads"></div>
+          <a id="city-source" class="source">Ithaca3d ↗</a>
+          <div id="viewer-layout" hidden>
+            <div class="viewer-actions floating">
+              <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon minus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button id="viewer-plan" aria-label="Plan view" title="Plan view"><svg class="icon plan" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 13h8v7m0-16v5m5 4h3"/></svg></button>
+              <button id="viewer-reset" aria-label="Reset view" title="Reset view"><svg class="icon reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+              <button id="expand" aria-label="Focus mode" title="Focus mode (Esc to exit)" aria-pressed="false"><svg class="icon expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><svg class="icon collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></svg></button>
+            </div>
+            <section class="building-panel floating" id="inspector" hidden>
+              <div class="detail-head"><label for="city-building">Building inspector</label>
+                <button id="close-inspector" aria-label="Close inspector"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+              <select id="city-building"></select>
+              <div id="building-detail" aria-live="polite"></div>
+            </section>
+            <div class="scale" aria-hidden="true"><span id="scale"></span></div>
+          </div>
         </div>
-        <div id="details" class="details" aria-live="polite"></div>
-      </aside>
+        <div id="viewer-key" hidden>
+          <label class="mode"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><select id="mode" aria-label="Model colors">
+            <option value="massing">Massing</option>
+            <option value="height">Building height</option>
+            <option value="roof">Roof source</option>
+          </select></label>
+          <div class="color-key">
+            <div class="ramp" id="height-key" hidden>0 m<i></i><span id="height-max"></span></div>
+            <ul id="roof-key" class="legend" aria-label="Roof colors" hidden>
+              <li><i class="swatch fitted-roof"></i>LiDAR-fitted</li>
+              <li><i class="swatch inferred-roof"></i>Inferred</li>
+            </ul>
+            <span id="massing-key">Drag to orbit · Zoom to explore · Select a building</span>
+            <span id="selection-key" hidden><i class="swatch selected-building"></i>Selected</span>
+          </div>
+          <label id="tree-toggle" class="toggle" hidden><input type="checkbox" id="show-trees" checked> Trees</label>
+          <button id="inspect" aria-controls="inspector" aria-expanded="false"><svg class="icon inspect" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6 M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0"/></svg> Inspect</button>
+        </div>
+      </section>
+      <div id="coverage" class="container">
+        <section class="intro" aria-label="National coverage">
+          <div class="intro-body">
+            <p>Find LiDAR-derived LoD2 building models by county and see where reconstruction is underway.</p>
+            <dl class="stats" aria-label="Catalog totals">
+              <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
+              <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
+              <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
+            </dl>
+          </div>
+        </section>
+        <div class="explorer">
+          <div class="map-card">
+            <div class="map-head">
+              <div><h2 id="map-title">United States</h2><p id="map-description">Select a county to see its coverage.</p></div>
+              <div class="map-actions">
+                <button type="button" id="explore-city" class="primary-action" hidden>Explore 3D tiles</button>
+                <button type="button" id="focus" hidden>Focus county</button>
+                <button type="button" id="reset">U.S. overview</button>
+              </div>
+            </div>
+            <div class="map-stage" id="map-stage">
+              <canvas id="map" aria-label="Coverage map. Use the county list for keyboard selection." role="img"></canvas>
+              <span id="tooltip" class="tooltip" hidden></span>
+            </div>
+            <div class="map-footer">
+              <ul id="coverage-legend" class="legend" aria-label="Coverage status legend">
+                <li><i class="swatch available"></i> Available</li>
+                <li><i class="swatch partial"></i> Partial</li>
+                <li><i class="swatch sample"></i> Sample</li>
+                <li><i class="swatch processing"></i> Processing</li>
+                <li><i class="swatch untracked"></i> Untracked</li>
+              </ul>
+              <span id="map-note">2025 Census boundaries</span>
+            </div>
+          </div>
+          <aside class="sidebar" aria-label="County directory and details">
+            <div class="directory">
+              <h2>County directory</h2>
+              <label for="query">Search counties</label>
+              <input type="search" id="query" placeholder="County, state, or GEOID" autocomplete="off">
+              <label class="sr-only" for="state">State or territory</label>
+              <select id="state"><option value="">All states and territories</option></select>
+              <label class="toggle"><input id="tracked" type="checkbox" checked> Tracked counties only</label>
+              <ul id="results" class="results" aria-label="Matching counties"></ul>
+              <p id="result-count" class="result-count" aria-live="polite"></p>
+            </div>
+            <div id="details" class="details" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
     </section>
-    <details class="about">
+    <details class="container about">
       <summary>About coverage and licensing</summary>
       <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
       <p>Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
     </details>
   </main>
-  <footer class="footer"><div class="container">Open LoD2 US <span><a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a></span></div></footer>
+  <footer class="footer"><div class="container">Open LoD2 US <span><a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a> · <a href="https://es.aap.cornell.edu/research/">Research</a> · <a href="./catalog.json">Catalog JSON</a></span></div></footer>
 </body>
 </html>

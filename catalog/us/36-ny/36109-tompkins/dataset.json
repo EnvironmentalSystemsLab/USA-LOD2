@@ -62,6 +62,8 @@
   },
   "viewer": {
     "name": "Ithaca3d",
+    "location": "Ithaca, NY",
+    "featuredTile": "376500_4699500",
     "url": "https://es.aap.cornell.edu/Ithaca3d/",
     "catalogue": "https://es.aap.cornell.edu/Ithaca3d/catalogue.json"
   }

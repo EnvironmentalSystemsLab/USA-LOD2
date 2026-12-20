@@ -12,11 +12,16 @@ npm ci
 npm run dev
 ```
 
-Open [the local explorer](http://127.0.0.1:5173/). Search by county name, state, or GEOID. Links like `#county=36109` open the corresponding county. The build also writes a machine-readable `catalog.json` in the website root.
+Open [the local explorer](http://127.0.0.1:5173/). Choose **U.S. coverage** to search by county name, state, or GEOID. Links like `#county=36109` open the corresponding county. The build also writes a machine-readable `catalog.json` in the website root.
 
 ### Explore Ithaca in 3D
 
-Select Tompkins County, choose **Explore 3D tiles**, then select a 500 m cell or use the tile list.
+The explorer opens on a downtown Ithaca model. Choose **Tile map** to browse 500 m cells by building count, or start from **U.S. coverage** and select Tompkins County → **Explore 3D tiles**. A link such as `#county=36109&tile=376500_4699500` opens that cell directly.
+
+**Download building tile** and **Download vegetation tile** save the complete layers for the active cell as compressed CityJSONSeq. Hiding trees, changing the camera, and changing the model colors do not affect downloads. Vegetation is offered only where published.
+
+The default massing view uses neutral materials. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
+
 The explorer loads the selected building tile on demand and keeps the original building and vegetation downloads on the [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/) host. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution; the separate USA-LOD2 sample ZIP remains covered by the license in the Tompkins County manifest.
 
 ## Repository layout

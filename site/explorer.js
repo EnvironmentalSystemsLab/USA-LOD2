@@ -1,3 +1,4 @@
+import { interpolateTurbo } from "d3-scale-chromatic";
 import { geoAlbersUsa, geoMercator, geoPath } from "d3-geo";
 
 const $ = (id) => document.getElementById(id);
@@ -6,9 +7,23 @@ const labels = { available: "Available", partial: "Partial", sample: "Sample",
   processing: "Processing", untracked: "Untracked" };
 const theme = getComputedStyle(document.documentElement);
 const color = (name) => theme.getPropertyValue(`--${name}`).trim();
-const colors = Object.fromEntries(
-  ["available", "partial", "sample", "processing", "untracked"].map((status) => [status, color(status)]),
-);
+const root = document.documentElement;
+const preference = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(dark) {
+  root.dataset.theme = dark ? "dark" : "light";
+  $("theme").setAttribute("aria-pressed", String(dark));
+  $("theme").title = dark ? "Switch to light mode" : "Switch to dark mode";
+  document.querySelector('meta[name="theme-color"]').content = color("paper");
+}
+let saved;
+try { saved = localStorage.getItem("lod2-theme"); } catch {}
+applyTheme(saved ? saved === "dark" : preference.matches);
+for (const [name, t] of Object.entries({
+  available: .39, partial: .23, sample: .1, processing: .73, "roof-fitted": .25, "roof-inferred": .78,
+})) root.style.setProperty("--" + name, interpolateTurbo(t));
+const stops = Array.from({ length: 65 }, (_, i) => interpolateTurbo(i / 64));
+root.style.setProperty("--turbo", "linear-gradient(to right," + stops.join(",") + ")");
+const mapHome = $("map-stage").parentElement;
 const canvas = $("map");
 const ctx = canvas.getContext("2d");
 const region = $("state");
@@ -105,7 +120,62 @@ async function start() {
   $("load-status").hidden = true;
   $("explorer").hidden = false;
 
+  const featuredCounty = counties.find((county) => entries.get(county.id)?.viewer);
+  const sceneMode = (enabled) => {
+    $("coverage").hidden = enabled;
+    $("city-panel").hidden = !enabled;
+    $("model-nav").setAttribute("aria-current", String(enabled));
+    $("coverage-nav").setAttribute("aria-current", String(!enabled));
+    $("tooltip").hidden = true;
+    const stage = $("map-stage");
+    if (enabled) $("tile-map").append(stage);
+    else if (stage.parentElement !== mapHome) mapHome.insertBefore(stage, mapHome.querySelector(".map-footer"));
+  };
+  function focusMode(active) {
+    document.body.classList.toggle("focus-mode", active);
+    $("expand").setAttribute("aria-pressed", String(active));
+    window.scrollTo(0, 0);
+  }
+  function inspector(active) {
+    $("inspector").hidden = !active;
+    $("inspect").setAttribute("aria-expanded", String(active));
+  }
+  function updateTheme(dark) {
+    applyTheme(dark);
+    preview?.recolor();
+    draw();
+  }
+  $("theme").addEventListener("click", () => {
+    updateTheme(root.dataset.theme !== "dark");
+    saved = root.dataset.theme;
+    try { localStorage.setItem("lod2-theme", saved); } catch {}
+  });
+  preference.addEventListener("change", (event) => {
+    if (!saved) updateTheme(event.matches);
+  });
+  $("expand").addEventListener("click", () => focusMode(!document.body.classList.contains("focus-mode")));
+  $("inspect").addEventListener("click", () => inspector($("inspector").hidden));
+  $("close-inspector").addEventListener("click", () => inspector(false));
+  $("zoom-in").addEventListener("click", () => preview?.zoom(1.3));
+  $("zoom-out").addEventListener("click", () => preview?.zoom(1 / 1.3));
+  function updateMode() {
+    const mode = $("mode").value;
+    for (const key of ["massing", "roof", "height"]) $(key + "-key").hidden = mode !== key;
+    preview?.recolor(mode);
+  }
+  $("mode").addEventListener("change", updateMode);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if ($("tile-picker").open) $("tile-picker").open = false;
+    else if (!$("inspector").hidden) inspector(false);
+    else if (document.body.classList.contains("focus-mode")) focusMode(false);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!$("tile-picker").contains(event.target)) $("tile-picker").open = false;
+  });
   function disposePreview() {
+    inspector(false);
+    if (document.body.classList.contains("focus-mode")) focusMode(false);
     preview?.dispose();
     preview = null;
     $("viewer-layout").hidden = true;
@@ -120,7 +190,9 @@ async function start() {
     city = null;
     tileShapes = [];
     hoveredTile = undefined;
-    $("city-panel").hidden = true;
+    $("tile-links").replaceChildren();
+    $("tile-picker").open = false;
+    sceneMode(false);
     $("city-controls").hidden = true;
     $("tooltip").hidden = true;
     canvas.style.cursor = "";
@@ -133,9 +205,11 @@ async function start() {
     focused = false;
     const request = new AbortController();
     cityRequest = request;
-    $("city-panel").hidden = false;
-    $("city-title").textContent = source.name + " tiles";
+    sceneMode(true);
+    window.scrollTo(0, 0);
+    $("city-title").textContent = source.location ?? source.name;
     $("city-source").href = source.url;
+    $("city-source").textContent = source.name + " ↗";
     $("city-status").textContent = "Loading the published tile catalogue…";
     drawMap();
     try {
@@ -143,15 +217,16 @@ async function start() {
       const tiles = await tilesModule.loadCityTiles(source, request.signal);
       if (request.signal.aborted) return;
       city = { tiles, source, tilesModule, active: null };
+      $("tile-max").textContent = format(tiles[0].buildings.count);
       const picker = $("city-tile");
       picker.replaceChildren(...tiles.map((tile) =>
         new Option(`${tile.id.replace("_", ", ")} · ${format(tile.buildings.count)} buildings`, tile.id)));
       $("city-controls").hidden = false;
-      const tile = tiles.find((item) => item.id === requestedTile) ?? tiles[0];
+      const tile = tiles.find((item) => item.id === (requestedTile ?? source.featuredTile)) ?? tiles[0];
       await chooseTile(tile, { updateHash });
     } catch (error) {
       if (!request.signal.aborted) {
-        $("city-status").textContent = "The tile catalogue is unavailable. Try the full Ithaca3d viewer.";
+        $("city-status").replaceChildren("The tile catalogue is unavailable. ", link("Open " + source.name, source.url));
         console.error(error);
       }
     } finally {
@@ -159,10 +234,12 @@ async function start() {
     }
   }
 
-  async function chooseTile(tile, { updateHash = true, scroll = false } = {}) {
+  async function chooseTile(tile, { updateHash = true } = {}) {
     if (!city || !tile) return;
+    $("tile-picker").open = false;
+    $("tooltip").hidden = true;
+    hoveredTile = undefined;
     if (city.active?.id === tile.id && (tileRequest || preview)) {
-      if (scroll) $("city-panel").scrollIntoView({ block: "nearest" });
       return;
     }
     tileRequest?.abort();
@@ -171,16 +248,23 @@ async function start() {
     tileRequest = request;
     city.active = tile;
     $("city-tile").value = tile.id;
-    const downloads = [link("Download building tile", tile.buildings.url)];
-    if (tile.vegetation) downloads.push(link("Download vegetation tile", tile.vegetation.url));
-    for (const download of downloads) download.setAttribute("download", "");
+    $("tile-label").textContent = tile.id.replace("_", ", ");
+    const downloads = [];
+    for (const [layer, label] of [["buildings", "Download building tile"], ["vegetation", "Download vegetation tile"]]) {
+      if (!tile[layer]) continue;
+      const download = link("", tile[layer].url);
+      download.append(elem("span", label));
+      download.download = layer + "-" + tile.id + ".city.jsonl.gz";
+      download.title = download.download;
+      download.prepend($("download-icon").content.cloneNode(true));
+      downloads.push(download);
+    }
     $("tile-links").replaceChildren(...downloads);
     const counts = `${format(tile.buildings.count)} buildings`;
     const trees = tile.vegetation ? ` and ${format(tile.vegetation.count)} trees` : "";
     $("city-status").textContent = `Loading ${counts}${trees}…`;
     drawMap();
     if (updateHash) history.replaceState(null, "", `#county=${selected.id}&tile=${tile.id}`);
-    if (scroll) $("city-panel").scrollIntoView({ block: "nearest" });
 
     try {
       const forestRequest = tile.vegetation
@@ -196,19 +280,24 @@ async function start() {
       $("viewer-layout").hidden = false;
       preview = previewTile({
         host: $("viewer-stage"), picker: $("city-building"), detail: $("building-detail"),
-        reset: $("viewer-reset"), plan: $("viewer-plan"),
+        reset: $("viewer-reset"), plan: $("viewer-plan"), scale: $("scale"),
+        mode: $("mode").value, onPick(active) {
+          $("selection-key").hidden = !active;
+          inspector(active);
+        },
       }, models, tile, forest, $("show-trees").checked);
       if (preview.vegetationError) console.warn("Unable to draw tree tile", preview.vegetationError);
       const treeStatus = preview.treeCount ? ` · ${format(preview.treeCount)} trees`
         : tile.vegetation && (!forest || preview.vegetationError) ? " · Trees unavailable" : "";
-      $("tree-key").hidden = !preview.treeCount;
+      $("selection-key").hidden = true;
+      $("height-max").textContent = preview.heightMax + " m";
       $("tree-toggle").hidden = !preview.treeCount;
       $("viewer-key").hidden = false;
-      $("city-status").textContent = `${format(preview.count)} buildings${treeStatus} · Drag to orbit · Scroll to zoom`;
+      $("city-status").textContent = `${format(preview.count)} buildings${treeStatus}`;
     } catch (error) {
       if (!request.signal.aborted) {
         $("viewer-layout").hidden = true;
-        $("city-status").textContent = "The 3D preview is unavailable. Download this tile or open it in the full Ithaca3d viewer.";
+        $("city-status").replaceChildren("3D unavailable. ", link("Open " + city.source.name, city.source.url));
         console.error(error);
       }
     } finally {
@@ -291,19 +380,30 @@ async function start() {
     ctx.clearRect(0, 0, mapWidth, mapHeight);
     ctx.lineJoin = "round";
     for (const { tile, path } of tileShapes) {
-      const active = tile.id === city?.active?.id;
-      ctx.fillStyle = color(active ? "blue-border" : "untracked");
+      const max = city.tiles[0].buildings.count;
+      ctx.fillStyle = interpolateTurbo((tile.buildings.count - 1) / Math.max(1, max - 1));
       ctx.fill(path);
-      ctx.strokeStyle = color(active || tile.id === hoveredTile ? "map-selection" : "state-line");
-      ctx.lineWidth = active ? 2 : 1;
+      ctx.strokeStyle = color("paper");
+      ctx.lineWidth = 1;
       ctx.stroke(path);
     }
+    for (const { tile, path } of tileShapes) {
+      if (tile.id !== city?.active?.id && tile.id !== hoveredTile) continue;
+      ctx.strokeStyle = color("ink");
+      ctx.lineWidth = 4;
+      ctx.stroke(path);
+      ctx.strokeStyle = color("accent");
+      ctx.lineWidth = 2;
+      ctx.stroke(path);
+    }
+    const colors = Object.fromEntries(Object.keys(labels).map((key) => [key, color(key)]));
+    const countyLine = color("county-line");
     for (const shape of mapShapes) {
       ctx.fillStyle = colors[shape.status];
       ctx.globalAlpha = shape.status === "untracked" ? 1 : .79;
       ctx.fill(shape.path);
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = color("county-line");
+      ctx.strokeStyle = countyLine;
       ctx.lineWidth = .55;
       ctx.stroke(shape.path);
     }
@@ -313,15 +413,17 @@ async function start() {
       ctx.stroke(path);
     }
     for (const path of extent) {
-      ctx.fillStyle = color("sample-extent");
+      ctx.fillStyle = color("sample");
       ctx.strokeStyle = color("sample");
       ctx.lineWidth = 1.8;
+      ctx.globalAlpha = .25;
       ctx.fill(path);
+      ctx.globalAlpha = 1;
       ctx.stroke(path);
     }
     for (const shape of mapShapes) {
       if (shape.county.id !== selected?.id && shape.county.id !== hovered?.id) continue;
-      ctx.strokeStyle = color("map-selection");
+      ctx.strokeStyle = color("accent");
       ctx.lineWidth = 1.7;
       ctx.stroke(shape.path);
     }
@@ -345,7 +447,7 @@ async function start() {
     ratio = window.devicePixelRatio || 1;
     canvas.width = Math.round(mapWidth * ratio);
     canvas.height = Math.round(mapHeight * ratio);
-    const padding = Math.min(36, mapWidth * .065);
+    const padding = city ? 10 : Math.min(36, mapWidth * .065);
     const fit = [[padding, padding], [mapWidth - padding, mapHeight - padding]];
     canvas.setAttribute("aria-label", city
       ? "Ithaca3d building tile map. Use the tile list for keyboard selection."
@@ -457,7 +559,7 @@ async function start() {
   });
   canvas.addEventListener("click", (event) => {
     const hit = locate(event);
-    if (hit?.tile) chooseTile(hit.tile, { scroll: true });
+    if (hit?.tile) chooseTile(hit.tile);
     else if (hit?.county) select(hit.county, { reveal: true });
   });
   $("show-trees").addEventListener("change", (event) => {
@@ -466,7 +568,30 @@ async function start() {
   $("city-tile").addEventListener("change", (event) => {
     if (city) chooseTile(city.tiles.find((tile) => tile.id === event.target.value));
   });
-  $("explore-city").addEventListener("click", () => exploreCity());
+  for (const [id, delta] of [["prev", -1], ["next", 1]]) {
+    $(id).addEventListener("click", () => {
+      if (!city?.active) return;
+      const index = city.tiles.indexOf(city.active);
+      chooseTile(city.tiles[(index + delta + city.tiles.length) % city.tiles.length]);
+    });
+  }
+  let lastModel;
+  function showModel(county, tile) {
+    if (!county) return;
+    selected = county;
+    history.pushState(null, "", "#explorer");
+    exploreCity(tile);
+  }
+  $("explore-city").addEventListener("click", () => showModel(selected));
+  $("model-nav").disabled = !featuredCounty;
+  $("model-nav").addEventListener("click", () => {
+    if ($("city-panel").hidden) showModel(lastModel?.county ?? featuredCounty, lastModel?.tile);
+  });
+  $("coverage-nav").addEventListener("click", () => {
+    if (!$("coverage").hidden) return;
+    lastModel = { county: selected, tile: city?.active?.id };
+    select(selected, { reveal: true });
+  });
   function clearTileLink() {
     if (selected && new URLSearchParams(location.hash.slice(1)).has("tile")) {
       history.replaceState(null, "", `#county=${selected.id}`);
@@ -479,7 +604,7 @@ async function start() {
     if (selected && !scoped(selected)) {
       selected = null;
       $("focus").hidden = true;
-      if (location.hash.startsWith("#county=")) history.replaceState(null, "", location.pathname + location.search);
+      if (location.hash.startsWith("#county=")) history.replaceState(null, "", "#coverage");
     }
     listing();
     details();
@@ -517,9 +642,18 @@ async function start() {
       select(county, { updateHash: false, reveal: true });
       const tile = params.get("tile");
       if (tile) exploreCity(tile, false);
+    } else if (featuredCounty && (!location.hash || location.hash === "#explorer")) {
+      selected = featuredCounty;
+      exploreCity(undefined, false);
+    } else {
+      closeCity();
+      listing();
+      details();
+      drawMap();
     }
   }
   window.addEventListener("hashchange", deepLink);
+  updateMode();
   deepLink();
   if (selected) $("focus").hidden = false;
   listing();
