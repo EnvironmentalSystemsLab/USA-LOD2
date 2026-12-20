@@ -144,6 +144,7 @@ function inspect(panel, mesh, header) {
 }
 
 export function previewTile({ host, picker, detail, reset, plan }, data, tile) {
+  const { header } = data;
   const material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: .88 });
   const selectedMaterial = material.clone();
   selectedMaterial.emissive.set("#24669d");
