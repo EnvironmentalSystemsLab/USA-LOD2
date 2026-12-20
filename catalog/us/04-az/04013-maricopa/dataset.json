@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "geoid": "04013",
+  "status": "processing",
+  "epsg": 26912,
+  "license": "ODbL-1.0",
+  "asOf": "2026-12-20",
+  "verticalReference": "NAVD88 elevations in metres",
+  "progress": {
+    "footprintsQueued": 1666485,
+    "batchesQueued": 1112,
+    "footprintsOutsideSurvey": 188
+  },
+  "sources": {
+    "footprints": {
+      "name": "Overture Buildings",
+      "release": "2026-12-16.0",
+      "url": "https://docs.overturemaps.org/guides/buildings/"
+    },
+    "lidar": [
+      {
+        "workUnit": "AZ_Southwest_2_D23",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_Southwest_3_D23",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_MaricopaPinal_1_2020",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_PimaCo_1_2021",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_Yavapai_2_2021",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_Yavapai_1_2021",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_Southwest_1_D23",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_FEMA_East_2017",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_USFSR3_2_D23",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_NorthCentral_2_B23",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "AZ_NorthCentral_4_B23",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      }
+    ]
+  },
+  "assets": []
+}

@@ -1,0 +1,84 @@
+import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+import { build } from "esbuild";
+
+const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
+const assert = (condition, message) => {
+  if (!condition) throw new Error(message);
+};
+const countyShape = await readJson("site/geo/counties.geojson");
+const states = await readJson("site/geo/states.geojson");
+const allCounties = new Map(countyShape.features.map((feature) => [feature.id, feature]));
+const allStates = new Set(states.features.map((feature) => feature.id));
+assert(allCounties.size === countyShape.features.length, "Duplicate county GEOID");
+assert(countyShape.features.every((feature) => allStates.has(feature.id.slice(0, 2))), "County without state geometry");
+
+const entries = [];
+const catalog = "catalog/us";
+for (const state of await readdir(catalog, { withFileTypes: true })) {
+  if (!state.isDirectory()) continue;
+  assert(/^\d{2}-[a-z]{2}$/.test(state.name), `Invalid state path ${state.name}`);
+  for (const county of await readdir(join(catalog, state.name), { withFileTypes: true })) {
+    if (!county.isDirectory()) continue;
+    const directory = join(catalog, state.name, county.name);
+    const path = `${directory}/dataset.json`;
+    const entry = await readJson(path);
+    const geoid = entry.geoid;
+    const shape = allCounties.get(geoid);
+    assert(typeof geoid === "string" && /^\d{5}$/.test(geoid) && shape, `Unknown GEOID in ${path}`);
+    assert(county.name.startsWith(`${geoid}-`) && /^[0-9]{5}-[a-z0-9-]+$/.test(county.name)
+      && state.name === `${geoid.slice(0, 2)}-${shape.properties.code.toLowerCase()}`, `GEOID/path mismatch in ${path}`);
+    assert(["processing", "sample", "partial", "available"].includes(entry.status), `Invalid status in ${path}`);
+    assert(Number.isInteger(entry.epsg) && entry.epsg > 0, `Missing CRS in ${path}`);
+    assert(entry.progress && ["footprintsQueued", "batchesQueued", "footprintsOutsideSurvey"].every(
+      (key) => Number.isSafeInteger(entry.progress[key]) && entry.progress[key] >= 0), `Invalid progress in ${path}`);
+    assert(entry.sources?.lidar?.length && entry.sources?.footprints?.release, `Missing provenance in ${path}`);
+    assert(Array.isArray(entry.assets), `Invalid assets in ${path}`);
+    assert(entry.status === "processing" || entry.assets.length, `Published entry has no assets in ${path}`);
+    assert(entry.status !== "processing" || entry.assets.length === 0, `Processing entry exposes assets in ${path}`);
+    assert(new Set(entry.assets.map((asset) => asset.url)).size === entry.assets.length, `Duplicate assets in ${path}`);
+    for (const asset of entry.assets) {
+      assert(typeof asset.url === "string" && typeof asset.label === "string" && asset.label
+        && Number.isSafeInteger(asset.bytes) && asset.bytes > 0 && /^[0-9a-f]{64}$/.test(asset.sha256)
+        && typeof asset.format === "string", `Invalid asset in ${path}`);
+      if (asset.url.startsWith("samples/")) {
+        assert(/^samples\/[a-z0-9.-]+$/.test(asset.url), `Invalid sample path in ${path}`);
+        const file = await readFile(join("site", asset.url));
+        assert(file.length < 5_000_000, `Tracked sample exceeds 5 MB in ${path}`);
+        assert(file.length === asset.bytes && createHash("sha256").update(file).digest("hex") === asset.sha256,
+          `Tracked sample checksum or size mismatch in ${path}`);
+      } else {
+        const url = new URL(asset.url);
+        assert(url.protocol === "https:" && !url.username && !url.password && !url.search && !url.hash,
+          `Asset needs a stable public HTTPS URL in ${path}`);
+        if (url.hostname === "github.com" && url.pathname.includes("/releases/download/")) {
+          assert(asset.bytes < 2 * 1024 ** 3, `GitHub Release asset exceeds the per-file limit in ${path}`);
+        }
+      }
+    }
+    if (entry.coverageFile !== undefined) {
+      assert(entry.coverageFile === "coverage.geojson", `Invalid coverage path in ${path}`);
+    }
+    const areas = entry.coverageFile ? await readJson(join(directory, entry.coverageFile)) : null;
+    if (areas) assert(areas.type === "FeatureCollection" && Array.isArray(areas.features),
+      `Invalid coverage geometry in ${path}`);
+    entries.push({ ...entry, path, areas });
+  }
+}
+assert(new Set(entries.map(({ geoid }) => geoid)).size === entries.length, "Duplicate catalog GEOID");
+
+await rm("dist", { recursive: true, force: true });
+await mkdir("dist");
+for (const name of ["index.html", "styles.css", "geo", "samples"]) {
+  const path = join("site", name);
+  if (await stat(path).catch((error) => { if (error.code !== "ENOENT") throw error; })) {
+    await cp(path, join("dist", name), { recursive: true });
+  }
+}
+await cp("catalog", "dist/catalog", { recursive: true });
+await writeFile("dist/.nojekyll", "");
+await writeFile("dist/catalog.json", JSON.stringify({ schemaVersion: 1, entries }) + "\n");
+await build({ entryPoints: ["site/explorer.js"], bundle: true, format: "esm", minify: true,
+  outfile: "dist/explorer.js", legalComments: "linked" });
+console.log(`Built ${allCounties.size} county equivalents, ${allStates.size} jurisdictions, and ${entries.length} catalog entries.`);

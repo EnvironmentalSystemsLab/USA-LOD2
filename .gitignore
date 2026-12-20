@@ -1,0 +1,16 @@
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+downloads/
+staging/
+*.las
+*.laz
+*.copc
+*.parquet
+massing.json
+reconstruction.json
+*.zip
+*.tar
+*.tar.gz
+!site/samples/ithaca-2026-12-20.zip

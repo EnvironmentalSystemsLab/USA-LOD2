@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore public LiDAR-derived LoD2 building model coverage across U.S. counties and county equivalents.">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Open LoD2 US · Coverage Explorer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./explorer.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Open LoD2 US home"><span class="brand-mark" aria-hidden="true">⌂</span> Open LoD2 <span class="brand-country">US</span></a>
+      <nav aria-label="Primary">
+        <a href="#explorer">Coverage explorer</a>
+        <a href="./catalog.json">Catalog JSON <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div>
+        <h1>U.S. building coverage</h1>
+        <p>Find LiDAR-derived LoD2 building models by county and see where reconstruction is underway.</p>
+      </div>
+      <dl class="stats" aria-label="Catalog totals">
+        <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
+        <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
+        <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
+      </dl>
+    </section>
+    <p id="load-status" role="status">Loading the coverage catalog…</p>
+    <section id="explorer" class="explorer" aria-label="Coverage explorer" hidden>
+      <div class="map-card">
+        <div class="map-head">
+          <div><h2 id="map-title">United States</h2><p id="map-description">Select a county to see its coverage.</p></div>
+          <div class="map-actions">
+            <button type="button" id="focus" hidden>Focus county</button>
+            <button type="button" id="reset">U.S. overview</button>
+          </div>
+        </div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="map" aria-label="Coverage map. Use the county list for keyboard selection." role="img"></canvas>
+          <span id="tooltip" class="tooltip" hidden></span>
+        </div>
+        <div class="map-footer">
+          <ul class="legend" aria-label="Coverage status legend">
+            <li><i class="swatch available"></i> Available</li>
+            <li><i class="swatch partial"></i> Partial</li>
+            <li><i class="swatch sample"></i> Sample</li>
+            <li><i class="swatch processing"></i> Processing</li>
+            <li><i class="swatch untracked"></i> Untracked</li>
+          </ul>
+          <span>2025 Census boundaries</span>
+        </div>
+      </div>
+      <aside class="sidebar" aria-label="County directory and details">
+        <div class="directory">
+          <h2>County directory</h2>
+          <label for="query">Search counties</label>
+          <input type="search" id="query" placeholder="County, state, or GEOID" autocomplete="off">
+          <label class="sr-only" for="state">State or territory</label>
+          <select id="state"><option value="">All states and territories</option></select>
+          <label class="toggle"><input id="tracked" type="checkbox" checked> Tracked counties only</label>
+          <ul id="results" class="results" aria-label="Matching counties"></ul>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+        <div id="details" class="details" aria-live="polite"></div>
+      </aside>
+    </section>
+    <details class="about">
+      <summary>About coverage and licensing</summary>
+      <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
+      <p>Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package.</p>
+    </details>
+  </main>
+  <footer class="footer"><div class="container">Open LoD2 US <span>U.S. building model catalog</span></div></footer>
+</body>
+</html>
