@@ -26,7 +26,7 @@
   --untracked: #d7d7d7;
   --canvas: #ededed;
   --plaster: #fcfcfc;
-  --tree-crown: #b7b7b7;
+  --tree-crown: #86b484;
   --tree-trunk: #767676;
   --lift: 0 2px 6px #0000000a, 0 6px 24px #0000000c;
   --header: 62px;
@@ -52,7 +52,7 @@
   --untracked: #414141;
   --canvas: #252525;
   --plaster: #c4c4c4;
-  --tree-crown: #686868;
+  --tree-crown: #598f68;
   --tree-trunk: #545454;
   --lift: 0 4px 20px #0004;
 }

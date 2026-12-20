@@ -20,7 +20,7 @@ The explorer opens on a downtown Ithaca model. Choose **Tile map** to browse 500
 
 **Download building tile** and **Download vegetation tile** save the complete layers for the active cell as compressed CityJSONSeq. Hiding trees, changing the camera, and changing the model colors do not affect downloads. Vegetation is offered only where published.
 
-The default massing view uses neutral materials. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
+The default massing view pairs monochrome buildings with green tree canopies. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
 
 The explorer loads the selected building tile on demand and keeps the original building and vegetation downloads on the [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/) host. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution; the separate USA-LOD2 sample ZIP remains covered by the license in the Tompkins County manifest.
 
