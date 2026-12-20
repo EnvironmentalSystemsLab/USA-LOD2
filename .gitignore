@@ -14,3 +14,4 @@ reconstruction.json
 *.tar
 *.tar.gz
 !site/samples/ithaca-2026-12-20.zip
+!docs/samples/ithaca-2026-12-20.zip

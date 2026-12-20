@@ -68,17 +68,18 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
 }
 assert(new Set(entries.map(({ geoid }) => geoid)).size === entries.length, "Duplicate catalog GEOID");
 
-await rm("dist", { recursive: true, force: true });
-await mkdir("dist");
+const output = process.argv.includes("--pages") ? "docs" : "dist";
+await rm(output, { recursive: true, force: true });
+await mkdir(output);
 for (const name of ["index.html", "styles.css", "geo", "samples"]) {
   const path = join("site", name);
   if (await stat(path).catch((error) => { if (error.code !== "ENOENT") throw error; })) {
-    await cp(path, join("dist", name), { recursive: true });
+    await cp(path, join(output, name), { recursive: true });
   }
 }
-await cp("catalog", "dist/catalog", { recursive: true });
-await writeFile("dist/.nojekyll", "");
-await writeFile("dist/catalog.json", JSON.stringify({ schemaVersion: 1, entries }) + "\n");
+await cp("catalog", join(output, "catalog"), { recursive: true });
+await writeFile(join(output, ".nojekyll"), "");
+await writeFile(join(output, "catalog.json"), JSON.stringify({ schemaVersion: 1, entries }) + "\n");
 await build({ entryPoints: ["site/explorer.js"], bundle: true, format: "esm", minify: true,
-  outfile: "dist/explorer.js", legalComments: "linked" });
+  outfile: join(output, "explorer.js"), legalComments: "linked" });
 console.log(`Built ${allCounties.size} county equivalents, ${allStates.size} jurisdictions, and ${entries.length} catalog entries.`);

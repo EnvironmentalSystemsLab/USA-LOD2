@@ -25,9 +25,10 @@ catalog/us/
       dataset.json
       coverage.geojson
 site/                            Coverage explorer, boundaries, and a small sample
+docs/                            Generated static files served by GitHub Pages
 scripts/                         Census import, catalog build, and release packager
 licenses/                        Data attribution and license notice
-.github/workflows/pages.yml      GitHub Pages build and deployment
+.github/workflows/pages.yml      Static site validation
 ```
 
 A state directory uses its two-digit Census code and postal abbreviation. A county directory uses the full five-digit GEOID and a readable name. Retain leading zeroes, use the GEOID as the join key, and record a boundary vintage when a county equivalent changes. Create a manifest when work starts or a verified download is available. The map can browse places with no manifest.
@@ -61,7 +62,9 @@ Each manifest records the point-cloud work units, footprint release, horizontal 
 
 ## Publish the index
 
-In the GitHub repository’s Pages settings, select **GitHub Actions** as the source. Pushes to `main` validate the catalog. Run the coverage workflow manually from `main` when you intend to publish the index. The site uses relative asset URLs and works from a repository path. The workflow publishes only the lightweight site artifact. [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+GitHub Pages serves the generated `docs/` directory from `main`. After changing the catalog or explorer, run `npm ci` and `npm run pages`, then commit the updated files in `docs/` with the source changes. The workflow checks that the committed site matches a fresh build. The generated index, catalog, boundaries, and sample use relative URLs so they work under the repository path.
+
+[GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
 
 ## Sources and licenses
 

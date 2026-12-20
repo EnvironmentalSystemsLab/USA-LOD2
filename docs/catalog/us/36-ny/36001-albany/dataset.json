@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "geoid": "36001",
+  "status": "processing",
+  "epsg": 26918,
+  "license": "ODbL-1.0",
+  "asOf": "2026-12-20",
+  "verticalReference": "NAVD88 elevations in metres",
+  "progress": {
+    "footprintsQueued": 134128,
+    "batchesQueued": 161,
+    "footprintsOutsideSurvey": 0
+  },
+  "sources": {
+    "footprints": {
+      "name": "Overture Buildings",
+      "release": "2026-12-16.0",
+      "url": "https://docs.overturemaps.org/guides/buildings/"
+    },
+    "lidar": [
+      {
+        "workUnit": "NY_Hudson_1_D22",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "NY_FEMAR2_Central_4_2018",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "NY_HudsonRiverRegion_1_2020",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "NY_Columbia_Rensselaer_2016",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      },
+      {
+        "workUnit": "NY_Schoharie_2014",
+        "program": "USGS 3DEP",
+        "url": "https://registry.opendata.aws/usgs-lidar/"
+      }
+    ]
+  },
+  "assets": []
+}
