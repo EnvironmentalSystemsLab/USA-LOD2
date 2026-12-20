@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { build } from "esbuild";
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -99,6 +99,20 @@ const notices = await Promise.all(softwareLicenses.map(async ([name, path]) =>
   `${name}\n\n${(await readFile(path, "utf8")).trim()}`));
 await writeFile(join(output, "software-notices.txt"), notices.join("\n\n---\n\n").replace(/[ \t]+$/gm, "") + "\n");
 await writeFile(join(output, "catalog.json"), JSON.stringify({ schemaVersion: 1, entries }) + "\n");
-await build({ entryPoints: ["site/explorer.js"], bundle: true, format: "esm", minify: true,
-  outdir: output, splitting: true, chunkNames: "assets/[name]-[hash]", legalComments: "linked" });
+const bundle = await build({
+  entryPoints: ["site/explorer.js"], bundle: true, format: "esm", minify: true,
+  outdir: output, splitting: true, metafile: true, entryNames: "[name]-[hash]",
+  chunkNames: "assets/[name]-[hash]", legalComments: "linked",
+});
+const entryFile = Object.keys(bundle.metafile.outputs).find(
+  (file) => bundle.metafile.outputs[file].entryPoint === "site/explorer.js",
+);
+assert(entryFile, "Explorer bundle entry missing");
+const indexPath = join(output, "index.html");
+const index = await readFile(indexPath, "utf8");
+const styles = await readFile(join(output, "styles.css"));
+const styleVersion = createHash("sha256").update(styles).digest("hex").slice(0, 12);
+await writeFile(indexPath, index
+  .replace("./explorer.js", `./${basename(entryFile)}`)
+  .replace("./styles.css", `./styles.css?v=${styleVersion}`));
 console.log(`Built ${allCounties.size} county equivalents, ${allStates.size} jurisdictions, and ${entries.length} catalog entries.`);
