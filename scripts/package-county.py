@@ -17,7 +17,7 @@ NAMES = ("massing.json", "reconstruction.json")
 
 def write_shard(directory, basename, batches, notice):
     path = directory / (basename + ".zip")
-    counts = dict(buildings=0, inferredBuildings=0, skipped=0, outside=0)
+    counts = dict(buildings=0, inferredBuildings=0, skipped=0, outside=0, trees=0, terrainTiles=0, terrainFaces=0)
     with ZipFile(path, "w", compression=ZIP_DEFLATED, compresslevel=5) as archive:
         archive.write(notice, "DATA-NOTICE.txt")
         for batch, files, totals in batches:
@@ -50,6 +50,19 @@ def collect(root, epsg, max_bytes):
         summary = json.loads(report.read_bytes())
         if summary["epsg"] != epsg or summary["formatVersion"] != 1:
             raise ValueError(f"Unexpected format or horizontal CRS in {report}")
+        terrain = folder / "terrain.json"
+        if terrain.is_file():
+            ground = json.loads(terrain.read_bytes())
+            if ground["formatVersion"] != 1 or ground["epsg"] != epsg:
+                raise ValueError(f"Unexpected terrain format or CRS in {terrain}")
+            totals = summary["totals"]
+            for key, count in (("terrainTiles", len(ground["tiles"])),
+                               ("terrainFaces", sum(len(t["faces"]) for t in ground["tiles"]))):
+                if totals.setdefault(key, count) != count:
+                    raise ValueError(f"Terrain count mismatch in {terrain}")
+            files.append(terrain)
+        elif summary["totals"].get("terrainFaces") or summary["totals"].get("terrainTiles"):
+            raise ValueError(f"Missing terrain in {folder.name}")
         size = sum(path.stat().st_size for path in files)
         if size > max_bytes:
             raise ValueError(f"Batch {folder.name} exceeds the shard target; increase --shard-mib")
@@ -102,7 +115,9 @@ def main():
         prefix = f"us-{geoid}-{args.version}"
         for index, group in enumerate(groups, 1):
             asset = write_shard(output, f"{prefix}-{index:04}", group, REPO / "licenses/data-notice.txt")
-            asset.update(label=f"LoD2 package {index} of {len(groups)}", format="Energy Atlas Massing v1 (ZIP)")
+            asset["label"] = f"LoD2 package {index} of {len(groups)}"
+            asset["format"] = ("EnergyAtlas Massing + terrain v1 (ZIP)" if asset["totals"]["terrainFaces"]
+                               else "Energy Atlas Massing v1 (ZIP)")
             if args.base_url:
                 asset["url"] = args.base_url.rstrip("/") + "/" + asset["file"]
             assets.append(asset)

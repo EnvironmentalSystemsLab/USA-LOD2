@@ -15,3 +15,6 @@ reconstruction.json
 *.tar.gz
 !site/samples/ithaca-2026-12-20.zip
 !docs/samples/ithaca-2026-12-20.zip
+
+!site/samples/ithaca-terrain-2026-12-20.zip
+!docs/samples/ithaca-terrain-2026-12-20.zip

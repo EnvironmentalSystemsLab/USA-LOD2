@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { build } from "esbuild";
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -68,6 +68,23 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         assert(layers.water?.type === "MultiPolygon" && ["roads", "major"].every(
           (name) => layers[name]?.type === "MultiLineString"), `Invalid basemap layers in ${path}`);
       }
+      if (entry.viewer.terrainCatalogue) {
+        const path = entry.viewer.terrainCatalogue;
+        assert(/^samples\/[a-z0-9-]+\/catalogue\.json$/.test(path), "Invalid terrain catalog path");
+        const relief = await readJson(join("site", path));
+        const ids = new Set();
+        for (const asset of relief.tiles) {
+          const id = asset.east + "_" + asset.north;
+          assert(Number.isSafeInteger(asset.east) && Number.isSafeInteger(asset.north) &&
+            !ids.has(id) && asset.layer === "terrain" && asset.file === "terrain/" + id + ".city.jsonl.gz",
+            "Invalid terrain tile " + id);
+          ids.add(id);
+          const data = await readFile(join("site", dirname(path), asset.file));
+          assert(data.length === asset.bytes && data.length < 5_000_000 &&
+            createHash("sha256").update(data).digest("hex") === asset.sha256, "Terrain mismatch " + id);
+        }
+        assert(ids.has(entry.viewer.featuredTile), "Missing terrain on the example tile");
+      }
       const viewer = new URL(entry.viewer.url);
       const catalogue = new URL(entry.viewer.catalogue);
       assert(typeof entry.viewer.name === "string" && entry.viewer.name && viewer.protocol === "https:"
@@ -99,7 +116,7 @@ await cp("catalog", join(output, "catalog"), { recursive: true });
 await writeFile(join(output, ".nojekyll"), "");
 await cp("licenses/data-notice.txt", join(output, "data-notice.txt"));
 const softwareLicenses = [["USA-LOD2", "LICENSE"],
-  ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "internmap", "three", "suncalc"].map((name) => [name, join("node_modules", name, "LICENSE")]),
+  ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "internmap", "three", "suncalc", "fflate"].map((name) => [name, join("node_modules", name, "LICENSE")]),
   ["Proj4js", "node_modules/proj4/LICENSE.md"],
   ["wkt-parser", "node_modules/wkt-parser/LICENSE.md"],
   ["mgrs", "node_modules/mgrs/license.md"],

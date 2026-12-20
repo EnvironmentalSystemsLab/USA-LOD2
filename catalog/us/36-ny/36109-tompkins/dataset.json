@@ -47,28 +47,34 @@
   },
   "assets": [
     {
-      "label": "Download Ithaca sample",
-      "format": "Energy Atlas Massing v1 (ZIP)",
-      "url": "samples/ithaca-2026-12-20.zip",
-      "bytes": 60582,
-      "sha256": "15e4a200611ad9f9eb3d60cf2336b857fe87fcb74656d75d38740bc670e0b123"
+      "label": "Download Ithaca sample with terrain",
+      "format": "EnergyAtlas Massing + terrain v1 (ZIP)",
+      "url": "samples/ithaca-terrain-2026-12-20.zip",
+      "bytes": 145328,
+      "sha256": "2d39b9fa378fbf31fd66210c45e13bc5211f93c42ec106ee5524ee9c0cefa946"
     }
   ],
   "note": "The Ithaca study area is downloadable. County-wide processing is underway.",
   "coverageFile": "coverage.geojson",
   "sample": {
     "fitted": 40,
-    "inferred": 15
+    "inferred": 15,
+    "trees": 582,
+    "terrainFaces": 13272
   },
   "viewer": {
     "name": "Ithaca3d",
     "location": "Ithaca, NY",
     "city": "Ithaca",
     "timeZone": "America/New_York",
-    "center": [-76.4966, 42.4396],
+    "center": [
+      -76.4966,
+      42.4396
+    ],
     "basemap": "geo/ithaca.json",
     "featuredTile": "376500_4699500",
     "url": "https://es.aap.cornell.edu/Ithaca3d/",
-    "catalogue": "https://es.aap.cornell.edu/Ithaca3d/catalogue.json"
+    "catalogue": "https://es.aap.cornell.edu/Ithaca3d/catalogue.json",
+    "terrainCatalogue": "samples/ithaca-terrain/catalogue.json"
   }
 }

@@ -56,7 +56,24 @@
               <button id="next" title="Next tile" aria-label="Next tile"><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           </div>
-          <template id="download-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg></template>
+          <template id="tile-download">
+            <div class="split-download">
+              <button class="save-layers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg><span></span></button>
+              <details class="layer-picker">
+                <summary aria-label="Choose download layers" title="Choose download layers">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="layer-list">
+                  <strong>Download layers</strong>
+                  <label><input type="checkbox" value="buildings" checked>Buildings</label>
+                  <label><input type="checkbox" value="vegetation" checked>Vegetation</label>
+                  <label><input type="checkbox" value="terrain" checked>Terrain</label>
+                  <button class="save-selection">Download selected</button>
+                </div>
+              </details>
+              <div class="download-error" role="alert" hidden></div>
+            </div>
+          </template>
           <div id="tile-links" aria-label="Tile downloads"></div>
           <a id="city-source" class="source">Ithaca3d ↗</a>
           <div id="viewer-layout" hidden>
@@ -80,6 +97,10 @@
                 <p id="sun-status" aria-live="polite"></p>
               </div>
               <label class="toggle"><input type="checkbox" id="mesh-wires"> Building mesh wires</label>
+              <div id="terrain-toggle" hidden>
+                <label class="toggle"><input type="checkbox" id="show-terrain" checked> Show terrain</label>
+                <p id="terrain-info"></p>
+              </div>
               <div id="tree-toggle" hidden>
                 <label class="toggle"><input type="checkbox" id="show-trees" checked> Show trees</label>
                 <label for="transparency">Tree transparency <output id="alpha" for="transparency">0%</output></label>
@@ -100,9 +121,11 @@
             <option value="massing">Massing</option>
             <option value="confidence">Roof confidence</option>
             <option value="height">Building height</option>
+            <option value="elevation" id="elevation-mode">Terrain elevation</option>
             <option value="roof">Roof source</option>
           </select></label>
           <div class="color-key">
+            <div class="ramp" id="elevation-key" hidden><span id="elevation-min"></span><i></i><span id="elevation-max"></span></div>
             <div class="ramp" id="height-key" hidden>0 m<i></i><span id="height-max"></span></div>
             <ul id="roof-key" class="legend" aria-label="Roof colors" hidden>
               <li><i class="swatch fitted-roof"></i>LiDAR-fitted</li>
@@ -169,7 +192,7 @@
               <p id="cell-counts" aria-live="polite"></p>
               <button id="grid-open" class="download">Open 3D ↗</button>
               <div id="grid-downloads"></div>
-              <p>Downloads include the entire tile in compressed CityJSONSeq format.</p>
+              <p>Download the whole tile as a ZIP or use the arrow to choose layers. Single layers are compressed CityJSONSeq files.</p>
             </div>
           </aside>
           <aside class="sidebar" id="county-sidebar" aria-label="County directory and details">
@@ -191,6 +214,7 @@
     <details class="container about">
       <summary>About coverage and licensing</summary>
       <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
+      <p>Ithaca terrain uses USGS 3DEP Finger Lakes 2020 ground and water returns on a 3 m grid. Heights are in metres above NAVD88. Horizontal alignment is approximate. Gaps indicate insufficient LiDAR support.</p>
       <p>Ithaca streets and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a>. Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
     </details>
   </main>

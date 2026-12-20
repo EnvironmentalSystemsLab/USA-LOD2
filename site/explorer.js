@@ -1,3 +1,4 @@
+import { mountDownload } from "./downloads.js";
 import { interpolateTurbo } from "d3-scale-chromatic";
 import { geoAlbersUsa, geoMercator, geoPath } from "d3-geo";
 
@@ -102,6 +103,7 @@ async function start() {
   let city = null;
   let cityRequest;
   let tileRequest;
+  let downloadRequest;
   let preview;
   let tileShapes = [];
   let hoveredTile;
@@ -182,7 +184,7 @@ async function start() {
   syncTime();
   const settings = () => ({
     shadows: $("show-shadows").checked, date: sunDate, time: sunTime,
-    trees: $("show-trees").checked, transparency: $("transparency").valueAsNumber, meshWires: $("mesh-wires").checked,
+    terrain: $("show-terrain").checked, trees: $("show-trees").checked, transparency: $("transparency").valueAsNumber, meshWires: $("mesh-wires").checked,
   });
   function customize(event) {
     if (event.target === slider) time.valueAsNumber = slider.valueAsNumber * 60000;
@@ -190,6 +192,10 @@ async function start() {
     if (time.value && time.validity.valid) {
       sunTime = time.value;
       syncTime();
+    }
+    if (event.target === $("show-terrain") && !event.target.checked && $("mode").value === "elevation") {
+      $("mode").value = "massing";
+      updateMode();
     }
     const display = settings();
     $("alpha").value = display.transparency + "%";
@@ -208,18 +214,28 @@ async function start() {
   function updateMode() {
     const mode = $("mode").value;
     $("confidence-summary").setAttribute("aria-pressed", String(mode === "confidence"));
-    for (const key of ["massing", "roof", "height", "confidence"]) $(key + "-key").hidden = mode !== key;
+    if (mode === "elevation" && !$("show-terrain").checked) {
+      $("show-terrain").checked = true;
+      preview?.customize(settings());
+    }
+    for (const key of ["massing", "roof", "height", "confidence", "elevation"]) $(key + "-key").hidden = mode !== key;
     preview?.recolor(mode);
   }
   $("mode").addEventListener("change", updateMode);
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    if ($("tile-picker").open) $("tile-picker").open = false;
+    const layers = document.querySelector(".layer-picker[open]");
+    if (layers) {
+      layers.open = false;
+      layers.querySelector("summary").focus();
+    } else if ($("tile-picker").open) $("tile-picker").open = false;
     else if (!$("custom-panel").hidden) customization(false);
     else if (!$("inspector").hidden) inspector(false);
     else if (document.body.classList.contains("focus-mode")) focusMode(false);
   });
   document.addEventListener("pointerdown", (event) => {
+    const layers = document.querySelector(".layer-picker[open]");
+    if (layers && !layers.contains(event.target)) layers.open = false;
     if (!$("tile-picker").contains(event.target)) $("tile-picker").open = false;
   });
   function disposePreview() {
@@ -234,6 +250,7 @@ async function start() {
   }
 
   function closeCity() {
+    downloadRequest?.abort();
     cityRequest?.abort();
     tileRequest?.abort();
     cityRequest = tileRequest = undefined;
@@ -248,6 +265,7 @@ async function start() {
     $("open-tile").hidden = true;
     $("grid-key").hidden = true;
     $("tile-links").replaceChildren();
+    $("grid-downloads").replaceChildren();
     $("tile-picker").open = false;
     sceneMode(false);
     $("city-controls").hidden = true;
@@ -321,18 +339,10 @@ async function start() {
     }
   }
 
-  function tileDownloads(tile) {
-    const downloads = [];
-    for (const [layer, label] of [["buildings", "Download building tile"], ["vegetation", "Download vegetation tile"]]) {
-      if (!tile[layer]) continue;
-      const download = link("", tile[layer].url);
-      download.append(elem("span", label));
-      download.download = layer + "-" + tile.id + ".city.jsonl.gz";
-      download.title = download.download;
-      download.prepend($("download-icon").content.cloneNode(true));
-      downloads.push(download);
-    }
-    return downloads;
+  function tileDownloads(host, tile) {
+    downloadRequest?.abort();
+    downloadRequest = new AbortController();
+    mountDownload($(host), tile, downloadRequest.signal);
   }
 
   function selectCell(tile, update = true) {
@@ -340,7 +350,8 @@ async function start() {
     $("grid-select").value = tile.id;
     $("cell-counts").textContent = format(tile.buildings.count) + " buildings" +
       (tile.vegetation ? " · " + format(tile.vegetation.count) + " trees" : "");
-    $("grid-downloads").replaceChildren(...tileDownloads(tile));
+    if (tile.terrain) $("cell-counts").append(" · Terrain");
+    tileDownloads("grid-downloads", tile);
     if (update) history.replaceState(null, "", gridLink(selected, tile.id));
     draw();
   }
@@ -360,7 +371,7 @@ async function start() {
     city.active = tile;
     $("city-tile").value = tile.id;
     $("tile-label").textContent = tile.id.replace("_", ", ");
-    $("tile-links").replaceChildren(...tileDownloads(tile));
+    tileDownloads("tile-links", tile);
     lastModel = { county: selected, tile: tile.id };
     const counts = `${format(tile.buildings.count)} buildings`;
     const trees = tile.vegetation ? ` and ${format(tile.vegetation.count)} trees` : "";
@@ -369,14 +380,19 @@ async function start() {
     if (updateHash) history.replaceState(null, "", `#county=${selected.id}&tile=${tile.id}`);
 
     try {
-      const forestRequest = tile.vegetation
-        ? city.tilesModule.loadVegetationTile(tile, request.signal).catch((error) => {
-          if (!request.signal.aborted) console.warn("Unable to load tree tile", error);
+      const optional = async (layer, loader) => {
+        if (!tile[layer]) return null;
+        try {
+          return await loader(tile, request.signal);
+        } catch (error) {
+          if (!request.signal.aborted) console.warn("Unable to load " + layer, error);
           return null;
-        })
-        : null;
-      const [{ previewTile }, models, forest] = await Promise.all([
-        import("./city-viewer.js"), city.tilesModule.loadBuildingTile(tile, request.signal), forestRequest,
+        }
+      };
+      const [{ previewTile }, models, forest, terrain] = await Promise.all([
+        import("./city-viewer.js"), city.tilesModule.loadBuildingTile(tile, request.signal),
+        optional("vegetation", city.tilesModule.loadVegetationTile),
+        optional("terrain", city.tilesModule.loadTerrainTile),
       ]);
       if (request.signal.aborted) return;
       $("viewer-layout").hidden = false;
@@ -387,7 +403,19 @@ async function start() {
           $("selection-key").hidden = !active;
           inspector(active);
         },
-      }, models, tile, forest);
+      }, models, tile, forest, terrain);
+      const relief = preview.terrain;
+      $("terrain-toggle").hidden = !relief;
+      $("elevation-mode").disabled = !relief;
+      if (relief) {
+        $("elevation-min").textContent = relief.min + " m";
+        $("elevation-max").textContent = relief.max + " m";
+        $("terrain-info").textContent = relief.min + "–" + relief.max + " m · " +
+          format(relief.faces) + " triangles";
+      } else if ($("mode").value === "elevation") {
+        $("mode").value = "massing";
+        updateMode();
+      }
       for (const [level, count] of Object.entries(preview.confidenceCounts)) {
         $(level + "-count").textContent = format(count) + " " + level;
       }
@@ -399,7 +427,8 @@ async function start() {
       $("height-max").textContent = preview.heightMax + " m";
       $("tree-toggle").hidden = !preview.treeCount;
       $("viewer-key").hidden = false;
-      $("city-status").textContent = `${format(preview.count)} buildings${treeStatus}`;
+      const land = relief ? " · Terrain" : tile.terrain ? " · Terrain unavailable" : "";
+      $("city-status").textContent = `${format(preview.count)} buildings${treeStatus}${land}`;
     } catch (error) {
       if (!request.signal.aborted) {
         $("viewer-layout").hidden = true;

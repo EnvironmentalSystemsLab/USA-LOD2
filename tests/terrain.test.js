@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { unzipSync } from "fflate";
+import { terrainGeometry } from "../site/city-viewer.js";
+import { tileFile } from "../site/downloads.js";
+
+const id = "378000_4699000";
+const root = new URL("../site/samples/ithaca-terrain/", import.meta.url);
+
+test("Ithaca terrain shares the model origin, faces up and keeps the published elevations", () => {
+  const catalog = JSON.parse(readFileSync(new URL("catalogue.json", root)));
+  const asset = catalog.tiles.find(({ east, north }) => east + "_" + north === id);
+  const bytes = readFileSync(new URL(asset.file, root));
+  const [header, ...features] = gunzipSync(bytes).toString().trim().split("\n").map(line => JSON.parse(line));
+  const origin = [asset.east + 250, asset.north + 250, 200];
+  const geometry = terrainGeometry({ header, features }, origin);
+  assert.equal(geometry.index.count, asset.faces * 3);
+  assert.equal(geometry.attributes.position.count, asset.vertices);
+  assert.deepEqual(geometry.userData, { min: 182, max: 250, faces: asset.faces });
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox;
+  assert.ok(min.x >= -250 && max.x <= 250 && min.z >= -250 && max.z <= 250);
+  assert.ok(Math.abs(min.y + 200 - asset.bounds[2]) < 0.001);
+  assert.ok(Math.abs(max.y + 200 - asset.bounds[5]) < 0.001);
+  const { normal } = geometry.attributes;
+  for (const index of geometry.index.array) assert.ok(normal.getY(index) > 0);
+  geometry.dispose();
+
+  Object.values(features[0].CityObjects)[0].geometry[0].boundaries[0][0][0] = asset.vertices;
+  assert.throws(() => terrainGeometry({ header, features }, origin), /Invalid terrain triangle/);
+});
+
+test("downloads preserve exactly the requested compressed layers", async () => {
+  const tile = { id };
+  const expected = {};
+  const layers = ["buildings", "vegetation", "terrain"];
+  for (const layer of layers) {
+    const bytes = gzipSync(JSON.stringify({ type: "CityJSON", layer }) + "\n");
+    tile[layer] = { url: "data:application/gzip;base64," + bytes.toString("base64") };
+    expected[layer] = bytes;
+  }
+  for (const selection of [layers, ["buildings", "terrain"], ["terrain"]]) {
+    const [name, blob] = await tileFile(tile, selection);
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const files = selection.length === 1 ? { [name]: bytes } : unzipSync(bytes);
+    assert.equal(Object.keys(files).length, selection.length);
+    for (const layer of selection) {
+      assert.deepEqual(Buffer.from(files[layer + "-" + id + ".city.jsonl.gz"]), expected[layer]);
+    }
+  }
+  await assert.rejects(tileFile(tile, []), /Missing layer/);
+  await assert.rejects(tileFile({ id }, ["terrain"]), /Missing layer/);
+});

@@ -232,6 +232,50 @@ function inspect(panel, mesh, header) {
   panel.append(rating, reason, list, download);
 }
 
+// CityJSON TINRelief vertices use the same tile-local east/up/south frame as the shells.
+export function terrainGeometry({ header, features }, origin) {
+  const positions = [];
+  const indices = [];
+  let low = Infinity, high = -Infinity;
+  for (const feature of features) {
+    const start = positions.length / 3;
+    for (const vertex of feature.vertices) {
+      const p = decodeVertex(vertex, header.transform, origin);
+      low = Math.min(low, p.z + origin[2]);
+      high = Math.max(high, p.z + origin[2]);
+      positions.push(p.x, p.z, -p.y);
+    }
+    for (const relief of Object.values(feature.CityObjects)) {
+      if (relief.type !== "TINRelief") continue;
+      for (const surface of relief.geometry ?? []) {
+        if (!["CompositeSurface", "MultiSurface"].includes(surface.type)) continue;
+        for (const rings of surface.boundaries) {
+          if (rings.length !== 1 || rings[0].length !== 3 ||
+              rings[0].some((i) => !Number.isInteger(i) || i < 0 || i >= feature.vertices.length)) {
+            throw new Error("Invalid terrain triangle");
+          }
+          for (const i of rings[0]) indices.push(start + i);
+        }
+      }
+    }
+  }
+  if (!indices.length || !Number.isFinite(low + high)) throw new Error("No usable terrain surface");
+  const min = Math.floor(low), max = Math.max(min + 1, Math.ceil(high));
+  const ramp = Array.from({ length: 256 }, (_, i) => new Color(interpolateTurbo(i / 255)));
+  const colors = new Float32Array(positions.length);
+  for (let i = 0; i < positions.length; i += 3) {
+    const t = (positions[i + 1] + origin[2] - min) / (max - min);
+    ramp[Math.round(t * 255)].toArray(colors, i);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.userData = { min, max, faces: indices.length / 3 };
+  return geometry;
+}
+
 // Only shadows are drawn on this interpolated surface. The source coordinates stay intact.
 function shadowSurface(group, vegetation, bounds) {
   const anchors = group.children.map(({ geometry: { boundingBox: box } }) => {
@@ -291,7 +335,7 @@ function buildingLines(group, wires) {
   return lines;
 }
 
-export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick, display, sunStatus }, data, tile, forest) {
+export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick, display, sunStatus }, data, tile, forest, terrain) {
   const { header } = data;
   const origin = [tile.east + tile.size / 2, tile.north + tile.size / 2,
     header.metadata.geographicalExtent?.[2] ?? 0];
@@ -339,9 +383,20 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     scene.add(vegetation.group);
     bounds.union(new Box3().setFromObject(vegetation.group));
   }
+  let land;
+  if (terrain) {
+    try {
+      land = new Mesh(terrainGeometry(terrain, origin), new MeshStandardMaterial({ roughness: 1 }));
+      land.castShadow = land.receiveShadow = true;
+      bounds.union(new Box3().setFromObject(land));
+      scene.add(land);
+    } catch (error) {
+      console.warn("Unable to display terrain", error);
+    }
+  }
   const center = bounds.getCenter(new Vector3());
   const span = Math.max(bounds.getSize(new Vector3()).length(), 45);
-  const ground = shadowSurface(group, vegetation, bounds);
+  let ground;
   const outlines = buildingLines(group, false);
   let wires;
   scene.add(outlines);
@@ -361,7 +416,6 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     }
     sunlight.visible = Boolean(daylight);
     sunlight.castShadow = cast;
-    ground.visible = cast;
     renderer.shadowMap.enabled = cast;
     renderer.shadowMap.needsUpdate = cast;
     sunStatus.textContent = !sun ? "Clock change · Choose another local time"
@@ -369,8 +423,20 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
         ? "Sun elevation " + sun.elevation.toFixed(1) + "°"
         : "Sun below horizon · No shadows");
   }
-  function customize({ trees, transparency, meshWires, shadows, date, time }) {
+  function customize({ trees, transparency, terrain, meshWires, shadows, date, time }) {
     updateSun(date, time, shadows);
+    if (land && land.visible !== terrain) {
+      land.visible = land.castShadow = terrain;
+      renderer.shadowMap.needsUpdate = true;
+    }
+    // Preserve the old shadow-only receiver when relief is unavailable or hidden.
+    const fallback = !land?.visible && sunlight.castShadow;
+    if (fallback && !ground) {
+      ground = shadowSurface(group, vegetation, bounds);
+      ground.material.opacity = document.documentElement.dataset.theme === "dark" ? .68 : .26;
+      scene.add(ground);
+    }
+    if (ground) ground.visible = fallback;
     if (meshWires && !wires) {
       wires = buildingLines(group, true);
       scene.add(wires);
@@ -410,14 +476,22 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   sunlight.shadow.radius = 2.6;
   sunlight.shadow.normalBias = .28;
   sunlight.shadow.bias = -.00004;
-  scene.add(group, ground, new HemisphereLight("#fff", "#949494", 1.55), sunlight, sunlight.target);
+  scene.add(group, new HemisphereLight("#fff", "#949494", 1.55), sunlight, sunlight.target);
   const heightMax = Math.max(5, Math.ceil(Math.max(...group.children.map(
     (mesh) => mesh.userData.height)) / 5) * 5);
   function paint() {
     renderer.setClearColor(color("--canvas"));
     selectedMaterial.color.copy(color("--accent"));
     selectedMaterial.emissive.copy(selectedMaterial.color);
-    ground.material.opacity = document.documentElement.dataset.theme === "dark" ? .68 : .26;
+    if (ground) ground.material.opacity = document.documentElement.dataset.theme === "dark" ? .68 : .26;
+    if (land) {
+      const elevation = mode === "elevation";
+      land.material.color.copy(elevation ? new Color("#ffffff") : color("--terrain"));
+      if (land.material.vertexColors !== elevation) {
+        land.material.vertexColors = elevation;
+        land.material.needsUpdate = true;
+      }
+    }
     for (const tree of vegetation?.group.children ?? []) tree.material.color.copy(color(tree.userData.tone));
     const plaster = color("--plaster");
     const confidenceColors = Object.fromEntries(Object.keys(confidenceCounts).map(
@@ -527,11 +601,13 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     pointer.set((event.clientX - box.left) * 2 / box.width - 1,
       1 - (event.clientY - box.top) * 2 / box.height);
     ray.setFromCamera(pointer, camera);
-    select(ray.intersectObjects(group.children, false)[0]?.object);
+    const hit = ray.intersectObjects(group.children, false)[0];
+    const occluded = hit && land?.visible && ray.intersectObject(land, false)[0]?.distance < hit.distance;
+    select(occluded ? undefined : hit?.object);
   });
 
   return {
-    count: byId.size, heightMax, confidenceCounts,
+    count: byId.size, heightMax, confidenceCounts, terrain: land?.geometry.userData,
     recolor(next = mode) {
       mode = next;
       paint();
@@ -560,8 +636,10 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
         lines?.geometry.dispose();
         lines?.material.dispose();
       }
-      ground.geometry.dispose();
-      ground.material.dispose();
+      for (const surface of [ground, land]) {
+        surface?.geometry.dispose();
+        surface?.material.dispose();
+      }
       sunlight.shadow.dispose();
       material.dispose();
       selectedMaterial.dispose();

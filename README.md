@@ -1,5 +1,5 @@
 # USA-LOD2
-US Buildings
+US buildings, vegetation and terrain
 
 Open LoD2 US catalogs LiDAR-derived building models by U.S. county and county equivalent, using five-character Census GEOIDs. The coverage explorer includes all 50 states, the District of Columbia, Puerto Rico, and four other U.S. territories. Downloadable study areas and work in progress are marked separately.
 
@@ -20,19 +20,37 @@ From the **U.S. map**, click the blue **Ithaca · 3D** marker or browse New York
 
 On the [Ithaca grid](https://es.aap.cornell.edu/USA-LOD2/#county=36109&city=Ithaca), color indicates building count per 500 m cell. Click a cell to update the downloads. Double-click it or choose **Open 3D** to view the model. The same controls work with the tile list. **Tile grid** returns to the selected cell. A link such as `#county=36109&tile=376500_4699500` opens that model directly.
 
-**Download building tile** and **Download vegetation tile** save the complete layers for the active cell as compressed CityJSONSeq. Hiding trees, changing the camera, and changing the model colors do not affect downloads. Vegetation is offered only where published.
+**Download all 3 layers** saves buildings, vegetation and terrain for the selected cell in one ZIP. Use the arrow on the button to choose a subset in the grid or 3D view. One layer downloads directly as a gzip-compressed CityJSONSeq file. Multiple layers download as a ZIP containing those files. Display settings never change the exported data.
 
-The default massing view pairs outlined buildings with green tree canopies. **Customize** shows tree visibility, tree transparency and building mesh wires. These settings carry over between tiles in the same session. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
+Try the [hillside example](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=378000_4699000). Choose **Terrain elevation** to see a Turbo scale in metres above NAVD88, adjusted to the cell. Toggle **Show terrain** in **Customize** to expose the building bases.
 
-In **Customize**, toggle **Show shadows** or set **Date** and **Local time**. Drag the time slider to see the sun move across the tile. The initial view uses June 21 at 4 p.m. in the city’s time zone. The date, time and shadow preference carry over between tiles. SunCalc estimates the sun direction from the tile center. Below the horizon the viewer keeps ambient lighting and hides cast shadows. A skipped daylight-saving hour has no solar position, and a repeated hour uses the earlier occurrence. Shadows are illustrative, with approximate ground and no surrounding tiles.
+The default massing view pairs outlined buildings with green tree canopies. **Customize** shows tree visibility, tree transparency and building mesh wires. These settings carry over between tiles in the same session. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. The terrain receives shadows. With terrain hidden or unavailable, a surface interpolated from model bases receives shadows for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
 
-The explorer loads the selected building tile on demand and keeps the original building and vegetation downloads on the [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/) host. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution; the separate USA-LOD2 sample ZIP remains covered by the license in the Tompkins County manifest.
+In **Customize**, toggle **Show shadows** or set **Date** and **Local time**. Drag the time slider to see the sun move across the tile. The initial view uses June 21 at 4 p.m. in the city’s time zone. The date, time and shadow preference carry over between tiles. SunCalc estimates the sun direction from the tile center. Below the horizon the viewer keeps ambient lighting and hides cast shadows. A skipped daylight-saving hour has no solar position, and a repeated hour uses the earlier occurrence. Shadows are illustrative and omit surrounding tiles.
+
+The explorer loads buildings and vegetation on demand from [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/). Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution.
+
+### Terrain examples and source data
+
+The [terrain catalog](site/samples/ithaca-terrain/catalogue.json) covers all 83 Ithaca cells. EnergyAtlas reconstructed a 3 m grid using USGS 3DEP NY_FingerLakes_1_2020 ground and water returns (classes 2 and 9) with 45 m of context around each cell. Areas without nearby support remain open. Each file contains a CityJSONSeq 2.0 `TINRelief` with triangle indices in a `CompositeSurface`.
+
+The grid uses the Ithaca3d frame (EPSG:6347 horizontally and NAVD88 in metres vertically). The conversion from cached EPSG:26918 coordinates used an approximate datum transformation with no horizontal shift because local correction grids were unavailable. Allow for horizontal uncertainty when comparing these examples with survey data.
+
+To publish a companion catalog, put EnergyAtlas v1 terrain JSON files with aligned 500 m cores in one directory. Supply the actual source and CRS, then set `viewer.terrainCatalogue` to the site-relative catalog path in the county manifest. A terrain layer in the primary city catalog takes precedence.
+
+```sh
+python3 scripts/publish-terrain.py /path/to/aligned-cells site/samples/ithaca-terrain \
+  --epsg 6347 --vertical-epsg 5703 \
+  --source 'USGS 3DEP NY_FingerLakes_1_2020 ground and water returns · EnergyAtlas 936f75e7'
+```
+
+The separate [55-building EnergyAtlas sample](https://es.aap.cornell.edu/USA-LOD2/samples/ithaca-terrain-2026-12-20.zip) includes `massing.json`, `reconstruction.json` and `terrain.json` in the native EPSG:26918 frame. The Tompkins County manifest records its checksum and license.
 
 ### Reading roof confidence
 
 Select **Roof confidence** to map the tile’s high, medium and low counts onto the roofs. Following Gheospatial’s `Building.RoofCertainty`, a fitted roof scores high below 0.2 m P90, medium from 0.2 m up to 0.5 m, and low at 0.5 m or above. Inferred and unscored roofs always score low. P90 is the 90th percentile of absolute vertical differences from supporting LiDAR points. This measures agreement with those points. It does not establish accuracy against an independent survey.
 
-Select a building to see its method, return count, grid coverage, median error and P90 when published. Run `node --test` for the classification checks.
+Select a building to see its method, return count, grid coverage, median error and P90 when published. Run `node --test` for roof, sunlight, terrain and download checks.
 
 ### Street and water context
 
@@ -52,7 +70,7 @@ catalog/us/
     36109-tompkins/
       dataset.json
       coverage.geojson
-site/                            Coverage explorer, boundaries, and a small sample
+site/                            Coverage explorer, boundaries, and example tiles
 docs/                            Generated static files served by GitHub Pages
 scripts/                         Census import, catalog build, and release packager
 licenses/                        Data attribution and license notice
@@ -71,7 +89,7 @@ A state directory uses its two-digit Census code and postal abbreviation. A coun
 
 ## Releases without Git LFS
 
-Keep the manifests, display boundaries, website, and tiny example in Git. Publish production models as immutable GitHub Release assets or HTTPS objects. Keep the point clouds and intermediate files on the processing host or in a separate data store. A production shard contains Energy Atlas `massing.json` meshes and `reconstruction.json` fit reports for one or more buffered processing batches.
+Keep the manifests, display boundaries, website, and example tiles in Git. Publish production models as immutable GitHub Release assets or HTTPS objects. Keep the point clouds and intermediate files on the processing host or in a separate data store. A production shard contains Energy Atlas `massing.json` meshes and `reconstruction.json` fit reports for one or more buffered processing batches. The packager also includes each batch’s native `terrain.json` when present and verifies its tile and face counts against the report.
 
 The packager reads completed Spark batch folders, creates checksummed ZIP shards, and writes a release manifest. Stage a specific, completed set of batches for each immutable version:
 
