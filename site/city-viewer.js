@@ -335,6 +335,17 @@ function buildingLines(group, wires) {
   return lines;
 }
 
+// Frame the buildings in the opening view, even when they occupy only one edge of the tile.
+export function buildingViewHalfHeight(bounds, aspect) {
+  const size = bounds.getSize(new Vector3()).multiplyScalar(.5);
+  const forward = angle.clone().normalize();
+  const right = new Vector3(0, 1, 0).cross(forward).normalize();
+  const up = forward.clone().cross(right);
+  const projectedExtent = (axis) =>
+    Math.abs(axis.x) * size.x + Math.abs(axis.y) * size.y + Math.abs(axis.z) * size.z;
+  return Math.max(12 / Math.min(aspect, 1), 1.14 * Math.max(projectedExtent(up), projectedExtent(right) / aspect));
+}
+
 export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick, display, sunStatus }, data, tile, forest, terrain) {
   const { header } = data;
   const origin = [tile.east + tile.size / 2, tile.north + tile.size / 2,
@@ -378,7 +389,9 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   renderer.domElement.setAttribute("aria-label", "Interactive 3D tile. Use the building list to inspect a model.");
   host.replaceChildren(renderer.domElement);
   const scene = new Scene();
-  const bounds = new Box3().setFromObject(group);
+  const buildingBounds = new Box3().setFromObject(group);
+  const buildingCenter = buildingBounds.getCenter(new Vector3());
+  const bounds = buildingBounds.clone();
   if (vegetation) {
     scene.add(vegetation.group);
     bounds.union(new Box3().setFromObject(vegetation.group));
@@ -533,10 +546,9 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
     const aspect = width / height;
-    // Fill the view with the district. Plan view always fits the entire tile.
     const size = bounds.getSize(new Vector3());
     const half = planMode ? Math.max(size.x / aspect, size.z) * .54
-      : Math.max(size.x, size.z, 45) * .41 / Math.min(1.9, Math.max(.85, aspect));
+      : buildingViewHalfHeight(buildingBounds, aspect);
     camera.left = -half * aspect;
     camera.right = half * aspect;
     camera.top = half;
@@ -547,8 +559,8 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   };
   const setView = (direction, overhead = false) => {
     planMode = overhead;
-    controls.target.copy(center);
-    camera.position.copy(center).addScaledVector(direction, span * 1.75);
+    controls.target.copy(overhead ? center : buildingCenter);
+    camera.position.copy(controls.target).addScaledVector(direction, span * 1.75);
     camera.zoom = 1;
     camera.updateProjectionMatrix();
     controls.update();
