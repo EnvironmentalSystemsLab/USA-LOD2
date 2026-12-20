@@ -79,6 +79,12 @@ for (const name of ["index.html", "styles.css", "geo", "samples"]) {
 }
 await cp("catalog", join(output, "catalog"), { recursive: true });
 await writeFile(join(output, ".nojekyll"), "");
+await cp("licenses/data-notice.txt", join(output, "data-notice.txt"));
+const softwareLicenses = [["USA-LOD2", "LICENSE"],
+  ...["d3-geo", "d3-array", "internmap"].map((name) => [name, join("node_modules", name, "LICENSE")])];
+const notices = await Promise.all(softwareLicenses.map(async ([name, path]) =>
+  `${name}\n\n${(await readFile(path, "utf8")).trim()}`));
+await writeFile(join(output, "software-notices.txt"), notices.join("\n\n---\n\n") + "\n");
 await writeFile(join(output, "catalog.json"), JSON.stringify({ schemaVersion: 1, entries }) + "\n");
 await build({ entryPoints: ["site/explorer.js"], bundle: true, format: "esm", minify: true,
   outfile: join(output, "explorer.js"), legalComments: "linked" });

@@ -1,0 +1,17 @@
+Open LoD2 US data notice
+
+Model databases derived from Overture Maps Buildings are available under the
+Open Data Commons Open Database License 1.0 (ODbL).
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Contains data from Overture Maps Foundation and OpenStreetMap contributors.
+https://docs.overturemaps.org/attribution/
+https://www.openstreetmap.org/copyright
+
+LiDAR source: U.S. Geological Survey 3D Elevation Program (3DEP), unless
+a county manifest identifies another source.
+https://www.usgs.gov/3d-elevation-program
+
+The county manifest and per-batch reconstruction reports identify the
+footprint release, source survey, horizontal CRS, and fit outcomes.
+Census boundaries used by the catalog are supplied by the U.S. Census Bureau.
