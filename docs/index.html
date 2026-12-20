@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#ffffff">
   <title>USA LoD2 · Building explorer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23007aff' d='M12 1L23 7V17L12 23L1 17V7Z'/%3E%3Cpath stroke='white' stroke-width='1.5' fill='none' d='M1 7L12 13L23 7M12 13V23'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=325c7087fcb0">
-  <script type="module" src="./explorer-WLMA4TU5.js"></script>
+  <link id="catalog-data" rel="preload" href="./catalog.json?v=229e7c75a873" as="fetch" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=3bd6aeebf8a7">
+  <script type="module" src="./explorer-T6EODTBS.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -16,8 +17,9 @@
       <a class="brand" href="https://es.aap.cornell.edu/"><img src="./assets/eslab-logo.svg" width="180" height="36" alt="Environmental Systems Lab"></a>
       <h1>USA LoD2</h1>
       <nav aria-label="Explorer views">
+        <button id="coverage-nav"><svg class="icon map" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15"/></svg> U.S. map</button>
+        <button id="grid-nav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Tile grid</button>
         <button id="model-nav"><svg class="icon cube" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10"/></svg> 3D model</button>
-        <button id="coverage-nav"><svg class="icon map" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15"/></svg> U.S. coverage</button>
       </nav>
       <div class="utilities">
         <a href="./catalog.json">Catalog ↗</a>
@@ -34,6 +36,12 @@
           <div class="location floating">
             <h2 id="city-title">Ithaca, NY</h2>
             <p id="city-status" role="status"></p>
+            <button id="confidence-summary" aria-pressed="false" hidden>
+              <span>Roof confidence</span>
+              <span class="rating high" id="high-count"></span>
+              <span class="rating medium" id="medium-count"></span>
+              <span class="rating low" id="low-count"></span>
+            </button>
             <div id="city-controls" hidden>
               <details id="tile-picker" class="popover">
                 <summary><svg class="icon grid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tile map<span id="tile-label"></span></summary>
@@ -59,6 +67,16 @@
               <button id="viewer-reset" aria-label="Reset view" title="Reset view"><svg class="icon reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
               <button id="expand" aria-label="Focus mode" title="Focus mode (Esc to exit)" aria-pressed="false"><svg class="icon expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><svg class="icon collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></svg></button>
             </div>
+            <section class="building-panel floating" id="custom-panel" hidden>
+              <div class="detail-head"><strong>Customize view</strong>
+                <button id="close-custom" aria-label="Close customization">✕</button></div>
+              <label class="toggle"><input type="checkbox" id="mesh-wires"> Building mesh wires</label>
+              <div id="tree-toggle" hidden>
+                <label class="toggle"><input type="checkbox" id="show-trees" checked> Show trees</label>
+                <label for="transparency">Tree transparency <output id="alpha" for="transparency">0%</output></label>
+                <input type="range" min="0" max="100" step="5" value="0" id="transparency">
+              </div>
+            </section>
             <section class="building-panel floating" id="inspector" hidden>
               <div class="detail-head"><label for="city-building">Building inspector</label>
                 <button id="close-inspector" aria-label="Close inspector"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
@@ -71,6 +89,7 @@
         <div id="viewer-key" hidden>
           <label class="mode"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><select id="mode" aria-label="Model colors">
             <option value="massing">Massing</option>
+            <option value="confidence">Roof confidence</option>
             <option value="height">Building height</option>
             <option value="roof">Roof source</option>
           </select></label>
@@ -80,17 +99,24 @@
               <li><i class="swatch fitted-roof"></i>LiDAR-fitted</li>
               <li><i class="swatch inferred-roof"></i>Inferred</li>
             </ul>
+            <div id="confidence-key" hidden>
+              <b>P90</b> <span class="rating high">High &lt;0.2 m</span>
+              <span class="rating medium">Medium 0.2 to &lt;0.5 m</span>
+              <span class="rating low">Low ≥0.5 m, inferred or unscored</span>
+            </div>
             <span id="massing-key">Drag to orbit · Zoom to explore · Select a building</span>
             <span id="selection-key" hidden><i class="swatch selected-building"></i>Selected</span>
           </div>
-          <label id="tree-toggle" class="toggle" hidden><input type="checkbox" id="show-trees" checked> Trees</label>
+          <button id="customize" aria-controls="custom-panel" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0m7 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>Customize
+          </button>
           <button id="inspect" aria-controls="inspector" aria-expanded="false"><svg class="icon inspect" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6 M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0"/></svg> Inspect</button>
         </div>
       </section>
       <div id="coverage" class="container">
-        <section class="intro" aria-label="National coverage">
+        <section id="national" class="intro" aria-label="National coverage">
           <div class="intro-body">
-            <p>Find LiDAR-derived LoD2 building models by county and see where reconstruction is underway.</p>
+            <p>Explore U.S. building models by state and county, or choose a blue marker to browse 3D tiles.</p>
             <dl class="stats" aria-label="Catalog totals">
               <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
               <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
@@ -100,12 +126,12 @@
         </section>
         <div class="explorer">
           <div class="map-card">
+            <nav id="crumbs" aria-label="Map location"></nav>
             <div class="map-head">
               <div><h2 id="map-title">United States</h2><p id="map-description">Select a county to see its coverage.</p></div>
               <div class="map-actions">
                 <button type="button" id="explore-city" class="primary-action" hidden>Explore 3D tiles</button>
-                <button type="button" id="focus" hidden>Focus county</button>
-                <button type="button" id="reset">U.S. overview</button>
+                <button type="button" class="primary-action" id="open-tile" hidden>Open 3D</button>
               </div>
             </div>
             <div class="map-stage" id="map-stage">
@@ -114,27 +140,41 @@
             </div>
             <div class="map-footer">
               <ul id="coverage-legend" class="legend" aria-label="Coverage status legend">
+                <li><i class="swatch selected-building"></i> 3D tiles</li>
                 <li><i class="swatch available"></i> Available</li>
                 <li><i class="swatch partial"></i> Partial</li>
                 <li><i class="swatch sample"></i> Sample</li>
                 <li><i class="swatch processing"></i> Processing</li>
                 <li><i class="swatch untracked"></i> Untracked</li>
               </ul>
+              <div id="grid-key" class="ramp" hidden>1<i></i><span id="grid-max"></span> buildings</div>
               <span id="map-note">2025 Census boundaries</span>
             </div>
           </div>
-          <aside class="sidebar" aria-label="County directory and details">
+          <aside class="sidebar" id="grid-sidebar" aria-label="City tiles" hidden>
+            <h2>500 m tiles</h2>
+            <p id="grid-status" role="status"></p>
+            <div id="grid-info" hidden>
+              <label for="grid-select">Selected tile</label>
+              <select id="grid-select"></select>
+              <p id="cell-counts" aria-live="polite"></p>
+              <button id="grid-open" class="download">Open 3D ↗</button>
+              <div id="grid-downloads"></div>
+              <p>Downloads include the entire tile in compressed CityJSONSeq format.</p>
+            </div>
+          </aside>
+          <aside class="sidebar" id="county-sidebar" aria-label="County directory and details">
+            <div id="details" class="details" aria-live="polite"></div>
             <div class="directory">
               <h2>County directory</h2>
               <label for="query">Search counties</label>
-              <input type="search" id="query" placeholder="County, state, or GEOID" autocomplete="off">
+              <input type="search" id="query" placeholder="City, county, state, or GEOID" autocomplete="off">
               <label class="sr-only" for="state">State or territory</label>
               <select id="state"><option value="">All states and territories</option></select>
               <label class="toggle"><input id="tracked" type="checkbox" checked> Tracked counties only</label>
               <ul id="results" class="results" aria-label="Matching counties"></ul>
               <p id="result-count" class="result-count" aria-live="polite"></p>
             </div>
-            <div id="details" class="details" aria-live="polite"></div>
           </aside>
         </div>
       </div>
@@ -142,7 +182,7 @@
     <details class="container about">
       <summary>About coverage and licensing</summary>
       <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
-      <p>Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
+      <p>Ithaca streets and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a>. Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
     </details>
   </main>
   <footer class="footer"><div class="container">Open LoD2 US <span><a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a> · <a href="https://es.aap.cornell.edu/research/">Research</a> · <a href="./catalog.json">Catalog JSON</a></span></div></footer>

@@ -1,5 +1,7 @@
+import { roofConfidence } from "./roof-fit.js";
 import { interpolateTurbo } from "d3-scale-chromatic";
 import {
+  EdgesGeometry, FrontSide, LineBasicMaterial, LineSegments, WireframeGeometry,
   Box3, BufferGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute,
   PCFShadowMap, PlaneGeometry, ShadowMaterial, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, OrthographicCamera,
   Raycaster, Scene, ShapeUtils, Vector2, Vector3, WebGLRenderer,
@@ -88,7 +90,7 @@ function buildingMeshes(data, origin, material) {
         geometry.computeBoundingBox();
         const height = geometry.boundingBox.max.y - geometry.boundingBox.min.y;
         mesh.castShadow = mesh.receiveShadow = true;
-        mesh.userData = { id, attrs, feature, roofs, height };
+        mesh.userData = { id, attrs, feature, roofs, height, confidence: roofConfidence(attrs) };
         group.add(mesh);
       }
     }
@@ -183,12 +185,22 @@ function inspect(panel, mesh, header) {
     panel.textContent = "Select a building to see roof-fit details and download its CityJSON.";
     return;
   }
-  const { attrs, id, feature } = mesh.userData;
+  const { attrs, id, feature, confidence } = mesh.userData;
+  const rating = document.createElement("strong");
+  rating.className = "rating " + confidence;
+  rating.textContent = confidence[0].toUpperCase() + confidence.slice(1) + " roof confidence";
+  const reason = document.createElement("p");
+  reason.textContent = attrs.inferred ? "Roof shape inferred. Check it before relying on the geometry."
+    : attrs.inferred !== false || !Number.isFinite(attrs.p90Error) ? "Insufficient fit information to assess this roof."
+    : "P90 is the vertical error at the 90th percentile of supporting LiDAR points. Lower is better.";
   const list = document.createElement("dl");
   const values = [["Building", attrs.ubid || id],
     ["Model height", number.format(mesh.userData.height) + " m"],
     ["Roof", attrs.inferred === true ? "Inferred" : attrs.inferred === false ? "LiDAR-fitted" : null],
-    ["P90 roof error", Number.isFinite(attrs.p90Error) ? `${number.format(attrs.p90Error)} m` : null],
+    ["Method", attrs.roofMethod || null],
+    ["P90 roof error", Number.isFinite(attrs.p90Error) ? attrs.p90Error.toFixed(3) + " m" : "Unscored"],
+    ["Median error", Number.isFinite(attrs.medianError) ? attrs.medianError.toFixed(3) + " m" : null],
+    ["Grid coverage", Number.isFinite(attrs.coverage) ? Math.round(attrs.coverage * 100) + "%" : null],
     ["Roof returns", Number.isFinite(attrs.samples) ? number.format(attrs.samples) : null]];
   for (const [label, value] of values) {
     if (value === null) continue;
@@ -216,7 +228,7 @@ function inspect(panel, mesh, header) {
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  panel.append(list, download);
+  panel.append(rating, reason, list, download);
 }
 
 // Only shadows are drawn on this interpolated surface. The source coordinates stay intact.
@@ -258,13 +270,34 @@ function shadowSurface(group, vegetation, bounds) {
   return floor;
 }
 
-export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick }, data, tile, forest, treesVisible) {
+// Batch the outlines or actual triangle edges into one overlay for the tile.
+function buildingLines(group, wires) {
+  const merged = new BufferGeometry();
+  const attributes = group.children.map((mesh) => mesh.geometry.attributes.position);
+  const points = new Float32Array(attributes.reduce((n, attr) => n + attr.array.length, 0));
+  let offset = 0;
+  for (const { array } of attributes) {
+    points.set(array, offset);
+    offset += array.length;
+  }
+  merged.setAttribute("position", new Float32BufferAttribute(points, 3));
+  const edges = wires ? new WireframeGeometry(merged) : new EdgesGeometry(merged, 15);
+  merged.dispose();
+  const lines = new LineSegments(edges, new LineBasicMaterial({
+    color: 0x101010, transparent: true, opacity: wires ? .63 : .32, depthWrite: false,
+  }));
+  lines.renderOrder = 1;
+  return lines;
+}
+
+export function previewTile({ host, picker, detail, reset, plan, scale, mode, onPick, display }, data, tile, forest) {
   const { header } = data;
   const origin = [tile.east + tile.size / 2, tile.north + tile.size / 2,
     header.metadata.geographicalExtent?.[2] ?? 0];
   const theme = getComputedStyle(host);
   const color = (property) => new Color(theme.getPropertyValue(property).trim());
-  const material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: .88 });
+  const material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: .88,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const selectedMaterial = material.clone();
   selectedMaterial.vertexColors = false;
   selectedMaterial.emissiveIntensity = .35;
@@ -278,7 +311,6 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     if (forest) {
       try {
         vegetation = vegetationMeshes(forest, origin);
-        vegetation.group.visible = treesVisible;
       } catch (error) {
         vegetationError = error;
       }
@@ -309,6 +341,39 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   const center = bounds.getCenter(new Vector3());
   const span = Math.max(bounds.getSize(new Vector3()).length(), 45);
   const ground = shadowSurface(group, vegetation, bounds);
+  const outlines = buildingLines(group, false);
+  let wires;
+  scene.add(outlines);
+  const confidenceCounts = { high: 0, medium: 0, low: 0 };
+  for (const mesh of group.children) confidenceCounts[mesh.userData.confidence]++;
+  function customize({ trees, transparency, meshWires }) {
+    if (meshWires && !wires) {
+      wires = buildingLines(group, true);
+      scene.add(wires);
+    }
+    outlines.visible = !meshWires;
+    if (wires) wires.visible = meshWires;
+    if (!vegetation) return;
+    const visible = trees && transparency < 100;
+    const translucent = transparency > 0;
+    if (vegetation.group.visible !== visible) renderer.shadowMap.needsUpdate = true;
+    vegetation.group.visible = visible;
+    for (const tree of vegetation.group.children) {
+      const mat = tree.material;
+      if (mat.transparent !== translucent) {
+        mat.transparent = translucent;
+        mat.side = translucent ? FrontSide : DoubleSide;
+        mat.depthWrite = !translucent;
+        mat.needsUpdate = true;
+        // A solid shadow would obscure the building visible through the tree.
+        tree.castShadow = !translucent;
+        renderer.shadowMap.needsUpdate = true;
+      }
+      tree.renderOrder = 2;
+      mat.opacity = 1 - transparency / 100;
+    }
+  }
+  customize(display);
   const sunlight = new DirectionalLight("#fff", 2.24);
   sunlight.position.copy(center).addScaledVector(new Vector3(-1, 1.25, .48), span);
   sunlight.target.position.copy(center);
@@ -333,12 +398,15 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     ground.material.opacity = document.documentElement.dataset.theme === "dark" ? .68 : .26;
     for (const tree of vegetation?.group.children ?? []) tree.material.color.copy(color(tree.userData.tone));
     const plaster = color("--plaster");
+    const confidenceColors = Object.fromEntries(Object.keys(confidenceCounts).map(
+      (key) => [key, color("--fit-" + key)]));
     const fitted = color("--roof-fitted");
     const inferred = color("--roof-inferred");
     for (const mesh of group.children) {
       const { attrs, roofs, height } = mesh.userData;
       const base = mode === "height" ? new Color(interpolateTurbo(height / heightMax)) : plaster;
-      const roof = mode === "roof" && typeof attrs.inferred === "boolean"
+      const roof = mode === "confidence" ? confidenceColors[mesh.userData.confidence]
+        : mode === "roof" && typeof attrs.inferred === "boolean"
         ? (attrs.inferred ? inferred : fitted) : base;
       const buffer = mesh.geometry.attributes.color;
       for (let i = 0; i < buffer.count; i++) {
@@ -441,7 +509,7 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   });
 
   return {
-    count: byId.size, heightMax,
+    count: byId.size, heightMax, confidenceCounts,
     recolor(next = mode) {
       mode = next;
       paint();
@@ -454,10 +522,8 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     },
     treeCount: vegetation?.count ?? 0,
     vegetationError,
-    showTrees(visible) {
-      if (!vegetation) return;
-      vegetation.group.visible = visible;
-      renderer.shadowMap.needsUpdate = true;
+    customize(settings) {
+      customize(settings);
       render();
     },
     dispose() {
@@ -468,6 +534,10 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
       controls.dispose();
       for (const mesh of group.children) mesh.geometry.dispose();
       disposeVegetation(vegetation?.group);
+      for (const lines of [outlines, wires]) {
+        lines?.geometry.dispose();
+        lines?.material.dispose();
+      }
       ground.geometry.dispose();
       ground.material.dispose();
       sunlight.shadow.dispose();

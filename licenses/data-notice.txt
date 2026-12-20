@@ -15,3 +15,8 @@ https://www.usgs.gov/3d-elevation-program
 The county manifest and per-batch reconstruction reports identify the
 footprint release, source survey, horizontal CRS, and fit outcomes.
 Census boundaries used by the catalog are supplied by the U.S. Census Bureau.
+
+Ithaca street and water context is clipped and simplified from the U.S. Census
+Bureau 2025 TIGER/Line Tompkins County, New York layers.
+https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_36109_roads.zip
+https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_36109_areawater.zip

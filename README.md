@@ -12,17 +12,33 @@ npm ci
 npm run dev
 ```
 
-Open [the local explorer](http://127.0.0.1:5173/). Choose **U.S. coverage** to search by county name, state, or GEOID. Links like `#county=36109` open the corresponding county. The build also writes a machine-readable `catalog.json` in the website root.
+Open [the local explorer](http://127.0.0.1:5173/). Search by city, county, state, or GEOID in the county directory. Clear **Tracked counties only** to include areas without a catalog entry. Links like `#county=36109` open the corresponding county. The build also writes a machine-readable `catalog.json` in the website root.
 
 ### Explore Ithaca in 3D
 
-The explorer opens on a downtown Ithaca model. Choose **Tile map** to browse 500 m cells by building count, or start from **U.S. coverage** and select Tompkins County → **Explore 3D tiles**. A link such as `#county=36109&tile=376500_4699500` opens that cell directly.
+From the **U.S. map**, click the blue **Ithaca · 3D** marker or browse New York → Tompkins County → Ithaca. Orange markers show work in progress. Breadcrumbs take you back up the map.
+
+On the [Ithaca grid](https://es.aap.cornell.edu/USA-LOD2/#county=36109&city=Ithaca), color indicates building count per 500 m cell. Click a cell to update the downloads. Double-click it or choose **Open 3D** to view the model. The same controls work with the tile list. **Tile grid** returns to the selected cell. A link such as `#county=36109&tile=376500_4699500` opens that model directly.
 
 **Download building tile** and **Download vegetation tile** save the complete layers for the active cell as compressed CityJSONSeq. Hiding trees, changing the camera, and changing the model colors do not affect downloads. Vegetation is offered only where published.
 
-The default massing view pairs monochrome buildings with green tree canopies. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
+The default massing view pairs outlined buildings with green tree canopies. **Customize** shows tree visibility, tree transparency and building mesh wires. These settings carry over between tiles in the same session. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. Shadows use an approximate surface interpolated from model bases for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
 
 The explorer loads the selected building tile on demand and keeps the original building and vegetation downloads on the [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/) host. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution; the separate USA-LOD2 sample ZIP remains covered by the license in the Tompkins County manifest.
+
+### Reading roof confidence
+
+Select **Roof confidence** to map the tile’s high, medium and low counts onto the roofs. Following Gheospatial’s `Building.RoofCertainty`, a fitted roof scores high below 0.2 m P90, medium from 0.2 m up to 0.5 m, and low at 0.5 m or above. Inferred and unscored roofs always score low. P90 is the 90th percentile of absolute vertical differences from supporting LiDAR points. This measures agreement with those points. It does not establish accuracy against an independent survey.
+
+Select a building to see its method, return count, grid coverage, median error and P90 when published. Run `node --test` for the classification checks.
+
+### Street and water context
+
+The static Ithaca basemap is clipped from the Census Bureau’s 2025 TIGER/Line roads and area water for Tompkins County. The source URLs are in `licenses/data-notice.txt`. To regenerate it, install pyshp and Shapely and run the following command using the two downloaded archives.
+
+```sh
+python3 scripts/city-basemap.py tl_2025_36109_roads.zip tl_2025_36109_areawater.zip site/geo/ithaca.json --bounds -76.57 42.39 -76.425 42.49
+```
 
 ## Repository layout
 

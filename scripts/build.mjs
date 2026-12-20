@@ -58,6 +58,14 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
       }
     }
     if (entry.viewer) {
+      const { city, center, basemap } = entry.viewer;
+      assert(city && center?.length === 2 && center.every(Number.isFinite), `Missing city or map center in ${path}`);
+      if (basemap) {
+        assert(/^geo\/[a-z0-9-]+\.json$/.test(basemap), `Invalid basemap in ${path}`);
+        const layers = await readJson(join("site", basemap));
+        assert(layers.water?.type === "MultiPolygon" && ["roads", "major"].every(
+          (name) => layers[name]?.type === "MultiLineString"), `Invalid basemap layers in ${path}`);
+      }
       const viewer = new URL(entry.viewer.url);
       const catalogue = new URL(entry.viewer.catalogue);
       assert(typeof entry.viewer.name === "string" && entry.viewer.name && viewer.protocol === "https:"
@@ -111,8 +119,10 @@ assert(entryFile, "Explorer bundle entry missing");
 const indexPath = join(output, "index.html");
 const index = await readFile(indexPath, "utf8");
 const styles = await readFile(join(output, "styles.css"));
+const catalogVersion = createHash("sha256").update(await readFile(join(output, "catalog.json"))).digest("hex").slice(0, 12);
 const styleVersion = createHash("sha256").update(styles).digest("hex").slice(0, 12);
 await writeFile(indexPath, index
+  .replace('href="./catalog.json" as="fetch"', `href="./catalog.json?v=${catalogVersion}" as="fetch"`)
   .replace("./explorer.js", `./${basename(entryFile)}`)
   .replace("./styles.css", `./styles.css?v=${styleVersion}`));
 console.log(`Built ${allCounties.size} county equivalents, ${allStates.size} jurisdictions, and ${entries.length} catalog entries.`);

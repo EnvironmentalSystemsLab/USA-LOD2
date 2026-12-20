@@ -63,6 +63,9 @@
   "viewer": {
     "name": "Ithaca3d",
     "location": "Ithaca, NY",
+    "city": "Ithaca",
+    "center": [-76.4966, 42.4396],
+    "basemap": "geo/ithaca.json",
     "featuredTile": "376500_4699500",
     "url": "https://es.aap.cornell.edu/Ithaca3d/",
     "catalogue": "https://es.aap.cornell.edu/Ithaca3d/catalogue.json"
