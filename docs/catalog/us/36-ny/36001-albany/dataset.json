@@ -50,22 +50,22 @@
       "label": "County preview · Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/buildings/598500_4723500.city.jsonl.gz",
-      "bytes": 153844,
-      "sha256": "396bd0ba1a2061523f7d30b6ce4b6c176cc4a1be452f55e09348e09509f93083"
+      "bytes": 130853,
+      "sha256": "c9ceb0d4c01da536ef0c9da01eceda4b7fda0f331c8d50c28b8d7dd6a1475b0b"
     },
     {
       "label": "County preview · Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/vegetation/598500_4723500.city.jsonl.gz",
-      "bytes": 196479,
-      "sha256": "96237605219ca7d464c926997c767618cf58a3a3fb1c867df3c1040fb59a2967"
+      "bytes": 188775,
+      "sha256": "ab381fc4e952f9ed757b40f507a38d9bf26de603bd893060a79937cf1333c5d4"
     },
     {
       "label": "County preview · Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/terrain/598500_4723500.city.jsonl.gz",
-      "bytes": 421488,
-      "sha256": "d5bb135cedf5d8b16f17bbd5a2a027c9cde4966b0be7d2f29585133d65b1b11a"
+      "bytes": 421261,
+      "sha256": "7c0adfd2b043917032cb868d08ec64daaadf5c9c27f769cfecc0dcce0c103e33"
     }
   ],
   "viewer": {

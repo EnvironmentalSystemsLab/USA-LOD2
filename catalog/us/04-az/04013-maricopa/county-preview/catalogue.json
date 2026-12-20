@@ -9,7 +9,9 @@
   "layers": {
     "buildings": {
       "settings": {
-        "sourceBatch": "135_1155"
+        "sourceBatch": "135_1155",
+        "reconstructionCommit": "e51e2d64",
+        "forcedClassification": true
       },
       "sources": {
         "footprints": {
@@ -40,7 +42,7 @@
           ]
         }
       },
-      "engine": "EnergyAtlas CountyBatch, with a final stem-clearance filter",
+      "engine": "EnergyAtlas e51e2d64 with classification enabled and final stem clearance",
       "settings": {
         "FacadeBuffer": 1.5,
         "IgnoreClasses": false
@@ -73,17 +75,17 @@
       "layer": "buildings",
       "east": 432500,
       "north": 3698000,
-      "count": 465,
+      "count": 470,
       "bounds": [
         432496.32388,
         3697994.06701,
-        408.53456,
+        408.53712,
         433007.09434,
-        3698485.91382,
-        427.46745
+        3698485.91378,
+        422.81003
       ],
-      "bytes": 172465,
-      "sha256": "70ea911d38e2a018723e7baf902598eb6503fc006488b4e2bad63f1484520e1a",
+      "bytes": 148961,
+      "sha256": "4fcefd7de323dfaef3205dbe078dc5e62bf59ebb2360a54400aa5743fd00f015",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/buildings/432500_3698000.city.jsonl.gz"
     },
     {
@@ -91,17 +93,17 @@
       "layer": "vegetation",
       "east": 432500,
       "north": 3698000,
-      "count": 735,
+      "count": 654,
       "bounds": [
-        432498.90884972864,
-        3697996.9598063836,
-        408.04233,
+        432501.35634631757,
+        3697997.38120181,
+        408.06192,
         432999.0320932459,
         3698503.6369595313,
-        433.9267957061806
+        433.91218479511065
       ],
-      "bytes": 98799,
-      "sha256": "304050d49f2c0034c2dbdcbba96fbf06f320a38527262149c3c3d27aebbb29f9",
+      "bytes": 86688,
+      "sha256": "546cf8980d43a21a6039283356140e634f36a1bfb67242d32277264da40a3096",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/vegetation/432500_3698000.city.jsonl.gz"
     },
     {
@@ -114,16 +116,16 @@
       "bounds": [
         432500.0,
         3698000.0,
-        407.601,
+        407.701,
         433000.0,
         3698500.0,
-        413.741
+        413.749
       ],
       "spacing": 3.0,
       "estimatedVertices": 0,
       "file": "terrain/432500_3698000.city.jsonl.gz",
-      "bytes": 369763,
-      "sha256": "6eff28cdc2a767c9c0070780fb65dad1109c675a12dff856bf70f3e780dba783",
+      "bytes": 369323,
+      "sha256": "6303f9b86948770d081f509b19b06b1e898cead7a8c930e17e38b54c2835ceae",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/terrain/432500_3698000.city.jsonl.gz"
     }
   ]

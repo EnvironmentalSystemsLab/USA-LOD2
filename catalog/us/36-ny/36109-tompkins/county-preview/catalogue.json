@@ -9,7 +9,9 @@
   "layers": {
     "buildings": {
       "settings": {
-        "sourceBatch": "117_1468"
+        "sourceBatch": "117_1468",
+        "reconstructionCommit": "e51e2d64",
+        "forcedClassification": true
       },
       "sources": {
         "footprints": {
@@ -40,7 +42,7 @@
           ]
         }
       },
-      "engine": "EnergyAtlas CountyBatch, with a final stem-clearance filter",
+      "engine": "EnergyAtlas e51e2d64 with classification enabled and final stem clearance",
       "settings": {
         "FacadeBuffer": 1.5,
         "IgnoreClasses": false
@@ -73,17 +75,17 @@
       "layer": "buildings",
       "east": 376000,
       "north": 4698500,
-      "count": 196,
+      "count": 199,
       "bounds": [
-        375990.29206,
+        375990.29203,
         4698494.89854,
-        117.11731,
+        117.17837,
         376494.24296,
         4699015.30026,
-        159.03065
+        164.41435
       ],
-      "bytes": 69387,
-      "sha256": "4bb8e36a7c518a35e1afa413bcaa00b3ed6514c4ab0e049dae383b7a03d12fdf",
+      "bytes": 66464,
+      "sha256": "cd31ba1b120d56e12de1a328ed1f0e8e25e998a8c81fc8882aafebcf75d2f1d5",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/buildings/376000_4698500.city.jsonl.gz"
     },
     {
@@ -91,17 +93,17 @@
       "layer": "vegetation",
       "east": 376000,
       "north": 4698500,
-      "count": 1616,
+      "count": 1556,
       "bounds": [
         375998.21745631756,
-        4698494.840934522,
-        116.7462,
-        376503.54343824566,
+        4698494.711274581,
+        116.754,
+        376503.69803242065,
         4699004.3777974285,
-        194.94227505310747
+        194.85220369376324
       ],
-      "bytes": 223961,
-      "sha256": "f983e1d19f8a17288b660bf8c3188fad8ebe15a3299d22d8159d153ffe001175",
+      "bytes": 216450,
+      "sha256": "e5fbffce749a5ae1eceba4fd1b7f2f1994d3744f9b0a8bbb4c5ddc0775723962",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/vegetation/376000_4698500.city.jsonl.gz"
     },
     {
@@ -114,16 +116,16 @@
       "bounds": [
         376000.0,
         4698500.0,
-        116.679,
+        116.644,
         376500.0,
         4699000.0,
-        180.68
+        180.677
       ],
       "spacing": 3.0,
       "estimatedVertices": 0,
       "file": "terrain/376000_4698500.city.jsonl.gz",
-      "bytes": 362186,
-      "sha256": "55ce11ad3e5b54d719e92a2d5701f0919c2930f6b840e449bda0d29682142628",
+      "bytes": 362426,
+      "sha256": "39ebde000019891ff0c712582a0fdb4cfea340b23120704f0e2fc498c73dde5e",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/terrain/376000_4698500.city.jsonl.gz"
     }
   ]

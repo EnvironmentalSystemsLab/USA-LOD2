@@ -80,22 +80,22 @@
       "label": "County preview · Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/buildings/432500_3698000.city.jsonl.gz",
-      "bytes": 172465,
-      "sha256": "70ea911d38e2a018723e7baf902598eb6503fc006488b4e2bad63f1484520e1a"
+      "bytes": 148961,
+      "sha256": "4fcefd7de323dfaef3205dbe078dc5e62bf59ebb2360a54400aa5743fd00f015"
     },
     {
       "label": "County preview · Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/vegetation/432500_3698000.city.jsonl.gz",
-      "bytes": 98799,
-      "sha256": "304050d49f2c0034c2dbdcbba96fbf06f320a38527262149c3c3d27aebbb29f9"
+      "bytes": 86688,
+      "sha256": "546cf8980d43a21a6039283356140e634f36a1bfb67242d32277264da40a3096"
     },
     {
       "label": "County preview · Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/terrain/432500_3698000.city.jsonl.gz",
-      "bytes": 369763,
-      "sha256": "6eff28cdc2a767c9c0070780fb65dad1109c675a12dff856bf70f3e780dba783"
+      "bytes": 369323,
+      "sha256": "6303f9b86948770d081f509b19b06b1e898cead7a8c930e17e38b54c2835ceae"
     }
   ],
   "viewer": {
