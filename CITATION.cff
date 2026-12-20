@@ -1,12 +1,14 @@
 cff-version: 1.2.0
 type: dataset
 message: >-
-  Cite this dataset pending the USA-LOD2 methods paper. For research relying
-  on the ESL license, check https://es.aap.cornell.edu/USA-LOD2/citation.txt
-  for the paper reference before submission. Separate data terms apply.
+  Research under the USA-LOD2 project license requires citation of the
+  methods manuscript in preferred-citation. Cite the dataset separately
+  to identify the release. Separate data terms apply.
 title: "USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles"
 authors:
-  - name: "Environmental Systems Lab, Cornell University"
+  - family-names: Dogan
+    given-names: Timur
+    affiliation: Cornell University
     website: "https://es.aap.cornell.edu/"
 version: "2026-12-20"
 date-released: "2026-12-20"
@@ -23,3 +25,13 @@ keywords:
   - 3D city models
   - terrain
   - Ithaca
+preferred-citation:
+  type: unpublished
+  title: "USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?"
+  authors:
+    - family-names: Dogan
+      given-names: Timur
+    - family-names: Chen
+      given-names: Shuyi
+  year: 2026
+  notes: "Manuscript in preparation. Working title from draft 3, 20 December 2026."

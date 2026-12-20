@@ -1,15 +1,18 @@
 How to cite USA-LOD2
 
-Research relying on section 5 of the USA-LOD2 Noncommercial License 1.1
-must cite the methods paper. The paper is planned and no bibliographic
-reference is available yet. Until one is listed here, use the dataset
-citation below. Identify the version or date used in your research.
+Research under the USA-LOD2 Noncommercial License 1.1 requires citation
+of the following methods manuscript (section 5).
+
+Dogan, T., & Chen, S. (2026). USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?
+[Manuscript in preparation, working title].
 
 Dataset
 
-Environmental Systems Lab, Cornell University (2026).
+Dogan, T. (2026).
 USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles
 (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
+
+Dataset creator: Timur Dogan, Cornell University.
 
 For reproducibility, include any tile IDs and the layers you analyzed.
 The citation covers the 55-building sample and 83 standalone terrain tiles.

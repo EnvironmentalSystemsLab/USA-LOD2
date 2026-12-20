@@ -7,9 +7,13 @@ USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equiva
 
 ## Research citation
 
-Research that relies on the [USA-LOD2 project license, section 5](LICENSE) must cite the methods paper. Until its reference appears in the [citation instructions](https://es.aap.cornell.edu/USA-LOD2/citation.txt), cite the dataset and identify the version or date used.
+Research under the [USA-LOD2 project license, section 5](LICENSE) requires citing the methods manuscript.
 
-> Environmental Systems Lab, Cornell University (2026). *USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles* (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
+> Dogan, T., & Chen, S. (2026). *USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?* [Manuscript in preparation, working title].
+
+For reproducibility, also cite the dataset version you used. The dataset creator is Timur Dogan, Cornell University.
+
+> Dogan, T. (2026). *USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles* (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
 
 [Download citation metadata](CITATION.cff). For ODbL material this citation is a request for scholarly credit. Follow the [terms for each layer](licenses/data-notice.txt) and credit separate sources such as Ithaca3d.
 
