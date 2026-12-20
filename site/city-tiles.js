@@ -5,7 +5,8 @@ const toWgs84 = proj4(utm18N, "EPSG:4326");
 const filePattern = /^(buildings|vegetation|terrain)\/(-?\d+)_(-?\d+)\.city\.jsonl\.gz$/;
 
 export async function loadCityTiles(source, signal) {
-  const response = await fetch(source.catalogue, { signal });
+  const catalogue = new URL(source.catalogue, document.baseURI);
+  const response = await fetch(catalogue, { signal });
   if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
   const data = await response.json();
   const epsg = data.dataset?.expectedEpsg;
@@ -15,30 +16,15 @@ export async function loadCityTiles(source, signal) {
   }
 
   const cells = new Map();
-  function add(asset, base) {
+  for (const asset of data.tiles) {
     const file = filePattern.exec(asset.file);
     if (!file || file[1] !== asset.layer || asset.east !== Number(file[2]) || asset.north !== Number(file[3])
-        || !Number.isSafeInteger(asset.count) || asset.count <= 0) return;
-    const id = `${file[2]}_${file[3]}`;
+        || !Number.isSafeInteger(asset.count) || asset.count <= 0) continue;
+    const id = file[2] + "_" + file[3];
     const cell = cells.get(id) ?? { id, east: asset.east, north: asset.north, size, epsg };
-    cell[asset.layer] ??= { url: new URL(asset.file, base).href, count: asset.count, bounds: asset.bounds };
+    // Resolve beside the catalog so a local build never needs another data host.
+    cell[asset.layer] = { url: new URL(asset.file, catalogue).href, count: asset.count };
     cells.set(id, cell);
-  }
-
-  for (const asset of data.tiles) add(asset, source.catalogue);
-  if (source.terrainCatalogue) {
-    try {
-      const url = new URL(source.terrainCatalogue, document.baseURI);
-      const response = await fetch(url, { signal });
-      if (!response.ok) throw new Error("Missing terrain catalog");
-      const extra = await response.json();
-      if (extra.dataset.expectedEpsg !== epsg || extra.dataset.tileSize !== size ||
-          extra.dataset.verticalEpsg !== data.dataset.verticalEpsg) throw new Error("Incompatible terrain catalog");
-      for (const asset of extra.tiles) if (asset.layer === "terrain") add(asset, url);
-    } catch (error) {
-      if (signal.aborted) throw error;
-      console.warn("Unable to load additional terrain", error);
-    }
   }
 
   const tiles = [...cells.values()].filter((cell) => cell.buildings?.count).map((cell) => {

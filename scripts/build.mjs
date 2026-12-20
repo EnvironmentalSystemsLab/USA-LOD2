@@ -68,29 +68,33 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         assert(layers.water?.type === "MultiPolygon" && ["roads", "major"].every(
           (name) => layers[name]?.type === "MultiLineString"), `Invalid basemap layers in ${path}`);
       }
-      if (entry.viewer.terrainCatalogue) {
-        const path = entry.viewer.terrainCatalogue;
-        assert(/^samples\/[a-z0-9-]+\/catalogue\.json$/.test(path), "Invalid terrain catalog path");
-        const relief = await readJson(join("site", path));
-        const ids = new Set();
-        for (const asset of relief.tiles) {
-          const id = asset.east + "_" + asset.north;
-          assert(Number.isSafeInteger(asset.east) && Number.isSafeInteger(asset.north) &&
-            !ids.has(id) && asset.layer === "terrain" && asset.file === "terrain/" + id + ".city.jsonl.gz",
-            "Invalid terrain tile " + id);
-          ids.add(id);
-          const data = await readFile(join("site", dirname(path), asset.file));
-          assert(data.length === asset.bytes && data.length < 5_000_000 &&
-            createHash("sha256").update(data).digest("hex") === asset.sha256, "Terrain mismatch " + id);
-        }
-        assert(ids.has(entry.viewer.featuredTile), "Missing terrain on the example tile");
+      const { catalogue, featuredTile, url } = entry.viewer;
+      assert(dirname(dirname(catalogue)) === directory && /^[a-z0-9-]+$/.test(basename(dirname(catalogue))) &&
+        basename(catalogue) === "catalogue.json", "Invalid city catalog path");
+      assert(url === "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/" + dirname(catalogue),
+        "Unexpected city data link");
+      const data = await readJson(catalogue);
+      const vegetation = data.layers.vegetation;
+      assert(vegetation.settings.FacadeBuffer > 0 && vegetation.stemClearance === vegetation.settings.FacadeBuffer &&
+        vegetation.settings.IgnoreClasses === false, "Missing vegetation filtering settings");
+      const cells = new Map();
+      for (const asset of data.tiles) {
+        const { east, north, layer, file, count } = asset;
+        const id = east + "_" + north;
+        const layers = cells.get(id) ?? new Set();
+        assert(["buildings", "vegetation", "terrain"].includes(layer) && !layers.has(layer) &&
+          Number.isSafeInteger(east) && Number.isSafeInteger(north) && Number.isSafeInteger(count) && count > 0 &&
+          file === layer + "/" + id + ".city.jsonl.gz", "Invalid layer " + file);
+        layers.add(layer);
+        cells.set(id, layers);
+        const local = join(dirname(catalogue), file);
+        const bytes = await readFile(local);
+        assert(asset.url === "https://es.aap.cornell.edu/USA-LOD2/" + local &&
+          bytes.length === asset.bytes && bytes.length < 5_000_000 &&
+          createHash("sha256").update(bytes).digest("hex") === asset.sha256, "Tile mismatch " + file);
       }
-      const viewer = new URL(entry.viewer.url);
-      const catalogue = new URL(entry.viewer.catalogue);
-      assert(typeof entry.viewer.name === "string" && entry.viewer.name && viewer.protocol === "https:"
-        && !viewer.username && !viewer.password && !viewer.search && !viewer.hash
-        && viewer.href.endsWith("/") && catalogue.href === new URL("catalogue.json", viewer).href,
-      `Invalid 3D catalogue in ${path}`);
+      assert(cells.has(featuredTile) && [...cells.values()].every(layers => layers.size === 3),
+        "Incomplete city tile coverage in " + catalogue);
     }
     if (entry.coverageFile !== undefined) {
       assert(entry.coverageFile === "coverage.geojson", `Invalid coverage path in ${path}`);
@@ -113,6 +117,13 @@ for (const name of ["index.html", "styles.css", "assets", "geo", "samples"]) {
   }
 }
 await cp("catalog", join(output, "catalog"), { recursive: true });
+// Keep previously published terrain links working after the county catalog migration.
+const ithacaPath = "catalog/us/36-ny/36109-tompkins/ithaca";
+const ithaca = await readJson(join(ithacaPath, "catalogue.json"));
+const legacy = join(output, "samples/ithaca-terrain");
+await cp(join(ithacaPath, "terrain"), join(legacy, "terrain"), { recursive: true });
+const terrain = ithaca.tiles.filter(a => a.layer === "terrain").map(({ url, ...asset }) => asset);
+await writeFile(join(legacy, "catalogue.json"), JSON.stringify({ ...ithaca.layers.terrain, tiles: terrain }) + "\n");
 await writeFile(join(output, ".nojekyll"), "");
 await cp("CITATION.cff", join(output, "CITATION.cff"));
 await cp("CITATION.txt", join(output, "citation.txt"));

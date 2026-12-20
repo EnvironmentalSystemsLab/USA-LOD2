@@ -7,11 +7,11 @@ import { terrainGeometry } from "../site/city-viewer.js";
 import { tileFile } from "../site/downloads.js";
 
 const id = "378000_4699000";
-const root = new URL("../site/samples/ithaca-terrain/", import.meta.url);
+const root = new URL("../catalog/us/36-ny/36109-tompkins/ithaca/", import.meta.url);
 
 test("Ithaca terrain shares the model origin, faces up and keeps the published elevations", () => {
   const catalog = JSON.parse(readFileSync(new URL("catalogue.json", root)));
-  const asset = catalog.tiles.find(({ east, north }) => east + "_" + north === id);
+  const asset = catalog.tiles.find(({ east, north, layer }) => layer === "terrain" && east + "_" + north === id);
   const bytes = readFileSync(new URL(asset.file, root));
   const [header, ...features] = gunzipSync(bytes).toString().trim().split("\n").map(line => JSON.parse(line));
   const origin = [asset.east + 250, asset.north + 250, 200];

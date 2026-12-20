@@ -9,14 +9,14 @@ Dogan, T., & Chen, S. (2026). USA-LOD2: How reliable are reconstructed roofs whe
 Dataset
 
 Dogan, T. (2026).
-USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles
+USA-LOD2: Ithaca, New York — LoD2 buildings, vegetation and LiDAR terrain
 (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
 
 Dataset creator: Timur Dogan, Cornell University.
 
 For reproducibility, include any tile IDs and the layers you analyzed.
-The citation covers the 55-building sample and 83 standalone terrain tiles.
-Credit any additional sources, including Ithaca3d, separately.
+This release includes the native 55-building sample and 83 CityJSONSeq
+cells with buildings, vegetation and terrain. Retain the source notices.
 
 The citation is requested as scholarly credit for ODbL material. It adds
 no conditions to ODbL rights or other independent permissions. Preserve

@@ -162,7 +162,7 @@ function vegetationMeshes({ header, features }, origin) {
   try {
     for (const [template, transforms] of instances) {
       const geometry = templateGeometry(definitions.templates[template], points);
-      // The Ithaca3d catalogue uses template 0 for crowns and template 1 for trunks.
+      // The city catalogue uses template 0 for crowns and template 1 for trunks.
       const material = new MeshStandardMaterial({ side: DoubleSide, roughness: 1 });
       const mesh = new InstancedMesh(geometry, material, transforms.length);
       mesh.userData.tone = template === 0 ? "--tree-crown" : "--tree-trunk";

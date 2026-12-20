@@ -4,7 +4,7 @@ message: >-
   Research under the USA-LOD2 project license requires citation of the
   methods manuscript in preferred-citation. Cite the dataset separately
   to identify the release. Separate data terms apply.
-title: "USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles"
+title: "USA-LOD2: Ithaca, New York — LoD2 buildings, vegetation and LiDAR terrain"
 authors:
   - family-names: Dogan
     given-names: Timur
@@ -17,8 +17,8 @@ repository-code: "https://github.com/EnvironmentalSystemsLab/USA-LOD2"
 license-url: "https://es.aap.cornell.edu/USA-LOD2/data-notice.txt"
 abstract: >-
   This Ithaca release contains a 55-building reconstruction sample and 83
-  standalone 500 m terrain tiles derived from USGS 3DEP LiDAR. It excludes
-  the building and vegetation tiles served separately by Ithaca3d.
+  500 m CityJSONSeq cells with 8,050 building shells, 149,980 estimated
+  trees and terrain. All three layers are stored in the repository.
 keywords:
   - LoD2
   - LiDAR

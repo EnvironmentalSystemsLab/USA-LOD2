@@ -54,7 +54,7 @@
       "sha256": "2d39b9fa378fbf31fd66210c45e13bc5211f93c42ec106ee5524ee9c0cefa946"
     }
   ],
-  "note": "The Ithaca study area is downloadable. County-wide processing is underway.",
+  "note": "Ithaca has 83 CityJSONSeq cells with buildings, vegetation and terrain. The separate EnergyAtlas sample contains 55 buildings. County-wide processing is underway.",
   "coverageFile": "coverage.geojson",
   "sample": {
     "fitted": 40,
@@ -63,7 +63,7 @@
     "terrainFaces": 13272
   },
   "viewer": {
-    "name": "Ithaca3d",
+    "name": "CityJSON files",
     "location": "Ithaca, NY",
     "city": "Ithaca",
     "timeZone": "America/New_York",
@@ -73,8 +73,7 @@
     ],
     "basemap": "geo/ithaca.json",
     "featuredTile": "376500_4699500",
-    "url": "https://es.aap.cornell.edu/Ithaca3d/",
-    "catalogue": "https://es.aap.cornell.edu/Ithaca3d/catalogue.json",
-    "terrainCatalogue": "samples/ithaca-terrain/catalogue.json"
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/ithaca",
+    "catalogue": "catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json"
   }
 }

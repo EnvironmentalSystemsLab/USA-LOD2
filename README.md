@@ -5,6 +5,12 @@ USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equiva
 
 **Use terms** — The [USA-LOD2 Noncommercial License](LICENSE) permits noncommercial use of original ESL materials. Commercial use requires a [separate written license](mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license). **AI and machine learning training are prohibited**, including for research. [Data and third-party exceptions](#sources-and-licenses) apply.
 
+## Download CityJSONSeq
+
+[Browse the Ithaca tile table](catalog/us/36-ny/36109-tompkins/ithaca/README.md) · [Buildings](catalog/us/36-ny/36109-tompkins/ithaca/buildings/) · [Vegetation](catalog/us/36-ny/36109-tompkins/ithaca/vegetation/) · [Terrain](catalog/us/36-ny/36109-tompkins/ithaca/terrain/)
+
+All 249 compressed files are stored here in USA-LOD2. The [machine-readable catalog](https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json) lists a relative path, public download URL, bounds, counts, byte size and SHA-256 checksum for every layer in each of 83 cells. Unzip the gzip stream and read the first line as the CityJSON header. Each remaining line is a CityJSONFeature.
+
 ## Research citation
 
 Research under the [USA-LOD2 project license, section 5](LICENSE) requires citing the methods manuscript.
@@ -13,9 +19,9 @@ Research under the [USA-LOD2 project license, section 5](LICENSE) requires citin
 
 For reproducibility, also cite the dataset version you used. The dataset creator is Timur Dogan, Cornell University.
 
-> Dogan, T. (2026). *USA-LOD2: Ithaca, New York — LoD2 building sample and LiDAR terrain tiles* (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
+> Dogan, T. (2026). *USA-LOD2: Ithaca, New York — LoD2 buildings, vegetation and LiDAR terrain* (Version 2026-12-20) [Dataset]. https://es.aap.cornell.edu/USA-LOD2/
 
-[Download citation metadata](CITATION.cff). For ODbL material this citation is a request for scholarly credit. Follow the [terms for each layer](licenses/data-notice.txt) and credit separate sources such as Ithaca3d.
+[Download citation metadata](CITATION.cff). For ODbL material this citation is a request for scholarly credit. Follow the [terms for each layer](licenses/data-notice.txt) and retain the underlying source notices.
 
 ## Explore locally
 
@@ -42,20 +48,38 @@ The default massing view pairs outlined buildings with green tree canopies. **Cu
 
 In **Customize**, toggle **Show shadows** or set **Date** and **Local time**. Drag the time slider to see the sun move across the tile. The initial view uses June 21 at 4 p.m. in the city’s time zone. The date, time and shadow preference carry over between tiles. SunCalc estimates the sun direction from the tile center. Below the horizon the viewer keeps ambient lighting and hides cast shadows. A skipped daylight-saving hour has no solar position, and a repeated hour uses the earlier occurrence. Shadows are illustrative and omit surrounding tiles.
 
-The explorer loads buildings and vegetation on demand from [Ithaca3d](https://es.aap.cornell.edu/Ithaca3d/). Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature. Ithaca3d supplies its own source attribution.
+The explorer loads buildings, vegetation and terrain on demand from this repository. Select a building in the viewer or building list to inspect its roof fit and save its CityJSON feature.
+
+### Vegetation examples
+
+The [83 vegetation tiles](catalog/us/36-ny/36109-tompkins/ithaca/vegetation/) use USGS 3DEP NY_FingerLakes_1_2020 returns and the Gheospatial Ithaca footprints. The [curved buildings in this example](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=377500_4699000) illustrate why the distance to a wall matters.
+
+EnergyAtlas 936f75e7 uses a 1.5 m façade buffer. It excludes nearby returns up to the estimated 95th percentile roof height plus 0.5 m, screens around building-class returns, and checks crown support. Each 500 m cell has 45 m of context. After fitting, the publisher checks the estimated trunk center against the citywide source footprints and displayed ground faces using the same 1.5 m clearance. This removes wall artifacts that survive the height test. It can omit real trees very close to walls. A crown may still overhang a roof. These estimates are not a surveyed tree inventory.
+
+The grid, 3D viewer and downloads all use the same local `viewer.catalogue`. Each tree uses separate geometry instances for its crown and trunk.
+
+To reproduce the export, run EnergyAtlas `Reconstructor.Run` with its default settings on the buffered EPSG:6347 survey, passing each 500 m cell as the ownership envelope. Include every footprint intersecting the buffered region. Export one `east_north.json` per cell with `settings` (the serialized ReconstructionSettings) and `trees` (one object per peak-owned tree). Each tree records base coordinates `x,y,z`, height `h`, crown and trunk radii `r,tr`, crown return count `n` and occupied cell count `c`. With Shapely 2.1 or later and pyproj installed, supply the matching city catalog directory with its building files and one tree tile for the unit geometry templates.
+
+```sh
+python3 scripts/publish-vegetation.py trees IthacaFootprintData.geojson original \
+  original/vegetation/377500_4699000.city.jsonl.gz staging/vegetation \
+  --engine "EnergyAtlas 936f75e7"
+```
 
 ### Terrain examples and source data
 
-The [terrain catalog](site/samples/ithaca-terrain/catalogue.json) covers all 83 Ithaca cells. EnergyAtlas reconstructed a 3 m grid using USGS 3DEP NY_FingerLakes_1_2020 ground and water returns (classes 2 and 9) with 45 m of context around each cell. Areas without nearby support remain open. Each file contains a CityJSONSeq 2.0 `TINRelief` with triangle indices in a `CompositeSurface`.
+The [terrain catalog](catalog/us/36-ny/36109-tompkins/ithaca/terrain/) covers all 83 Ithaca cells. EnergyAtlas reconstructed a 3 m grid using USGS 3DEP NY_FingerLakes_1_2020 ground and water returns (classes 2 and 9) with 45 m of context around each cell. Areas without nearby support remain open. Each file contains a CityJSONSeq 2.0 `TINRelief` with triangle indices in a `CompositeSurface`.
 
-The grid uses the Ithaca3d frame (EPSG:6347 horizontally and NAVD88 in metres vertically). The conversion from cached EPSG:26918 coordinates used an approximate datum transformation with no horizontal shift because local correction grids were unavailable. Allow for horizontal uncertainty when comparing these examples with survey data.
+The grid uses projected coordinates (EPSG:6347 horizontally and NAVD88 in metres vertically). The conversion from cached EPSG:26918 coordinates used an approximate datum transformation with no horizontal shift because local correction grids were unavailable. Allow for horizontal uncertainty when comparing these examples with survey data.
 
-To publish a companion catalog, put EnergyAtlas v1 terrain JSON files with aligned 500 m cores in one directory. Supply the actual source and CRS, then set `viewer.terrainCatalogue` to the site-relative catalog path in the county manifest. A terrain layer in the primary city catalog takes precedence.
+To regenerate the terrain, place the EnergyAtlas v1 terrain JSON files with aligned 500 m cores in one directory. Then combine the local building export and both companion exports. Run these commands from the repository root. The indexer checks source checksums and copies all three layers into the county directory.
 
 ```sh
-python3 scripts/publish-terrain.py /path/to/aligned-cells site/samples/ithaca-terrain \
+python3 scripts/publish-terrain.py /path/to/aligned-cells staging/terrain \
   --epsg 6347 --vertical-epsg 5703 \
   --source 'USGS 3DEP NY_FingerLakes_1_2020 ground and water returns · EnergyAtlas 936f75e7'
+python3 scripts/index-city.py catalog/us/36-ny/36109-tompkins \
+  original/catalogue.json staging/vegetation staging/terrain
 ```
 
 The separate [55-building EnergyAtlas sample](https://es.aap.cornell.edu/USA-LOD2/samples/ithaca-terrain-2026-12-20.zip) includes `massing.json`, `reconstruction.json` and `terrain.json` in the native EPSG:26918 frame. The Tompkins County manifest records its checksum and license.
@@ -84,7 +108,13 @@ catalog/us/
     36109-tompkins/
       dataset.json
       coverage.geojson
-site/                            Coverage explorer, boundaries, and example tiles
+      ithaca/
+        README.md                Clickable table with every tile and layer
+        catalogue.json           File paths, download URLs and SHA-256 checksums
+        buildings/               CityJSONSeq building tiles
+        vegetation/              CityJSONSeq tree tiles
+        terrain/                 CityJSONSeq terrain tiles
+site/                            Coverage explorer, boundaries, and native sample
 docs/                            Generated static files served by GitHub Pages
 scripts/                         Census import, catalog build, and release packager
 licenses/                        Data attribution and license notice
@@ -132,9 +162,9 @@ USA-LOD2 is source-available. The [project license](LICENSE) covers the original
 
 | Material | Terms |
 | --- | --- |
-| Original USA-LOD2 materials, including any ESL rights in the standalone terrain compilation | [Noncommercial use only, no AI training](LICENSE). Contact [ESLAB](mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license) for a commercial license. |
+| Original USA-LOD2 materials, including any ESL rights in the standalone terrain and vegetation compilations | [Noncommercial use only, no AI training](LICENSE). Contact [ESLAB](mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license) for a commercial license. |
 | Overture-derived model databases and the Ithaca sample ZIPs | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The project restrictions do not limit ODbL rights. Retain the [data notice](licenses/data-notice.txt) and [Overture attribution](https://docs.overturemaps.org/attribution/). |
-| Buildings and vegetation fetched from Ithaca3d | Separate [source catalog](https://es.aap.cornell.edu/Ithaca3d/catalogue.json). Confirm reuse rights with the source provider. |
+| CityJSONSeq buildings and geometry templates | See the [city catalog](catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json) and [source notices](licenses/data-notice.txt). Underlying source rights remain in effect. |
 | Third-party libraries and fonts | [Individual software notices](docs/software-notices.txt) |
 
 The project license leaves independently available facts and public domain sources unrestricted. Packaging multiple layers together preserves their respective terms.

@@ -475,6 +475,8 @@ async function start() {
       panel.append(download);
     }
     const references = elem("div", "", "detail-links");
+    if (entry.viewer) references.append(link("CityJSON files ↗", entry.viewer.url),
+      link("Tile catalog JSON", entry.viewer.catalogue));
     references.append(link("Dataset manifest", entry.path));
     if (entry.license) references.append(link(entry.license, "./data-notice.txt"));
     if (entry.coverageFile) {
@@ -638,7 +640,7 @@ async function start() {
     const padding = city ? (gridMode ? 22 : 10) : Math.min(36, mapWidth * .065);
     const fit = [[padding, padding], [mapWidth - padding, mapHeight - padding]];
     canvas.setAttribute("aria-label", city
-      ? "Ithaca3d building tile map. Use the tile list for keyboard selection."
+      ? "City building tile map. Use the tile list for keyboard selection."
       : "Coverage map. Use the county list for keyboard selection.");
     $("coverage-legend").hidden = !!city;
     $("map-note").textContent = city ? (city.basemap ? "Streets & water · U.S. Census 2025" : "500 m grid") : "2025 Census boundaries";

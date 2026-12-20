@@ -6,7 +6,7 @@ their individual terms.
 USA-LOD2 original material
 The USA-LOD2 Noncommercial License 1.1 covers original ESL contributions,
 including any independently protected rights ESL controls in the standalone
-terrain compilation. Commercial use requires a separate written license.
+terrain and vegetation compilations. Commercial use requires a separate written license.
 AI and machine learning training are prohibited, including for research.
 Research outputs relying on this license must cite the methods manuscript.
 Dogan, T., & Chen, S. (2026). USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?
@@ -26,13 +26,21 @@ Contains data from Overture Maps Foundation and OpenStreetMap contributors.
 https://docs.overturemaps.org/attribution/
 https://www.openstreetmap.org/copyright
 
-Ithaca3d building and vegetation tiles
-These layers are served by a separate project. USA-LOD2 grants no new rights
-in those files. Check the source terms before reuse. The source catalog lists
-NYSGPO Central Finger Lakes 2020 LiDAR, Gheospatial building footprints and
-the City of Ithaca GIS Program. The City does not warrant the accuracy or
-completeness of the data.
-https://es.aap.cornell.edu/Ithaca3d/catalogue.json
+Ithaca vegetation
+EnergyAtlas 936f75e7 reconstructed the tree estimates from USGS 3DEP
+NY_FingerLakes_1_2020 LiDAR. The 1.5 m facade and stem filters use
+Gheospatial IthacaFootprintData.geojson and the published ground surfaces.
+Each estimated tree uses unit crown and trunk templates.
+
+Ithaca building tiles and geometry templates
+The CityJSONSeq files are hosted in USA-LOD2. The source data include
+NYSGPO Central Finger Lakes 2020 airborne LiDAR, Gheospatial building
+footprints and the City of Ithaca GIS Program building zoning layer.
+https://www.arcgis.com/home/item.html?id=2b33b7e3c6614c98add6b549f4243628
+Data contained in this product was originally produced by the GIS Program,
+City of Ithaca, NY. The originator does not warrant the accuracy or
+completeness of the information portrayed by the data.
+https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json
 
 Terrain and basemap sources
 The standalone Ithaca terrain uses USGS 3DEP NY_FingerLakes_1_2020 returns.

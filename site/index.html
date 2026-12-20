@@ -78,7 +78,7 @@
             </div>
           </template>
           <div id="tile-links" aria-label="Tile downloads"></div>
-          <a id="city-source" class="source">Ithaca3d ↗</a>
+          <a id="city-source" class="source">CityJSON files ↗</a>
           <div id="viewer-layout" hidden>
             <div class="viewer-actions floating">
               <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -218,8 +218,9 @@
       <summary>Coverage, citation and licensing</summary>
       <p><strong>Original USA-LOD2 material</strong> is available for noncommercial use under the <a href="./license.txt">project license</a>. AI training is prohibited. For commercial use, <a href="mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license">request a separate license</a>.</p>
       <p><strong>Research use</strong> under the project license requires citing the methods manuscript by Timur Dogan and Shuyi Chen, <cite>USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?</cite> (2026, in preparation). <a href="./citation.txt">Citation instructions</a> · <a href="./CITATION.cff" download>Download citation file</a></p>
-      <p>The <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> governs the Overture-derived databases and Ithaca sample packages. Ithaca3d building and vegetation tiles have separate sources. Check the <a href="./data-notice.txt">terms for each layer</a>.</p>
+      <p>The <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> governs the Overture-derived databases and Ithaca sample packages. The CityJSONSeq tiles have separate sources and terms. Check the <a href="./data-notice.txt">terms for each layer</a>.</p>
       <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
+      <p>Ithaca trees are LiDAR estimates. EnergyAtlas filters wall and roof returns before fitting crowns. These tiles also exclude estimated trunk centers within 1.5 m of a building footprint. Crowns may still overhang roofs.</p>
       <p>Ithaca terrain uses USGS 3DEP Finger Lakes 2020 ground and water returns on a 3 m grid. Heights are in metres above NAVD88. Horizontal alignment is approximate. Gaps indicate insufficient LiDAR support.</p>
       <p>Ithaca streets and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a>. Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
     </details>

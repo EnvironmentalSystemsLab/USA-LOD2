@@ -1,0 +1,4880 @@
+{
+  "format": "CityJSONSeq 2.0",
+  "dataset": {
+    "title": "Ithaca, NY",
+    "expectedEpsg": 6347,
+    "verticalEpsg": 5703,
+    "tileSize": 500
+  },
+  "layers": {
+    "buildings": {
+      "settings": {
+        "tolerance": 0.22,
+        "simplify": 0.18,
+        "minTreeHeight": 3,
+        "defaultHeight": 6,
+        "ignoreClasses": false,
+        "minCrownPoints": 8
+      },
+      "sources": [
+        "NYSGPO Central Finger Lakes 2020 airborne LiDAR, 15 LAS tiles",
+        "Gheospatial Examples/IthacaFootprintData.geojson, 7,998 source features (EPSG:4269)",
+        "City of Ithaca GIS Program, Buildings (BLDZONING), layer edited 2024-09-26. https://www.arcgis.com/home/item.html?id=2b33b7e3c6614c98add6b549f4243628",
+        "Data contained in this product was originally produced by the GIS Program, City of Ithaca, NY. The originator does not warrant the accuracy or completeness of the information portrayed by the data."
+      ]
+    },
+    "vegetation": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "expectedEpsg": 6347,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": [
+          "USGS 3DEP NY_FingerLakes_1_2020",
+          "Gheospatial IthacaFootprintData.geojson",
+          "Ithaca building ground faces and tree templates"
+        ],
+        "footprintSha256": "6d563ef3b617634127874eee561adcb7f64af2dce35b9ed3748cc084a5b8a4ed"
+      },
+      "engine": "EnergyAtlas 936f75e7",
+      "settings": {
+        "Tolerance": 0.22,
+        "Simplify": 0.18,
+        "MinTreeHeight": 3,
+        "DefaultHeight": 6,
+        "IgnoreClasses": false,
+        "MinCrownPoints": 8,
+        "FacadeBuffer": 1.5,
+        "TerrainGrid": 3
+      },
+      "stemClearance": 1.5
+    },
+    "terrain": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "expectedEpsg": 6347,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": [
+          "USGS 3DEP NY_FingerLakes_1_2020 ground and water returns · EnergyAtlas 936f75e7"
+        ]
+      }
+    }
+  },
+  "tiles": [
+    {
+      "file": "buildings/374000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4699000,
+      "count": 2,
+      "bounds": [
+        374497.392,
+        4699285.177,
+        190.011,
+        374500.926,
+        4699294.067,
+        192.548
+      ],
+      "bytes": 1035,
+      "sha256": "1c1ea2240322764a48dece21ade9cf4c6f6e88adf7866d0a905d6cb50ea66df5",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4699000,
+      "count": 2840,
+      "bounds": [
+        373994.6322535354,
+        4698992.587162459,
+        170.03678678101937,
+        374503.689806242,
+        4699504.187831305,
+        260.41967292385584
+      ],
+      "bytes": 463152,
+      "sha256": "43b17ae080050627dde44e2f67f299fb23fa459102d1e52ea6fc4774e74a4e1a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374000_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374000,
+      "north": 4699000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374000.0,
+        4699000.0,
+        169.437,
+        374500.0,
+        4699500.0,
+        251.795
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374000_4699000.city.jsonl.gz",
+      "bytes": 428484,
+      "sha256": "b67888f8dc371bf41f9698fecdd8c38cb9d48f18ddeae5624f3c929dce80be6f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4699500,
+      "count": 9,
+      "bounds": [
+        374481.71,
+        4699716.07,
+        220.274,
+        374509.6,
+        4699999.197,
+        249.737
+      ],
+      "bytes": 5172,
+      "sha256": "c7db27b08ba68cb5edfbf0334cbd81f34dc177f8aff2f395e61a26ee214a0d5a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4699500,
+      "count": 2782,
+      "bounds": [
+        373996.9490867568,
+        4699496.56935725,
+        209.45692862996546,
+        374503.2245945707,
+        4700003.2956332015,
+        297.8530225034847
+      ],
+      "bytes": 443914,
+      "sha256": "9737b0c54d430a0d762c60580a07d1404b47d7a831aaa286bca7afef3567b007",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374000_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374000,
+      "north": 4699500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374000.0,
+        4699500.0,
+        208.661,
+        374500.0,
+        4700000.0,
+        281.022
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374000_4699500.city.jsonl.gz",
+      "bytes": 428145,
+      "sha256": "56026d5b2bd6958b6c65c5f255e969e1cb4a8fd8e761cd9ff38422019c44de02",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4700000,
+      "count": 18,
+      "bounds": [
+        374469.208,
+        4700010.216,
+        234.045,
+        374507.992,
+        4700506.493,
+        254.517
+      ],
+      "bytes": 9637,
+      "sha256": "f7fca6384545489853c2a52ea3d7814add5284b7c1f5ee4641172c3942c2ad8e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4700000,
+      "count": 1527,
+      "bounds": [
+        373998.0557416658,
+        4699996.272508424,
+        231.83138381945977,
+        374504.1260681787,
+        4700503.701895836,
+        303.0718983595726
+      ],
+      "bytes": 245685,
+      "sha256": "5066affb317e0c39f0457937cddb9f239ed59cbc72954c6d044088a324a5d819",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374000_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374000,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        374000.0,
+        4700000.0,
+        231.421,
+        374500.0,
+        4700500.0,
+        284.993
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374000_4700000.city.jsonl.gz",
+      "bytes": 376218,
+      "sha256": "e3a2f09e4238841b9b3a65a75a97dc42ad83d72317128348a46fa48a4ffa17fc",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4700500,
+      "count": 11,
+      "bounds": [
+        374459.438,
+        4700535.567,
+        245.76,
+        374503.832,
+        4700952.113,
+        259.516
+      ],
+      "bytes": 6874,
+      "sha256": "3af6c87efcdf7440cfacb697079374efeffcf5d203da9f93f26d11cd35038f49",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4700500,
+      "count": 2093,
+      "bounds": [
+        373996.1774404586,
+        4700495.227738772,
+        242.7595132329914,
+        374505.9066839031,
+        4701006.967516115,
+        299.2124145135486
+      ],
+      "bytes": 338615,
+      "sha256": "cf8aa32879f7c7a74d2819a9bfb473ce16cb14f774b5a0af0867f72d36b68211",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374000_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374000,
+      "north": 4700500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374000.0,
+        4700500.0,
+        242.598,
+        374500.0,
+        4701000.0,
+        284.77
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374000_4700500.city.jsonl.gz",
+      "bytes": 430370,
+      "sha256": "269d1beb74cc6cb6d06304a323c0a1c80fe8a888a985ef28dc3daa7139236869",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4701000,
+      "count": 8,
+      "bounds": [
+        374455.891,
+        4701253.452,
+        234.414,
+        374508.994,
+        4701497.267,
+        252.8
+      ],
+      "bytes": 5572,
+      "sha256": "f94de2cd0a629cbf0c65906dd5a13b929b3cb5031e6f9279b666860d535e761b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4701000,
+      "count": 2082,
+      "bounds": [
+        373995.93619491364,
+        4700995.30209705,
+        234.2081936250771,
+        374505.16211025533,
+        4701505.997020831,
+        298.2942703042268
+      ],
+      "bytes": 338663,
+      "sha256": "0835873a4f2279b816ac2eb32bdd256e4ea3972152ad7b0db8d43f19fc4f8913",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374000_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374000,
+      "north": 4701000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374000.0,
+        4701000.0,
+        233.872,
+        374500.0,
+        4701500.0,
+        281.365
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374000_4701000.city.jsonl.gz",
+      "bytes": 435142,
+      "sha256": "b8f3b6b47d226a003f05b2c2b862641669f30f873449ed4c6ca2abf7f497f401",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4701500,
+      "count": 2,
+      "bounds": [
+        374454.605,
+        4701513.281,
+        232.511,
+        374492.843,
+        4701603.864,
+        242.001
+      ],
+      "bytes": 1947,
+      "sha256": "a8edf07b39418d79b50887885526b298c57bf7a844f2bf695a83aeacc10b905f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4701500,
+      "count": 880,
+      "bounds": [
+        374001.4264730505,
+        4701496.653680778,
+        211.3100901255301,
+        374504.016300164,
+        4702002.959531167,
+        278.31066127593635
+      ],
+      "bytes": 146103,
+      "sha256": "82170ac8c58799f708f429adc6d178cf92f01c22e184f7bf443a41272a7b1f18",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374000_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374000,
+      "north": 4701500,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        374000.0,
+        4701500.0,
+        209.686,
+        374500.0,
+        4702000.0,
+        267.047
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374000_4701500.city.jsonl.gz",
+      "bytes": 390704,
+      "sha256": "1c593a4aa8d7c776a86814cb259471ed65f53f73e862c362273de55f9221c277",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4697000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4697000,
+      "count": 9,
+      "bounds": [
+        374736.652,
+        4697343.169,
+        123.039,
+        375024.991,
+        4697509.852,
+        132.71
+      ],
+      "bytes": 4568,
+      "sha256": "617fcd37c5e7e9fe8ed9fe9362f44be4bbf81d208569bfbd1c7e842d5292fe87",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4697000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4697000,
+      "count": 2073,
+      "bounds": [
+        374494.65502645436,
+        4696994.151940496,
+        120.94281050239488,
+        375005.8582082939,
+        4697501.214465532,
+        219.80948370048412
+      ],
+      "bytes": 342780,
+      "sha256": "47a8c8b8a1df60a946a59d56ce928f221df8ab1f79169bd0fc54b0007f99597a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4697000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4697000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374500.0,
+        4697000.0,
+        120.813,
+        375000.0,
+        4697500.0,
+        196.422
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4697000.city.jsonl.gz",
+      "bytes": 368959,
+      "sha256": "410db57859fb16d5cdfecc4a12a16cf0f72423494324ffb62f57a1ccf4444e94",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4697000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4697500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4697500,
+      "count": 6,
+      "bounds": [
+        374565.25,
+        4697447.863,
+        119.876,
+        375011.489,
+        4697970.125,
+        129.979
+      ],
+      "bytes": 2864,
+      "sha256": "76cde94a443a38ad1c60bb0bc04f0c5d83b07775aa45311dab8a2e71fc8d1bb3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4697500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4697500,
+      "count": 1672,
+      "bounds": [
+        374496.31198939675,
+        4697497.299052082,
+        117.07000000000001,
+        375002.51010601595,
+        4698003.221265044,
+        157.27364605974373
+      ],
+      "bytes": 273044,
+      "sha256": "e42532e0c5d89b740a9996431b9fd44cffd90a01bce8b78d4dc22ae8f04c430d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4697500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4697500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        374500.0,
+        4697500.0,
+        117.01,
+        375000.0,
+        4698000.0,
+        125.967
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4697500.city.jsonl.gz",
+      "bytes": 413684,
+      "sha256": "3521094a29d08edbfe6350fc485fd026429017b21b8d4d433fba36ea7be02f27",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4697500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4698000,
+      "count": 1,
+      "bounds": [
+        374984.408,
+        4697982.357,
+        119.522,
+        374996.598,
+        4698019.502,
+        125.757
+      ],
+      "bytes": 811,
+      "sha256": "08caddc48ad0595d4efeb0e5f21cc544cbb03c7dfe861bf98f64c58fb8e74834",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4698000,
+      "count": 1630,
+      "bounds": [
+        374497.7770960051,
+        4697995.414547909,
+        117.093687079035,
+        375004.4563341492,
+        4698505.037602088,
+        155.58790125080466
+      ],
+      "bytes": 270648,
+      "sha256": "40870e686fbbfa2c9f9a2387fbb580846ca5f710662fa48b83a24cf9f055eab3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4698000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        374500.0,
+        4698000.0,
+        116.37,
+        375000.0,
+        4698500.0,
+        127.815
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4698000.city.jsonl.gz",
+      "bytes": 416550,
+      "sha256": "c837de960043a8905994e8b0c580e9e1b8c887a3ba29b0dde0947efc48d68d20",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4698500,
+      "count": 44,
+      "bounds": [
+        374528.125,
+        4698631.632,
+        118.333,
+        374977.167,
+        4699002.378,
+        153.466
+      ],
+      "bytes": 17288,
+      "sha256": "1bcc322452d68d31c7e2491e5a37d2c38e6b49de24e58782a2e4aee8d806a4be",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4698500,
+      "count": 1783,
+      "bounds": [
+        374494.20619517576,
+        4698496.461676942,
+        117.84581847922271,
+        375001.9024879953,
+        4699003.330089886,
+        198.7124184884889
+      ],
+      "bytes": 297744,
+      "sha256": "a6af4a92dad9df7ddc099737da8d933f3c13b237603049f2acaa87b05ffb5aa4",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374500.0,
+        4698500.0,
+        116.51,
+        375000.0,
+        4699000.0,
+        169.437
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4698500.city.jsonl.gz",
+      "bytes": 365309,
+      "sha256": "a0ecda741b7223b6352b8fd7f7243eafcd7d87355d3f6cc34564d03b9457f259",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4699000,
+      "count": 94,
+      "bounds": [
+        374495.8,
+        4699004.967,
+        118.244,
+        375006.506,
+        4699503.52,
+        211.265
+      ],
+      "bytes": 41392,
+      "sha256": "1e0d486a696f9bd7133832c0e4acc043f7210986831f4f0c379feb6409765689",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4699000,
+      "count": 2712,
+      "bounds": [
+        374497.00435532583,
+        4698994.453686297,
+        118.01945120600932,
+        375005.268804296,
+        4699507.038606598,
+        232.725367191318
+      ],
+      "bytes": 443669,
+      "sha256": "d77f6a7fe7b66a42cd74b3f7e76ef1570916746d370108c5bfe9af43b06041da",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        374500.0,
+        4699000.0,
+        117.499,
+        375000.0,
+        4699500.0,
+        208.985
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4699000.city.jsonl.gz",
+      "bytes": 427793,
+      "sha256": "ff84e5ea01d6bcedb741d6b43411605e16120203ff18c35b4d0b9fec7ae3ed10",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4699500,
+      "count": 145,
+      "bounds": [
+        374494.264,
+        4699497.256,
+        162.541,
+        375000.174,
+        4700008.49,
+        232.184
+      ],
+      "bytes": 63724,
+      "sha256": "e8fbc774ab811fcefca21998abfa65f0459fd2953857596472e3c90f25a4ac25",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4699500,
+      "count": 2071,
+      "bounds": [
+        374494.1880269291,
+        4699498.650488491,
+        159.08457241279382,
+        375005.31482931605,
+        4700004.997410224,
+        249.84543149186408
+      ],
+      "bytes": 340189,
+      "sha256": "b2f3dfac08cad1d9971983ad431eb704339bef13afc7cb2fa1366f75e064da25",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4699500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        374500.0,
+        4699500.0,
+        158.13,
+        375000.0,
+        4700000.0,
+        231.421
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4699500.city.jsonl.gz",
+      "bytes": 429430,
+      "sha256": "f50a965dd9f5e95775b3b3d0f0910ad349c27c6f710b04c07ad394c303d0216f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4700000,
+      "count": 64,
+      "bounds": [
+        374533.815,
+        4699997.36,
+        185.85,
+        375004.964,
+        4700482.544,
+        247.157
+      ],
+      "bytes": 32008,
+      "sha256": "2b0841c38bdba87f304cefba136e82c1225e0361de92de9f627b574ae7d9f39e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4700000,
+      "count": 2437,
+      "bounds": [
+        374494.73885351315,
+        4699994.466123861,
+        183.88716212849678,
+        375004.85320345825,
+        4700505.567650548,
+        269.1071074852993
+      ],
+      "bytes": 395765,
+      "sha256": "22baa3d0f4cddebde081e39283760e3dc7e6ba4875e25aee92638a3e91276fd3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374500.0,
+        4700000.0,
+        183.086,
+        375000.0,
+        4700500.0,
+        243.397
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4700000.city.jsonl.gz",
+      "bytes": 373763,
+      "sha256": "29083b1b12de90bb118dfa01a540cbf2d48028f982e31e4fd433e7766ad5a78a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4700500,
+      "count": 51,
+      "bounds": [
+        374504.302,
+        4700525.522,
+        190.877,
+        375006,
+        4700990.28,
+        254.126
+      ],
+      "bytes": 27478,
+      "sha256": "30d53afb99b1ed4b7c63192d64f412a78ea1ddbc6c6b78914b9a15c257304a8a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4700500,
+      "count": 2669,
+      "bounds": [
+        374492.1062996972,
+        4700494.339369126,
+        186.71115944797108,
+        375005.78886299627,
+        4701007.137970057,
+        272.06624306398646
+      ],
+      "bytes": 438829,
+      "sha256": "34a90e035c47711510d60c13766e0b84add04d3846be25ec806ae868e26b3b46",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        374500.0,
+        4700500.0,
+        185.232,
+        375000.0,
+        4701000.0,
+        250.052
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4700500.city.jsonl.gz",
+      "bytes": 431629,
+      "sha256": "8557f2ae6273b80f056ede00159cae6466704cda1f2b07526fb796b70ee0e6be",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4701000,
+      "count": 100,
+      "bounds": [
+        374503.745,
+        4700992.116,
+        179.741,
+        375009.593,
+        4701479.487,
+        251.081
+      ],
+      "bytes": 51729,
+      "sha256": "443153040a51fa23391296494b3f966060153960b7a7f33acde25fcdfe8300ec",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4701000,
+      "count": 2204,
+      "bounds": [
+        374493.2631985329,
+        4700996.582750108,
+        162.6205938652799,
+        375004.30969906365,
+        4701503.732394391,
+        272.4554715514554
+      ],
+      "bytes": 360294,
+      "sha256": "eebe75b4105252d41f88aee7a864f86f132d4866d8cdd64281291cabfd861fa2",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4701000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        374500.0,
+        4701000.0,
+        161.278,
+        375000.0,
+        4701500.0,
+        247.406
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4701000.city.jsonl.gz",
+      "bytes": 436013,
+      "sha256": "d8eadc973779986e07384473b92231e783a4bdf683417981a302ad815cb30ef5",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4701500,
+      "count": 7,
+      "bounds": [
+        374506.828,
+        4701492.405,
+        222.349,
+        374603.912,
+        4701639.986,
+        252.644
+      ],
+      "bytes": 4152,
+      "sha256": "37551e2fa69ddebd585ed7f7740a6fe29dba5bc5a787f7ca9d2bbec48c7a5a21",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4701500,
+      "count": 3172,
+      "bounds": [
+        374495.8557105559,
+        4701496.347957796,
+        116.4859774809028,
+        375004.8357056818,
+        4702006.877762569,
+        261.4243779347524
+      ],
+      "bytes": 519605,
+      "sha256": "d840396685e1f87bc9648d9a2c55b48f5ee764a2e6dca42f8cf4123ec62caa50",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4701500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        374500.0,
+        4701500.0,
+        116.381,
+        375000.0,
+        4702000.0,
+        233.942
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/374500_4701500.city.jsonl.gz",
+      "bytes": 397356,
+      "sha256": "f08edd874c06c7e27c7f70e4b2c4f4b67caf3c60a79d9f1538d003703d7c3f62",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/374500_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4702000,
+      "count": 4,
+      "bounds": [
+        374699.581,
+        4702198.603,
+        116.922,
+        374823.781,
+        4702480.434,
+        126.047
+      ],
+      "bytes": 1988,
+      "sha256": "2d81e691fc50cc59d21f02e9720309fa63d7adef2940f4cc5a88a963af1d1358",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/374500_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/374500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4702000,
+      "count": 2070,
+      "bounds": [
+        374495.5984290521,
+        4701994.454184791,
+        116.49944337899092,
+        375003.0134834596,
+        4702504.989874354,
+        221.9974456994607
+      ],
+      "bytes": 348055,
+      "sha256": "d9e25255e2ea90af6844b55ae31379398a5b62d4ef2c957029da7a1d0b397c1f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/374500_4702000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 374500,
+      "north": 4702000,
+      "count": 1,
+      "faces": 44037,
+      "vertices": 22350,
+      "bounds": [
+        374500.0,
+        4702000.0,
+        116.37,
+        375000.0,
+        4702500.0,
+        209.686
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 33,
+      "file": "terrain/374500_4702000.city.jsonl.gz",
+      "bytes": 338518,
+      "sha256": "49b3d2ef68628b49b1f00ae50eb73514b2a85bcf19bf6d4a032b7f6eae2fbf2b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/374500_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4697000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4697000,
+      "count": 5,
+      "bounds": [
+        375018.834,
+        4697393.487,
+        129.381,
+        375138.025,
+        4697500.135,
+        145.359
+      ],
+      "bytes": 3040,
+      "sha256": "45d2e19370406e09a9da9a434813ec65aeb97dcb3ad871326ecbd41dfc92ec7a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4697000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4697000,
+      "count": 3134,
+      "bounds": [
+        374994.8226447837,
+        4696993.768168694,
+        127.19602341721182,
+        375505.7284373015,
+        4697505.690269363,
+        270.0271581652163
+      ],
+      "bytes": 529814,
+      "sha256": "136165f3a3e6e354766b59f8ec63b2f9704a2124c2614d375821baac23610855",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4697000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4697000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        375000.0,
+        4697000.0,
+        125.967,
+        375500.0,
+        4697500.0,
+        244.71
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4697000.city.jsonl.gz",
+      "bytes": 377359,
+      "sha256": "cf4128837add0e61da1c2f437531783b10b68beada438af32be3733affde1883",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4697000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4697500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4697500,
+      "count": 67,
+      "bounds": [
+        375010.463,
+        4697497.789,
+        118.939,
+        375491.495,
+        4697981.703,
+        142.04
+      ],
+      "bytes": 30073,
+      "sha256": "4a952d9a660eee536724e7679a239597f7095061f0ddb429625216fd319ec441",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4697500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4697500,
+      "count": 1715,
+      "bounds": [
+        374997.1623402856,
+        4697493.1574515635,
+        118.30316511040667,
+        375504.9471717013,
+        4698002.727909062,
+        219.36048754233414
+      ],
+      "bytes": 282676,
+      "sha256": "f02c5c7674f18203b2178aee71ff9057ca8aa5b54bd8f0e5e87749e2cd3e0a91",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4697500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4697500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        375000.0,
+        4697500.0,
+        118.04,
+        375500.0,
+        4698000.0,
+        195.553
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4697500.city.jsonl.gz",
+      "bytes": 421209,
+      "sha256": "397d74a16b62ccf905306b6035b9d7cae3e9bc6db3b48218f4935ad1f1c6f64c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4697500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4698000,
+      "count": 15,
+      "bounds": [
+        374996.527,
+        4697972.031,
+        118.949,
+        375519.923,
+        4698452.955,
+        130.618
+      ],
+      "bytes": 7785,
+      "sha256": "6f4d6ad3dd4a4619bf2e5c96ffa28964303d0533790553f62edb0842c6a3268f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4698000,
+      "count": 1583,
+      "bounds": [
+        374993.8924241162,
+        4697998.332570489,
+        117.45650665721831,
+        375501.525902084,
+        4698499.846612318,
+        156.83924370272624
+      ],
+      "bytes": 258152,
+      "sha256": "d422240e34f2fa8f97f04e44863a2e8b9a4d8c356556239d739d6d032802dc44",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4698000,
+      "count": 1,
+      "faces": 55305,
+      "vertices": 28020,
+      "bounds": [
+        375000.0,
+        4698000.0,
+        117.336,
+        375500.0,
+        4698500.0,
+        126.893
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4698000.city.jsonl.gz",
+      "bytes": 409792,
+      "sha256": "a6bc3342944de70bce0306e5b3c3266522bab3750cf9730af6659b6cc78afb3f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4698500,
+      "count": 54,
+      "bounds": [
+        375205.241,
+        4698515.186,
+        118.981,
+        375512.61,
+        4699000.637,
+        134.218
+      ],
+      "bytes": 18542,
+      "sha256": "a2cdff704b980b16d3c4c6f958032cc947429b5b0174a5e1b75f2eb8ecc49347",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4698500,
+      "count": 1367,
+      "bounds": [
+        374993.93312340206,
+        4698503.605066554,
+        117.59570875454196,
+        375502.96847083466,
+        4699004.626025119,
+        156.52708518768765
+      ],
+      "bytes": 224853,
+      "sha256": "6dbf12642859cff3e3b88d0a37e0178803f001ba007f96ceaca9cdf94a7c4297",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        375000.0,
+        4698500.0,
+        116.52,
+        375500.0,
+        4699000.0,
+        122.414
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4698500.city.jsonl.gz",
+      "bytes": 361798,
+      "sha256": "07880ca042f28a5b5111fa6dec941ffef753d35b7b82e03efa45d47bf33ab03f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4699000,
+      "count": 114,
+      "bounds": [
+        374996.924,
+        4698995.551,
+        117.768,
+        375506.76,
+        4699506.226,
+        167.817
+      ],
+      "bytes": 43240,
+      "sha256": "10111d35f0e2f8185a80400fb32b36907bd050d740383de6bca930bcad0890c9",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4699000,
+      "count": 1239,
+      "bounds": [
+        374995.78769911645,
+        4698997.453734956,
+        117.62337708213474,
+        375506.183951676,
+        4699506.170763731,
+        176.0541147064279
+      ],
+      "bytes": 201020,
+      "sha256": "e60863b4d7910aaec5559f5f95a49a4a65ffa849f8c999628a108664e72773e5",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        375000.0,
+        4699000.0,
+        116.45,
+        375500.0,
+        4699500.0,
+        158.13
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4699000.city.jsonl.gz",
+      "bytes": 415781,
+      "sha256": "3021e8fff5c69ea52c320ae88a4a6c65c331cc73ac52ee2e41a215dcf26d2b8e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4699500,
+      "count": 86,
+      "bounds": [
+        374997.844,
+        4699497.264,
+        117.692,
+        375527.495,
+        4699998.565,
+        175.702
+      ],
+      "bytes": 42152,
+      "sha256": "4e088d52f19a54c93d4e305aaeae69fd2dc4454b1ba81552366e3cc2535cc374",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4699500,
+      "count": 1600,
+      "bounds": [
+        374995.48388387606,
+        4699497.093633604,
+        116.85000000000001,
+        375503.8428450213,
+        4700003.248793961,
+        212.55659069173385
+      ],
+      "bytes": 266525,
+      "sha256": "cf2470533200f2b196937bdd0d2884d334f79f3fb114bb2199ac46d42b8eca09",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4699500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        375000.0,
+        4699500.0,
+        116.5,
+        375500.0,
+        4700000.0,
+        183.086
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4699500.city.jsonl.gz",
+      "bytes": 427411,
+      "sha256": "057f908a2f8a7bd9f5825724872ba63bf2c7bdfe7e415e2f0715767382df0f67",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4700000,
+      "count": 112,
+      "bounds": [
+        375024.033,
+        4700000.965,
+        117.869,
+        375480.721,
+        4700503.008,
+        191.474
+      ],
+      "bytes": 50516,
+      "sha256": "92c7886e68a043183164ef33914f55176b9d2b66ff6512a1b7929b72f5eb9ebd",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4700000,
+      "count": 2055,
+      "bounds": [
+        374997.43430694315,
+        4699994.786186914,
+        117.39543717063073,
+        375499.9105905485,
+        4700505.10173377,
+        215.33596019177543
+      ],
+      "bytes": 336523,
+      "sha256": "b3b4d1653690d31a2cc217bdde64b33cf16c7261fae4371c527e8a300000e33f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        375000.0,
+        4700000.0,
+        116.58,
+        375500.0,
+        4700500.0,
+        190.928
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4700000.city.jsonl.gz",
+      "bytes": 377956,
+      "sha256": "8c3483f19065378f2086e3e445ea39c78c244cd1b0d05722bdf7bba0661f3ee2",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4700500,
+      "count": 82,
+      "bounds": [
+        374994.899,
+        4700495.856,
+        117.845,
+        375485.653,
+        4700989.443,
+        214.984
+      ],
+      "bytes": 40914,
+      "sha256": "82bf9066f74a7483d87a4466a8aecce229b6478f526bdcdc2cc6afd9ba7a354e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4700500,
+      "count": 2126,
+      "bounds": [
+        374993.03131814295,
+        4700495.531058927,
+        117.27478703462356,
+        375505.8405024996,
+        4701006.296031324,
+        221.42033607538966
+      ],
+      "bytes": 352712,
+      "sha256": "2cb61cf853780d27a28ca477fdace805d5385c0ff07aa7bbbffc8ed4a582af65",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        375000.0,
+        4700500.0,
+        117.219,
+        375500.0,
+        4701000.0,
+        192.675
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4700500.city.jsonl.gz",
+      "bytes": 430523,
+      "sha256": "5f73f757e3b8e12444068b824b023c5976ceb35e78edb6962c910d309e1b0862",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4701000,
+      "count": 11,
+      "bounds": [
+        375004.628,
+        4701033.578,
+        117.141,
+        375500.223,
+        4701502.074,
+        196.466
+      ],
+      "bytes": 6391,
+      "sha256": "341d66a05293bb4d64c37336f85233e9d7a06c923d49aaeb5e1c2e3626751945",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4701000,
+      "count": 2160,
+      "bounds": [
+        374994.9555109551,
+        4700995.651079852,
+        116.74370272925847,
+        375504.7116924103,
+        4701502.520352022,
+        203.33915737572667
+      ],
+      "bytes": 358542,
+      "sha256": "51ecd52fecede6215a59dc7d9684221f8acb8a03fb65be86db9f3ab9f33b0861",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4701000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        375000.0,
+        4701000.0,
+        116.626,
+        375500.0,
+        4701500.0,
+        187.211
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375000_4701000.city.jsonl.gz",
+      "bytes": 426398,
+      "sha256": "6fede7d8b76e243d1f0d1e9d2550d1f0d868e556dff31633acc64a7f0e8394db",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4701500,
+      "count": 5,
+      "bounds": [
+        375174.02,
+        4701510.87,
+        117.568,
+        375495.031,
+        4701699.283,
+        124.314
+      ],
+      "bytes": 2235,
+      "sha256": "8d81a528bae4dfa6e8146f39ede18d6089ff95d0a43f893d5d5017ec77cbd75b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4701500,
+      "count": 1381,
+      "bounds": [
+        374994.17433904606,
+        4701495.214593004,
+        116.4487238962051,
+        375504.366937171,
+        4702003.644334056,
+        186.80509565797072
+      ],
+      "bytes": 231763,
+      "sha256": "daea6c08e605128b68eaf0a0b2c1767dd8ccb8a38d846de56667ce3dcd759f40",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375000_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375000,
+      "north": 4701500,
+      "count": 1,
+      "faces": 51751,
+      "vertices": 26256,
+      "bounds": [
+        375000.0,
+        4701500.0,
+        116.33,
+        375500.0,
+        4702000.0,
+        161.407
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 20,
+      "file": "terrain/375000_4701500.city.jsonl.gz",
+      "bytes": 350872,
+      "sha256": "0fca6e0fc66c967526b0705fb9abc4a95b9632cc93b76d0fa376eab3271b09b8",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4697500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4697500,
+      "count": 18,
+      "bounds": [
+        375493.9,
+        4697820.015,
+        119.822,
+        375647.65,
+        4698004.876,
+        136.849
+      ],
+      "bytes": 9172,
+      "sha256": "9f1327721294034270ebd66cec2852e37f930a017aae55f4f1903cfc318b56c6",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4697500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4697500,
+      "count": 3678,
+      "bounds": [
+        375493.3373638863,
+        4697496.194612768,
+        118.52379865393551,
+        376003.92942280404,
+        4698004.732740135,
+        266.4516711674024
+      ],
+      "bytes": 614128,
+      "sha256": "0fc4f401d110383b6ccd24fbe44d545d4427481d9f374bf2d40dbdfaad3be9db",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4697500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4697500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        375500.0,
+        4697500.0,
+        118.295,
+        376000.0,
+        4698000.0,
+        248.086
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375500_4697500.city.jsonl.gz",
+      "bytes": 433100,
+      "sha256": "887c3dc869032afb1194ad386e507231019ce317650b94c54b8f3d4e7188590d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4697500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4698000,
+      "count": 81,
+      "bounds": [
+        375491.689,
+        4697993.11,
+        117.386,
+        376016.18,
+        4698504.736,
+        151.804
+      ],
+      "bytes": 36421,
+      "sha256": "b7d9d4abf06a64232aeb5e97c86a62ed3555749ad5fa2125960f25eaf5175052",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4698000,
+      "count": 1464,
+      "bounds": [
+        375497.9384926365,
+        4697995.994295832,
+        116.89206910338957,
+        376005.8129619811,
+        4698501.204410047,
+        206.95552167138786
+      ],
+      "bytes": 236624,
+      "sha256": "1693451ccd483a48eb60d47faa8c99378f6258bb3756b6b3ebb39a6eeff28bca",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4698000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        375500.0,
+        4698000.0,
+        116.403,
+        376000.0,
+        4698500.0,
+        184.575
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375500_4698000.city.jsonl.gz",
+      "bytes": 419078,
+      "sha256": "ba97f80f6a64a26602fa6d08dbc202dc5d02d0914f27babb8bd12170058bff05",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4698500,
+      "count": 53,
+      "bounds": [
+        375497.684,
+        4698503.134,
+        117.381,
+        376012.665,
+        4699005.111,
+        135.178
+      ],
+      "bytes": 21607,
+      "sha256": "86d46150b6c9e42948ad08384ad53ba9eaeae30b4676bd8aeab11f06d426ec69",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4698500,
+      "count": 856,
+      "bounds": [
+        375497.9862503201,
+        4698497.416120032,
+        116.60798502775279,
+        376004.23836574244,
+        4699005.054579681,
+        142.4583561300331
+      ],
+      "bytes": 130029,
+      "sha256": "48f47ed4451886c139be8806e7a8d1b676762458e44b3c45c1077501cfce8ec7",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        375500.0,
+        4698500.0,
+        116.34,
+        376000.0,
+        4699000.0,
+        120.679
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375500_4698500.city.jsonl.gz",
+      "bytes": 363110,
+      "sha256": "6d9701883c0461b2daf65bcc928af1a51024a86caeb01e78b63bb4611714df65",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4699000,
+      "count": 136,
+      "bounds": [
+        375493.535,
+        4698994.708,
+        117.491,
+        376008.08,
+        4699534.198,
+        129.227
+      ],
+      "bytes": 50679,
+      "sha256": "cdcf3192d437d4c7383abf0d75483204e64b18403545ab8f1b28cbc8ca5abcbf",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4699000,
+      "count": 1057,
+      "bounds": [
+        375495.09207209595,
+        4698997.507801688,
+        116.5508533930112,
+        376003.46224297525,
+        4699502.807697948,
+        146.4223168295922
+      ],
+      "bytes": 165776,
+      "sha256": "267731176062810bd48425d6a92766189e729e353c7e5d6e2d72890d78a8237b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4699000,
+      "count": 1,
+      "faces": 56086,
+      "vertices": 28384,
+      "bounds": [
+        375500.0,
+        4699000.0,
+        116.3,
+        376000.0,
+        4699500.0,
+        120.149
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375500_4699000.city.jsonl.gz",
+      "bytes": 413908,
+      "sha256": "3d3c6737b3d55f7b79d76e611a06fed632d85b8b1222543af862a286875c290c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4699500,
+      "count": 176,
+      "bounds": [
+        375492.083,
+        4699506.126,
+        117.302,
+        376015.184,
+        4700049.968,
+        137.217
+      ],
+      "bytes": 85721,
+      "sha256": "4faa6346da3d312e5bd4531a3b87fc60eaabd970f1c6804605eb7303bab35f0d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4699500,
+      "count": 880,
+      "bounds": [
+        375498.24384441687,
+        4699496.541315163,
+        116.72149909767434,
+        376003.0401936162,
+        4700002.756860282,
+        143.41952152945237
+      ],
+      "bytes": 137751,
+      "sha256": "af2469af3e5f22d069eb09214ef792fc558308bdb3e9ae896db3a775ad4aac1a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4699500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        375500.0,
+        4699500.0,
+        116.53,
+        376000.0,
+        4700000.0,
+        119.536
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/375500_4699500.city.jsonl.gz",
+      "bytes": 413102,
+      "sha256": "e5a0ab74573410c8ec43c39c6da709c295ad5bd4e8fc905e8d31fe982a81c536",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4700000,
+      "count": 50,
+      "bounds": [
+        375564.51,
+        4699999.952,
+        116.944,
+        376004.411,
+        4700524.915,
+        130.611
+      ],
+      "bytes": 22911,
+      "sha256": "0e60c34bfe2b418798a9302210774541abec8b7a4d91fa0b58697cc8dbd90160",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4700000,
+      "count": 757,
+      "bounds": [
+        375502.7359735432,
+        4699996.581631817,
+        116.94587265024761,
+        376004.59901635395,
+        4700501.67143146,
+        147.9800760735584
+      ],
+      "bytes": 118248,
+      "sha256": "b9d4c5e372760fcc5641e7cab9630ac389fdeb331e0ff0ef2650d738656bb690",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56184,
+      "vertices": 28435,
+      "bounds": [
+        375500.0,
+        4700000.0,
+        116.49,
+        376000.0,
+        4700500.0,
+        121.286
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 4,
+      "file": "terrain/375500_4700000.city.jsonl.gz",
+      "bytes": 365146,
+      "sha256": "cdf6a1b7231e415d76bf06cb16e09c22a9edff371fe96b180a2437ae022d43c6",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4700500,
+      "count": 34,
+      "bounds": [
+        375496.909,
+        4700508.147,
+        117.497,
+        375979.667,
+        4700996.928,
+        129.087
+      ],
+      "bytes": 11074,
+      "sha256": "3c0be8fac6f840df442eeab504c544b9c12649b8a147f5eadc697ba885740d42",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4700500,
+      "count": 688,
+      "bounds": [
+        375497.34709360846,
+        4700497.019061209,
+        116.64816305086839,
+        376003.99970776634,
+        4701003.677365389,
+        148.10563720290986
+      ],
+      "bytes": 112384,
+      "sha256": "02f21adbbdd6cbe5c87f5a8d3ce8121d401b456e06c2c2fe0b66c28e6508b1b7",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4700500,
+      "count": 1,
+      "faces": 53499,
+      "vertices": 27210,
+      "bounds": [
+        375500.0,
+        4700500.0,
+        116.35,
+        376000.0,
+        4701000.0,
+        119.466
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 112,
+      "file": "terrain/375500_4700500.city.jsonl.gz",
+      "bytes": 391626,
+      "sha256": "4b3afc4f7202c7d032bb57fd29ba6c2785db97f8ab3b588b49238671588ceb11",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4701000,
+      "count": 7,
+      "bounds": [
+        375501.521,
+        4701079.908,
+        117.299,
+        375923.403,
+        4701413.158,
+        126.418
+      ],
+      "bytes": 3105,
+      "sha256": "248398eb9de34d36bf2bb71ec6ddf14a3381d8be65e3ad530b779d660b6ea264",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4701000,
+      "count": 482,
+      "bounds": [
+        375495.4539748809,
+        4700995.109111014,
+        116.65737453150395,
+        376003.4321247017,
+        4701505.141611125,
+        154.96635283905354
+      ],
+      "bytes": 80325,
+      "sha256": "e3a61bab11b8842ee02d94e782c31227a2586d75b403244f67547c27d24c13d0",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4701000,
+      "count": 1,
+      "faces": 49919,
+      "vertices": 25456,
+      "bounds": [
+        375500.0,
+        4701000.0,
+        116.35,
+        376000.0,
+        4701500.0,
+        118.78
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 88,
+      "file": "terrain/375500_4701000.city.jsonl.gz",
+      "bytes": 361148,
+      "sha256": "f14272932d4ec9dff65a9187a9f3040a3ec1c6d52cfae0f4c9f25123380f2bd4",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4701500,
+      "count": 4,
+      "bounds": [
+        375617.518,
+        4701637.376,
+        116.827,
+        375978.049,
+        4701993.284,
+        129.319
+      ],
+      "bytes": 2694,
+      "sha256": "eea524543fb058b16d24feba734cab7cbdfb28cce848ecba5089f816a9f84e3b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4701500,
+      "count": 1174,
+      "bounds": [
+        375496.9825102751,
+        4701497.992373194,
+        116.43,
+        376006.1356218265,
+        4702000.7767596,
+        157.28396288193653
+      ],
+      "bytes": 194873,
+      "sha256": "d2884180d92e665194b35883ba4aaa7a68476a7adb1f53441a7085db7e5b496a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4701500,
+      "count": 1,
+      "faces": 48144,
+      "vertices": 24625,
+      "bounds": [
+        375500.0,
+        4701500.0,
+        116.27,
+        376000.0,
+        4702000.0,
+        118.339
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 80,
+      "file": "terrain/375500_4701500.city.jsonl.gz",
+      "bytes": 326426,
+      "sha256": "35c697b0e4b78f9fc5402b51eb2b1c1350a8662ed58f628089f6be6461e55c71",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/375500_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4702000,
+      "count": 1,
+      "bounds": [
+        375499.271,
+        4702245.327,
+        117.167,
+        375501.219,
+        4702247.249,
+        123.168
+      ],
+      "bytes": 1601,
+      "sha256": "7d753efd7d44574ac79e5b639ef8d08bef3e1b02e2400d493c367a4748561eab",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/375500_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/375500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4702000,
+      "count": 96,
+      "bounds": [
+        375498.36468122486,
+        4701997.215301217,
+        116.54954624144979,
+        376001.5399393669,
+        4702244.2850968605,
+        142.99251487470923
+      ],
+      "bytes": 16232,
+      "sha256": "142556f31ad89650da786c8743f12423a0e6adf18334de4e8ac55354e5c0354d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/375500_4702000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 375500,
+      "north": 4702000,
+      "count": 1,
+      "faces": 12083,
+      "vertices": 6347,
+      "bounds": [
+        375500.0,
+        4702000.0,
+        116.34,
+        376000.0,
+        4702287.0,
+        117.693
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 80,
+      "file": "terrain/375500_4702000.city.jsonl.gz",
+      "bytes": 78447,
+      "sha256": "98720bfa6e582e51471db9be20050dee2a7202bdb10549f448e5857c395bdeae",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/375500_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4698000,
+      "count": 34,
+      "bounds": [
+        376000.29,
+        4698218.612,
+        117.687,
+        376278.587,
+        4698505.971,
+        147.135
+      ],
+      "bytes": 21229,
+      "sha256": "a23d31fd76e96a5581a8b6a7d32c162caa240582b78e63c2a943f9b8934f0a0d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4698000,
+      "count": 3447,
+      "bounds": [
+        375995.3622793907,
+        4697996.334238746,
+        117.58884520927172,
+        376504.92893106473,
+        4698505.032514017,
+        265.45459342225524
+      ],
+      "bytes": 569568,
+      "sha256": "ff05850b4db72c5ab5bdf9d29202ab1900260929cf09e46fcf90101ee3348bca",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4698000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376000.0,
+        4698000.0,
+        117.16,
+        376500.0,
+        4698500.0,
+        247.892
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4698000.city.jsonl.gz",
+      "bytes": 430190,
+      "sha256": "60060b38643315e56f93895fd1755f6aae3fc309a6daf24eb96adcef43e1b979",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4698500,
+      "count": 190,
+      "bounds": [
+        375990.683,
+        4698495.351,
+        117.173,
+        376494.672,
+        4699014.832,
+        158.933
+      ],
+      "bytes": 90933,
+      "sha256": "b1ddfdcb0d9dbac485efb3d6153cf75eb801139780139dd9638f8d91173db13a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4698500,
+      "count": 1562,
+      "bounds": [
+        375998.2174574287,
+        4698494.840929978,
+        116.74620333558411,
+        376503.54343681707,
+        4699004.377794702,
+        194.94227392221
+      ],
+      "bytes": 256937,
+      "sha256": "c8cc82011f68004e14f57b610def464b80adce56d5387e9aebd9be8edafdbae7",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        376000.0,
+        4698500.0,
+        116.679,
+        376500.0,
+        4699000.0,
+        180.68
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4698500.city.jsonl.gz",
+      "bytes": 362270,
+      "sha256": "bc9d6a220ae70f85f55c23ec8c8611ae4149e44eb4347d9d5029f12c695bd217",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4699000,
+      "count": 365,
+      "bounds": [
+        375966.324,
+        4698994.192,
+        117.761,
+        376488.495,
+        4699502.932,
+        141.556
+      ],
+      "bytes": 185308,
+      "sha256": "9b302425e732f2a300f5922a699780c11ac39843ed4473d461e91737b1a4894a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4699000,
+      "count": 1723,
+      "bounds": [
+        375996.7883075897,
+        4698994.012469196,
+        116.770942642962,
+        376502.98235972354,
+        4699506.443063997,
+        152.51536255113015
+      ],
+      "bytes": 283090,
+      "sha256": "bd55330d59d27e0fe81e1df25f43dcfec04d5eb64a5c6057430efe05756e95be",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376000.0,
+        4699000.0,
+        116.406,
+        376500.0,
+        4699500.0,
+        121.794
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4699000.city.jsonl.gz",
+      "bytes": 411351,
+      "sha256": "0a0dfc24d6d209f3367e944bed26bb43a4dcd073fa1ed0c70dfb4a3163c6eb16",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4699500,
+      "count": 345,
+      "bounds": [
+        375999.32,
+        4699491.195,
+        117.892,
+        376504.714,
+        4699988.935,
+        144.269
+      ],
+      "bytes": 183925,
+      "sha256": "e06b63c70dad1dac63fba2e560c25dbc5fda35b84a925d2e329c20cfa496c6c3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4699500,
+      "count": 1379,
+      "bounds": [
+        375995.109984956,
+        4699495.126884316,
+        117.88979498820159,
+        376502.4259132432,
+        4700003.664175198,
+        149.07113947152249
+      ],
+      "bytes": 224234,
+      "sha256": "0191a91738af409a75db49fd7e3e9d7ff4ad151c26b8b6ab88b26e62a9caa68e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4699500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376000.0,
+        4699500.0,
+        117.791,
+        376500.0,
+        4700000.0,
+        122.164
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4699500.city.jsonl.gz",
+      "bytes": 409504,
+      "sha256": "2104536f90a6edf54117a9b46c5c1f79867eeb9c6a62274dea582ae63ca056ce",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4700000,
+      "count": 400,
+      "bounds": [
+        375996.049,
+        4700004.413,
+        117.549,
+        376507.935,
+        4700527.241,
+        139.964
+      ],
+      "bytes": 195006,
+      "sha256": "92813f11e5efe5cbf3c21f8cba620636496a1a8532eeadec23bde47be67d86e0",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4700000,
+      "count": 1495,
+      "bounds": [
+        375996.71393822134,
+        4699996.0411768565,
+        117.20535660250044,
+        376504.46911935357,
+        4700506.645503849,
+        149.08352821769358
+      ],
+      "bytes": 244207,
+      "sha256": "90e3cf8765f3fc7c3d2aaf7025adb6f91fc65a531a834ab9a8e6814c00ee56cd",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        376000.0,
+        4700000.0,
+        117.135,
+        376500.0,
+        4700500.0,
+        121.28
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4700000.city.jsonl.gz",
+      "bytes": 360539,
+      "sha256": "6ed3c0a2ae0c9a1333273a6c72956be6695784f55f95abe3df6b93969ba8348d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4700500,
+      "count": 169,
+      "bounds": [
+        375954.959,
+        4700484.347,
+        117.343,
+        376508.719,
+        4701005.09,
+        141.133
+      ],
+      "bytes": 81313,
+      "sha256": "0a3ced2ce8547b3fba930fc2bf042f51d8cb43bd7ac1af55b0dd857f8d9a990e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4700500,
+      "count": 1302,
+      "bounds": [
+        375995.87868865556,
+        4700496.264118052,
+        116.98707527670632,
+        376505.25091585075,
+        4701004.448375559,
+        147.55269085937488
+      ],
+      "bytes": 211166,
+      "sha256": "8fcf8803a59f8955f1077e40a9329849ef3e137834ab3c198f361160f312a109",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376000.0,
+        4700500.0,
+        116.472,
+        376500.0,
+        4701000.0,
+        120.639
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4700500.city.jsonl.gz",
+      "bytes": 412096,
+      "sha256": "a45bba28b2912bfa72232601ab881ea1a5eccc1b0e3fb8ca57ab7111597fced4",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4701000,
+      "count": 24,
+      "bounds": [
+        376104.292,
+        4700993.555,
+        117.296,
+        376508.666,
+        4701357.966,
+        130.291
+      ],
+      "bytes": 11815,
+      "sha256": "e9e73462731bdc4f123f5b1e3398dbce76568ef2a41e2280b6e7339bd647627d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4701000,
+      "count": 921,
+      "bounds": [
+        375996.4041901059,
+        4700994.200746681,
+        116.49648004516499,
+        376504.82058450487,
+        4701505.715107736,
+        154.2295467745766
+      ],
+      "bytes": 151256,
+      "sha256": "bc22fa8a5ee98bb91222af5700b5351da915a4af055bdf8acd01a8c21f384aca",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4701000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376000.0,
+        4701000.0,
+        116.457,
+        376500.0,
+        4701500.0,
+        119.674
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4701000.city.jsonl.gz",
+      "bytes": 410083,
+      "sha256": "797374dd0330ef60d3baa82e2a81001950c99916da2d331b5ba72ef0b88dc059",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4701500,
+      "count": 8,
+      "bounds": [
+        376047.133,
+        4701500.711,
+        117.382,
+        376399.183,
+        4701928.081,
+        128.639
+      ],
+      "bytes": 2754,
+      "sha256": "35ad1a2dbdc683d42b102b72b8702745f2443715ee64c0e9e7aef664d71f3948",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4701500,
+      "count": 1423,
+      "bounds": [
+        375993.11328260903,
+        4701496.8885853365,
+        116.44514060791936,
+        376505.8226905514,
+        4702006.060892331,
+        156.85309679219102
+      ],
+      "bytes": 239780,
+      "sha256": "bb1b6c22727eb101d2419afc0b8076b3a38a1614c18f34e32aece2fc1e782f56",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4701500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        376000.0,
+        4701500.0,
+        116.4,
+        376500.0,
+        4702000.0,
+        119.704
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4701500.city.jsonl.gz",
+      "bytes": 358809,
+      "sha256": "e1da3c6a2f2f46f2207ea6d7ed476d37ef40d175bb17ecbb20a3040f433fc3aa",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376000_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4702000,
+      "count": 7,
+      "bounds": [
+        376248.408,
+        4702054.183,
+        117.306,
+        376454.746,
+        4702203.742,
+        142.567
+      ],
+      "bytes": 3410,
+      "sha256": "cf663e2dc0b3d653024954df4ed2c8025498257fe2e5deeeaeef4cae21cce030",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376000_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4702000,
+      "count": 379,
+      "bounds": [
+        375997.55657105485,
+        4701995.643601141,
+        116.59464428617302,
+        376506.41001228656,
+        4702326.840256819,
+        151.6927284697535
+      ],
+      "bytes": 64382,
+      "sha256": "981c14f4eedd9afdee7a24e6f472d1774864d0a2ca2de10c062e437453db9624",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376000_4702000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4702000,
+      "count": 1,
+      "faces": 25394,
+      "vertices": 12979,
+      "bounds": [
+        376000.0,
+        4702000.0,
+        116.35,
+        376500.0,
+        4702416.0,
+        118.827
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 36,
+      "file": "terrain/376000_4702000.city.jsonl.gz",
+      "bytes": 173426,
+      "sha256": "42579e5ee5ac46dc3535db99c0c4bec59988c93d39b5fa4f0630ec2ce66580f4",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376000_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4698000,
+      "count": 4,
+      "bounds": [
+        376883.359,
+        4698352.776,
+        236.574,
+        377015.816,
+        4698519.445,
+        256.856
+      ],
+      "bytes": 2916,
+      "sha256": "df027bd13e3c628ca799682900961cff73667dae98c5de0a8a7f5f1e059632fd",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4698000,
+      "count": 2705,
+      "bounds": [
+        376496.8868935903,
+        4697996.206767155,
+        182.92379505099592,
+        377003.4647018109,
+        4698504.731396819,
+        284.4012573398743
+      ],
+      "bytes": 435762,
+      "sha256": "ce4bd81f4d392c1fee99cd71d43cf9a9f0f89afec5249f61072e40ebe9760944",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4698000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376500.0,
+        4698000.0,
+        180.68,
+        377000.0,
+        4698500.0,
+        267.43
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4698000.city.jsonl.gz",
+      "bytes": 425462,
+      "sha256": "a3d44ee748380c6ddae3946f793f0b988d2818c480876a1b10b796ce047fb308",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4698500,
+      "count": 93,
+      "bounds": [
+        376503.984,
+        4698480.541,
+        119.606,
+        377005.075,
+        4699039.124,
+        240.7
+      ],
+      "bytes": 47363,
+      "sha256": "c1ffa9eddb62287ef5400743ab254276f111eb2e5737b5f15cc7129ab0415f76",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4698500,
+      "count": 2219,
+      "bounds": [
+        376496.0395776987,
+        4698495.720443016,
+        119.47915501137744,
+        377004.8598344124,
+        4699006.76639959,
+        255.83396469033275
+      ],
+      "bytes": 359735,
+      "sha256": "56c8fff5d7a44f32090947e24d9b07dbf37168ef834ca87675cc68c7ad05e9ff",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        376500.0,
+        4698500.0,
+        119.439,
+        377000.0,
+        4699000.0,
+        238.645
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4698500.city.jsonl.gz",
+      "bytes": 368661,
+      "sha256": "99b18808c5b2a233b4f515fe6d7aa089f9a8249cfd5e59079ad79a4482e1e21c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4699000,
+      "count": 295,
+      "bounds": [
+        376503.488,
+        4698998.788,
+        119.718,
+        377014.889,
+        4699505.49,
+        186.828
+      ],
+      "bytes": 157599,
+      "sha256": "b85c1ac9226b8380e8caef42d2ac5e355072fac18eae2492319a65b255f7c7ed",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4699000,
+      "count": 1722,
+      "bounds": [
+        376494.7441888038,
+        4698996.147143591,
+        118.25640114157832,
+        377003.13023259013,
+        4699503.701543479,
+        196.6912137391545
+      ],
+      "bytes": 283404,
+      "sha256": "075b8edbaf21e04f45c6f09be670d047a509a9377d74bd0ee9bdb444bf2a1438",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376500.0,
+        4699000.0,
+        117.952,
+        377000.0,
+        4699500.0,
+        185.912
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4699000.city.jsonl.gz",
+      "bytes": 422896,
+      "sha256": "d9b71c53d59d07715f53100e45e384532a06b2b735e5355823901816ca124f22",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4699500,
+      "count": 235,
+      "bounds": [
+        376495.603,
+        4699478.935,
+        120.954,
+        377004.852,
+        4700001.958,
+        171.376
+      ],
+      "bytes": 127817,
+      "sha256": "18ab13e293c64a11d57835312aaa233954082ed2dcbd105149a22ac427593962",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4699500,
+      "count": 980,
+      "bounds": [
+        376495.028734956,
+        4699495.585661807,
+        121.08183328283276,
+        377004.95064485056,
+        4700002.109016593,
+        160.79266979162065
+      ],
+      "bytes": 157531,
+      "sha256": "221a916217bf54a938a487611d80f60117b16d1f28916c36e8658aad07064181",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4699500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376500.0,
+        4699500.0,
+        120.758,
+        377000.0,
+        4700000.0,
+        144.799
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4699500.city.jsonl.gz",
+      "bytes": 410675,
+      "sha256": "61d0278947a5b8fafc02e1a64cd8a03e0fc51c4a70aaf563aaf4826acc45f1fa",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4700000,
+      "count": 465,
+      "bounds": [
+        376489.377,
+        4700013.556,
+        119.008,
+        377008.128,
+        4700506.005,
+        149.066
+      ],
+      "bytes": 244763,
+      "sha256": "9ddb40b5dcd97aa6456f1a8e12641ea15417ea54edde72b900e4f34dd8d02920",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4700000,
+      "count": 1575,
+      "bounds": [
+        376495.3886408637,
+        4699994.50685725,
+        117.61563233709239,
+        377003.68492021324,
+        4700505.511760975,
+        151.22254894026963
+      ],
+      "bytes": 256895,
+      "sha256": "fc32c335176eaccdab5532121f0ac4aae7e8fc674c31f342c8c947377326559d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        376500.0,
+        4700000.0,
+        117.622,
+        377000.0,
+        4700500.0,
+        125.202
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4700000.city.jsonl.gz",
+      "bytes": 363590,
+      "sha256": "f7ea3083a491064771f47da96a76f0ef9480aacdab0d979a0dc73eb964fa8ceb",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4700500,
+      "count": 583,
+      "bounds": [
+        376491.116,
+        4700492.756,
+        117.712,
+        377004.236,
+        4701006.201,
+        143.162
+      ],
+      "bytes": 277851,
+      "sha256": "9f2050b92e19cbc8ccae55b5382170f8190d0bf9916d2993968d544f4fae128b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4700500,
+      "count": 1558,
+      "bounds": [
+        376496.533974881,
+        4700493.468692769,
+        117.66334429423449,
+        377004.34029396647,
+        4701004.511436854,
+        148.48899657948624
+      ],
+      "bytes": 256538,
+      "sha256": "6f4035252cb938e07c8c3da94d663b5df387d0a5ce9218fe7c24c30c76dece7c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376500.0,
+        4700500.0,
+        117.422,
+        377000.0,
+        4701000.0,
+        122.504
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4700500.city.jsonl.gz",
+      "bytes": 409523,
+      "sha256": "2114671907b289ec1b2013d6e51f335594e5990708dac54208bd6d3ff323a0b8",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4701000,
+      "count": 258,
+      "bounds": [
+        376500.018,
+        4700993.576,
+        117.673,
+        377003.169,
+        4701531.377,
+        141.15
+      ],
+      "bytes": 123814,
+      "sha256": "62b11fb9e9bf35767623a89ce7c0986f6121857a938c12daa47c2c68a1515a5f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4701000,
+      "count": 1422,
+      "bounds": [
+        376496.9442517677,
+        4700996.341045104,
+        116.62,
+        377006.31613272976,
+        4701505.283124509,
+        162.79631967521775
+      ],
+      "bytes": 233708,
+      "sha256": "2eafe1d65f76595de06b157f8276e056b2bc06fef13740c9d218fa7b6c6de398",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4701000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        376500.0,
+        4701000.0,
+        116.38,
+        377000.0,
+        4701500.0,
+        145.195
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4701000.city.jsonl.gz",
+      "bytes": 413428,
+      "sha256": "c953408636a4a31ac9d8251d082c179d86624d04540863a7fd2575bd2427e553",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/376500_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4702000,
+      "count": 7,
+      "bounds": [
+        376598.373,
+        4702215.796,
+        117.559,
+        376712.231,
+        4702358.718,
+        130.286
+      ],
+      "bytes": 2870,
+      "sha256": "66f9786fdcac668eac7fa76c97d0a9b27a738c74931f4255e625f63cb97fe524",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/376500_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4702000,
+      "count": 1966,
+      "bounds": [
+        376493.36727596476,
+        4701995.857394241,
+        116.63484308896348,
+        377007.138229728,
+        4702504.600285606,
+        198.1740703218341
+      ],
+      "bytes": 322684,
+      "sha256": "88a0fff6284d86a037943a196cc9ae7500d221f9d9677833329ba50fbe2c3126",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/376500_4702000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376500,
+      "north": 4702000,
+      "count": 1,
+      "faces": 54721,
+      "vertices": 27690,
+      "bounds": [
+        376500.0,
+        4702000.0,
+        116.31,
+        377000.0,
+        4702500.0,
+        173.013
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376500_4702000.city.jsonl.gz",
+      "bytes": 412911,
+      "sha256": "fd369a1918e4168eba3ce6d5ee0292521c71bcd89502659245e927f875d64c6d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/376500_4702000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4698000,
+      "count": 10,
+      "bounds": [
+        377000.244,
+        4698404.146,
+        240.039,
+        377126.195,
+        4698508.225,
+        251.579
+      ],
+      "bytes": 5569,
+      "sha256": "a363dc61c6d0c57cc6bcc4f77441f1560eedcb931b02c178be4212fceb8f61aa",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4698000,
+      "count": 1864,
+      "bounds": [
+        376995.8990440965,
+        4697998.4806415485,
+        224.8024078162378,
+        377502.54272618255,
+        4698503.271249023,
+        296.0500621579501
+      ],
+      "bytes": 294598,
+      "sha256": "fc176c9b0f3a7ed18ab214bab80783cd22fbd58bed6cbc92161596e0a9f49e62",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4698000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377000.0,
+        4698000.0,
+        224.091,
+        377500.0,
+        4698500.0,
+        272.337
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4698000.city.jsonl.gz",
+      "bytes": 429370,
+      "sha256": "aeff3a60f7c17e60ba891eb338e2003c0cdfe044bde80e61000ca1758a233933",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4698000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4698500,
+      "count": 193,
+      "bounds": [
+        376996.007,
+        4698497.384,
+        190.386,
+        377501.281,
+        4699003.885,
+        248.579
+      ],
+      "bytes": 85318,
+      "sha256": "73ddf62bfcc3b8fff3b4f27b2d1eb1c130a08640f530032487daf07f514d343c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4698500,
+      "count": 1651,
+      "bounds": [
+        376995.1881041645,
+        4698496.890929259,
+        180.49187653170523,
+        377505.0806940259,
+        4699005.535452091,
+        258.48560073416803
+      ],
+      "bytes": 271988,
+      "sha256": "0c77174f5990b2a62e906f531031fb2f68e46f2d0c737b52e6091a338bafeca2",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        377000.0,
+        4698500.0,
+        178.329,
+        377500.0,
+        4699000.0,
+        242.013
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4698500.city.jsonl.gz",
+      "bytes": 383171,
+      "sha256": "6ab78722ae18b8a1edb3760a8b1b1be31a8943436904af48be5861d5205abd3f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4699000,
+      "count": 270,
+      "bounds": [
+        376994.473,
+        4698989.806,
+        143.751,
+        377501.444,
+        4699507.121,
+        203.494
+      ],
+      "bytes": 149906,
+      "sha256": "7c94d20a8a3a1ab67759ef20251d0b65d5c431adbe19406c549dd214c03ffb21",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4699000,
+      "count": 1929,
+      "bounds": [
+        376996.189819697,
+        4698994.188534371,
+        126.65034160813323,
+        377506.2100184149,
+        4699502.799890619,
+        215.08045420848484
+      ],
+      "bytes": 322337,
+      "sha256": "6e5d400c88173ca74dd4ea59268909f844e3a8f148f08fab24a83521f63a01b1",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4699000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377000.0,
+        4699000.0,
+        126.051,
+        377500.0,
+        4699500.0,
+        196.969
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4699000.city.jsonl.gz",
+      "bytes": 434317,
+      "sha256": "6e116e1d3dabed4a830247211235a33bec76c82dcb51ce4f2ed27533e4318154",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4699500,
+      "count": 244,
+      "bounds": [
+        376994.097,
+        4699492.504,
+        124.437,
+        377509.483,
+        4700004.878,
+        194.812
+      ],
+      "bytes": 147072,
+      "sha256": "6884a16d3d1240456837b1073d9b5a86e7dcdc0c6d7ac2d62566f9eb04a95527",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4699500,
+      "count": 1634,
+      "bounds": [
+        376995.75479485025,
+        4699493.924168695,
+        122.7109987576523,
+        377505.6028852653,
+        4700004.6079279035,
+        208.88332751708998
+      ],
+      "bytes": 268584,
+      "sha256": "23405c159acd0f21faa14fc0e7b4063b690d9bcfd4065c1b331707abcf03ef33",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4699500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377000.0,
+        4699500.0,
+        122.109,
+        377500.0,
+        4700000.0,
+        185.2
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4699500.city.jsonl.gz",
+      "bytes": 434840,
+      "sha256": "bc0feff555f88fb302224600aa35639f6c11bc107d13460899085dc3100325c6",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4700000,
+      "count": 196,
+      "bounds": [
+        376989.741,
+        4699994.168,
+        119.49,
+        377498.467,
+        4700504.146,
+        205.272
+      ],
+      "bytes": 101675,
+      "sha256": "8f835fdfaf64c42e3ba1f510959a81b8c0abd0996ad53ccfc0c4fd6c05d53c97",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4700000,
+      "count": 2026,
+      "bounds": [
+        376996.51057719596,
+        4699991.766170902,
+        119.37935400286563,
+        377503.47200974956,
+        4700507.85709793,
+        217.5229541254545
+      ],
+      "bytes": 337623,
+      "sha256": "f8c1c5caae8dd7ad7f261dc3b33e6ca38a57d5bf6f00b5af1bb45ce834c17c76",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        377000.0,
+        4700000.0,
+        119.302,
+        377500.0,
+        4700500.0,
+        201.318
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4700000.city.jsonl.gz",
+      "bytes": 387040,
+      "sha256": "05b394b98553a92b99209af34fd69430e0f4c6280c4bad975aa568c6133d9927",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4700500,
+      "count": 186,
+      "bounds": [
+        376976.34,
+        4700495.663,
+        118.534,
+        377536.062,
+        4701006.36,
+        229.492
+      ],
+      "bytes": 103982,
+      "sha256": "6e8b0d17a15877d1dfbf9e116d62acf86b683931712332a16a8d145e1efc4c8e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4700500,
+      "count": 2063,
+      "bounds": [
+        376994.96614925296,
+        4700495.872880968,
+        118.49524723453362,
+        377503.5182482323,
+        4701003.846758848,
+        236.24888445916474
+      ],
+      "bytes": 339816,
+      "sha256": "0c08941f417aa217e74f8796bd9ffbee8b05206152f2299bc6fa0a375b77a7c3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4700500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377000.0,
+        4700500.0,
+        118.462,
+        377500.0,
+        4701000.0,
+        215.34
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4700500.city.jsonl.gz",
+      "bytes": 432728,
+      "sha256": "1c749cdff9d11c98e854f918de71d5b24be82efa4d1d3ed8765226af7fd47123",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4701000,
+      "count": 72,
+      "bounds": [
+        376979.626,
+        4700995.944,
+        121.297,
+        377519.636,
+        4701506.055,
+        233.065
+      ],
+      "bytes": 40681,
+      "sha256": "1a6c1cf5c40651a9f566bd4b987a94b933abef77a1c300d449f6fbb148dce72d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4701000,
+      "count": 2663,
+      "bounds": [
+        376996.7982982107,
+        4700995.315776589,
+        117.80156954247094,
+        377506.6789132855,
+        4701504.941563591,
+        246.16306847890215
+      ],
+      "bytes": 445035,
+      "sha256": "c70aacef9c8d1a43a5b938e268e8717c60d4b93476c74f7e22ebb79b2e2ff45c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377000_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377000,
+      "north": 4701000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377000.0,
+        4701000.0,
+        117.615,
+        377500.0,
+        4701500.0,
+        219.509
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377000_4701000.city.jsonl.gz",
+      "bytes": 437575,
+      "sha256": "7b169520ba6ef3d682c1be721a95b270f20a95ba74affc762f3add85ae70029e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4698500,
+      "count": 34,
+      "bounds": [
+        377494.906,
+        4698706.068,
+        154.745,
+        377989.838,
+        4699009.48,
+        211.566
+      ],
+      "bytes": 16055,
+      "sha256": "5b598739e0c6ab9a3abec7c0404a01f59a16c31a7b4c02d37ec22da5668690f3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4698500,
+      "count": 2824,
+      "bounds": [
+        377494.38827663386,
+        4698496.193104165,
+        140.1497863680399,
+        378003.86942280404,
+        4699005.809553899,
+        240.65672397236443
+      ],
+      "bytes": 469524,
+      "sha256": "56a3822a347a64978789ab49d2b0066b45e0f9a56b490cb0aa6a09c2c499fc8c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377500.0,
+        4698500.0,
+        139.991,
+        378000.0,
+        4699000.0,
+        224.091
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4698500.city.jsonl.gz",
+      "bytes": 391935,
+      "sha256": "86f5f996a0161e8d79a24b6e25562729e0e2eff7c5a7db6c7dc8d98ffd3781e7",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4699000,
+      "count": 140,
+      "bounds": [
+        377492.347,
+        4698996.439,
+        142.99,
+        378008.559,
+        4699506.108,
+        222.993
+      ],
+      "bytes": 85173,
+      "sha256": "ebe8a2d552e2dbd374203a1c9f4f03b4ac35de3f8cc95d41430841b4c85238b0",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4699000,
+      "count": 2156,
+      "bounds": [
+        377494.5492572236,
+        4698994.909051124,
+        128.03553025368026,
+        378006.8331202542,
+        4699507.455764093,
+        235.71828167111713
+      ],
+      "bytes": 356568,
+      "sha256": "279c16885d16a8b29c8b41ab205d02ea99c2a05769e9f49f53d0c2b5be6e8b96",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        377500.0,
+        4699000.0,
+        127.89,
+        378000.0,
+        4699500.0,
+        216.259
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4699000.city.jsonl.gz",
+      "bytes": 436952,
+      "sha256": "dd2aa91098dc2c06650a29eaed91ee53befd110b27f7048ab1f4974b80410db6",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4699500,
+      "count": 332,
+      "bounds": [
+        377499.143,
+        4699489.824,
+        158.295,
+        378016.862,
+        4700003.03,
+        255.084
+      ],
+      "bytes": 190957,
+      "sha256": "0de01949ff8ed45f7b20936bc5565e821313d491a0ea1efdff9623d9c40e8a7d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4699500,
+      "count": 1163,
+      "bounds": [
+        377494.03981282155,
+        4699494.7604913805,
+        157.61749325813307,
+        378004.9064975616,
+        4700002.373556441,
+        264.81370442580203
+      ],
+      "bytes": 190065,
+      "sha256": "d701264e3bec3a29fda95c51893b53a1a4def2f4f2453b44cb45f2d4a94e7baa",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4699500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        377500.0,
+        4699500.0,
+        156.612,
+        378000.0,
+        4700000.0,
+        241.79
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4699500.city.jsonl.gz",
+      "bytes": 435990,
+      "sha256": "0db61b4cc46cf15507db14dc1401997583c071d360409e276cff2bf3b4b7eb34",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4700000,
+      "count": 45,
+      "bounds": [
+        377459.829,
+        4699994.018,
+        181.556,
+        378008.852,
+        4700520.544,
+        265.634
+      ],
+      "bytes": 44752,
+      "sha256": "ac5eee0cb3577647e27865f36a781454d3d556599a366eb8032b74d1744a6c57",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4700000,
+      "count": 1625,
+      "bounds": [
+        377497.39313971717,
+        4699993.097696037,
+        164.9976314654531,
+        378004.339070944,
+        4700503.879284801,
+        264.534684967674
+      ],
+      "bytes": 266298,
+      "sha256": "4447c8de1a6e12e5c425c833d0cb5ddf6880f1df39857c8527fe11484fc8e7e1",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377500.0,
+        4700000.0,
+        156.313,
+        378000.0,
+        4700500.0,
+        249.077
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4700000.city.jsonl.gz",
+      "bytes": 384850,
+      "sha256": "a6f77e89e03695ea014097825f0f444747bc9128aa72b8ba987dc0ccf1e075ad",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4700500,
+      "count": 33,
+      "bounds": [
+        377460.826,
+        4700484.672,
+        201.484,
+        378022.146,
+        4700994.691,
+        278.106
+      ],
+      "bytes": 30973,
+      "sha256": "582e9c291868caad71e99956161ee38cdb5c2693a2c2664f298bce085b03eaf1",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4700500,
+      "count": 1369,
+      "bounds": [
+        377494.1779886225,
+        4700497.815493996,
+        196.4635759914676,
+        378004.05393106473,
+        4701005.414866893,
+        273.0468417613373
+      ],
+      "bytes": 226550,
+      "sha256": "f6f3d8e97bee465acc3fbf81dccfaa97deb79aa0c88ca934d2eae02b1da8c224",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        377500.0,
+        4700500.0,
+        192.669,
+        378000.0,
+        4701000.0,
+        250.918
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4700500.city.jsonl.gz",
+      "bytes": 428461,
+      "sha256": "035b4673a191847aa5f5a153e89f08f45d787c52e88424ff01d8b9a645fefa7b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4701000,
+      "count": 108,
+      "bounds": [
+        377493.123,
+        4701035.839,
+        196.888,
+        378001.32,
+        4701502.67,
+        260.954
+      ],
+      "bytes": 63463,
+      "sha256": "4f3f007c188233504cb22e2b4540c9fa3ad2735a04d0bb53babc2113f23563d9",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4701000,
+      "count": 2118,
+      "bounds": [
+        377493.19824070396,
+        4700993.779420193,
+        166.41889093477306,
+        378005.6262205657,
+        4701505.42410367,
+        273.69850171907905
+      ],
+      "bytes": 357423,
+      "sha256": "dd00faf798b2f0aae33e720a4ac20cf438e7a12d85c5f3d83ce9b4bf3f9e6f64",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4701000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        377500.0,
+        4701000.0,
+        165.523,
+        378000.0,
+        4701500.0,
+        249.935
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4701000.city.jsonl.gz",
+      "bytes": 430831,
+      "sha256": "138916fce1f34ffcd7baf34dfe1228110215b8bec353c0c0b0cba50f93602638",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/377500_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4701500,
+      "count": 3,
+      "bounds": [
+        377607.606,
+        4701483.745,
+        227.722,
+        377930.272,
+        4701529.893,
+        255.414
+      ],
+      "bytes": 4761,
+      "sha256": "5b675245337609340650d011b725fda9203ba15f7bece9169034b106b1b184bc",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/377500_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/377500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4701500,
+      "count": 2276,
+      "bounds": [
+        377493.6389847061,
+        4701497.031792825,
+        198.3694498729969,
+        378006.63406306395,
+        4702004.375263986,
+        288.64784712984715
+      ],
+      "bytes": 383925,
+      "sha256": "e5ef83ecca6038a7caaa8dc74c42d5b39614268a431a0a6fdbf2b44370518c79",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/377500_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 377500,
+      "north": 4701500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        377500.0,
+        4701500.0,
+        197.666,
+        378000.0,
+        4702000.0,
+        258.01
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/377500_4701500.city.jsonl.gz",
+      "bytes": 381828,
+      "sha256": "bba59bfe51c390b1466081205a01a9a0346161fe5078a021914e0305c060cb72",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/377500_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4698500,
+      "count": 67,
+      "bounds": [
+        378020.34,
+        4698703.363,
+        183.757,
+        378504.561,
+        4699013.739,
+        237.106
+      ],
+      "bytes": 33930,
+      "sha256": "b41fe10b873ca96bb5963a391f8c756f33a3544e90529265efedd4474800cc14",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4698500,
+      "count": 2871,
+      "bounds": [
+        377994.68016869493,
+        4698494.649863887,
+        154.6760661050191,
+        378505.1935354788,
+        4699005.112724818,
+        255.99027544290104
+      ],
+      "bytes": 485931,
+      "sha256": "650d87f80d1aaffd395252314a2162ee0cce8b400a794f5630cc33d5bbb7f941",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        378000.0,
+        4698500.0,
+        154.586,
+        378500.0,
+        4699000.0,
+        234.307
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378000_4698500.city.jsonl.gz",
+      "bytes": 391545,
+      "sha256": "300f05ff197fb60f6ab467122fc61a7c8148d3027dfb39aadd20e25d712ae64d",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4699000,
+      "count": 235,
+      "bounds": [
+        377994.926,
+        4698991.24,
+        186.616,
+        378503.968,
+        4699507.64,
+        258.402
+      ],
+      "bytes": 114805,
+      "sha256": "0e05d032065da7177f50eda90de89a40f47a06179e866ce5122ba922ec20fae0",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4699000,
+      "count": 2107,
+      "bounds": [
+        377993.8644496702,
+        4698993.005022091,
+        182.79259896733234,
+        378505.4558279057,
+        4699504.947240642,
+        269.4317017536746
+      ],
+      "bytes": 351189,
+      "sha256": "aefa09aa1d0e27f3c9b1b44fedfc08188bfe9ce4c4f5f944f836c45cfea4bc56",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        378000.0,
+        4699000.0,
+        182.036,
+        378500.0,
+        4699500.0,
+        249.336
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378000_4699000.city.jsonl.gz",
+      "bytes": 434683,
+      "sha256": "130096bd3ff5decf53562e5fd38d224f292bb2a2599096ee24d0cd6474c588d1",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4699500,
+      "count": 260,
+      "bounds": [
+        378003.251,
+        4699493.718,
+        222.084,
+        378504.542,
+        4699951.157,
+        277.209
+      ],
+      "bytes": 129425,
+      "sha256": "d9baa4c92850a29b6e4b5ee6bb9fd6f78badc85c77e7c21fefaeb8c0ee66c33c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4699500,
+      "count": 2003,
+      "bounds": [
+        377997.96752645436,
+        4699493.316422988,
+        216.32996717742637,
+        378506.660621531,
+        4700004.586250021,
+        283.6363359419365
+      ],
+      "bytes": 331606,
+      "sha256": "b037dfc60bff1c2034913f2ef72b89d6eac6c33e722888d05dd1a1d54173492a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4699500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        378000.0,
+        4699500.0,
+        216.259,
+        378500.0,
+        4700000.0,
+        258.557
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378000_4699500.city.jsonl.gz",
+      "bytes": 430831,
+      "sha256": "61ac7f67f216321f941986ba35729d30916e9180231b8381d9b60369e3852486",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4700000,
+      "count": 39,
+      "bounds": [
+        377986.322,
+        4700002.906,
+        232.638,
+        378541.253,
+        4700522.983,
+        292.016
+      ],
+      "bytes": 37437,
+      "sha256": "d3219236b968550569598ed1b35c6d4f8b421a4e2d7254c89a8fae94f18b309a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4700000,
+      "count": 1033,
+      "bounds": [
+        377995.81125991134,
+        4699995.058783454,
+        217.97799545622058,
+        378501.6630083342,
+        4700501.392489726,
+        305.80549569070155
+      ],
+      "bytes": 166465,
+      "sha256": "c356deab56e756e2b804efad3a0a88d44c1996e8f085758c25cc0a99a2c5a274",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        378000.0,
+        4700000.0,
+        217.381,
+        378500.0,
+        4700500.0,
+        270.215
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378000_4700000.city.jsonl.gz",
+      "bytes": 373507,
+      "sha256": "789914657fcc694351541714b5bbb9c220b036aee5e859ad3b58392cf34a0c56",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4700500,
+      "count": 47,
+      "bounds": [
+        377978.759,
+        4700494.702,
+        242.93,
+        378481.139,
+        4700991.971,
+        300.885
+      ],
+      "bytes": 37564,
+      "sha256": "e779548a888c4d9430b74d4095e6d3dcc7a6056993d3ec1a97ece4e8f7fa01d3",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4700500,
+      "count": 1266,
+      "bounds": [
+        377997.7843849574,
+        4700495.838139611,
+        210.67973140572803,
+        378506.30623008515,
+        4701004.954512124,
+        295.32488982807763
+      ],
+      "bytes": 206642,
+      "sha256": "846e4f4e4877e8ba0a74bb634c2bfafbd54fad9ca2db6a8c78e453894494493a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55711,
+      "vertices": 28198,
+      "bounds": [
+        378000.0,
+        4700500.0,
+        210.226,
+        378500.0,
+        4701000.0,
+        270.156
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 6,
+      "file": "terrain/378000_4700500.city.jsonl.gz",
+      "bytes": 422089,
+      "sha256": "fe4c0154f9c48944d728b0412f429748f483be5d6722df7ca11171f9b3fc06e8",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4701000,
+      "count": 86,
+      "bounds": [
+        377993.197,
+        4700992.429,
+        239.545,
+        378524.94,
+        4701520.562,
+        293.624
+      ],
+      "bytes": 60697,
+      "sha256": "b8ed004e0ecf51cd0c08b9c6cfaf1d3f16b5c964751188ee65731226a69e6a13",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4701000,
+      "count": 1453,
+      "bounds": [
+        377995.3764733482,
+        4700992.737350887,
+        207.20481850799908,
+        378503.219422804,
+        4701502.883210141,
+        282.408273883519
+      ],
+      "bytes": 239164,
+      "sha256": "c87112acf1204e16b0713e9f838d735b747e000b2b45fd870d867dea96fef14b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4701000,
+      "count": 1,
+      "faces": 55768,
+      "vertices": 28220,
+      "bounds": [
+        378000.0,
+        4701000.0,
+        207.128,
+        378500.0,
+        4701500.0,
+        266.472
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 4,
+      "file": "terrain/378000_4701000.city.jsonl.gz",
+      "bytes": 427036,
+      "sha256": "5e9a074a753dd78d0a6f456566333a187cf2329732ebb9cbbd260ada223d5e86",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4701500,
+      "count": 2,
+      "bounds": [
+        378096.812,
+        4701507.805,
+        254.326,
+        378179.435,
+        4701547.458,
+        265.895
+      ],
+      "bytes": 2837,
+      "sha256": "c6f59cba773578661797d54953f2113a3b28a9d93ca2991ec2db9f7bb2449771",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4701500,
+      "count": 1879,
+      "bounds": [
+        377993.7970737837,
+        4701496.090106393,
+        245.36128581063863,
+        378502.3013506428,
+        4702005.138596498,
+        307.60249915846424
+      ],
+      "bytes": 311664,
+      "sha256": "4d3936592cd263070cc48da427ea0fa51e36bab2e690f1b25451e212b2132e7f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378000_4701500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378000,
+      "north": 4701500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        378000.0,
+        4701500.0,
+        244.877,
+        378500.0,
+        4702000.0,
+        279.611
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378000_4701500.city.jsonl.gz",
+      "bytes": 376379,
+      "sha256": "e82b420abbb2dbc4e86df821167919e42d94fb38629bd29b61f11ffa5eef1eac",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378000_4701500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4698500,
+      "count": 85,
+      "bounds": [
+        378493.246,
+        4698715.613,
+        217.994,
+        379006.486,
+        4699002.005,
+        267.103
+      ],
+      "bytes": 42286,
+      "sha256": "d01ff3da34cbc24ded114fb38f117a5e7fada402b013b3e11be131987fa014b4",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4698500,
+      "count": 2372,
+      "bounds": [
+        378492.98282970785,
+        4698496.605896095,
+        204.33998438437686,
+        379001.8830814761,
+        4699007.9036848135,
+        281.953964012908
+      ],
+      "bytes": 392259,
+      "sha256": "dc378ad74a37228e8d393a92fa265b85204970a5b92613379afeadb044cdbd95",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378500_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378500,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        378500.0,
+        4698500.0,
+        203.647,
+        379000.0,
+        4699000.0,
+        263.003
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378500_4698500.city.jsonl.gz",
+      "bytes": 391465,
+      "sha256": "8552be45fce11a4b3fc8910b2e26d525da0a16a063d82d83055229eb1253efd6",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378500_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4699000,
+      "count": 77,
+      "bounds": [
+        378496.512,
+        4699003.831,
+        235.034,
+        378745.758,
+        4699497.269,
+        268.71
+      ],
+      "bytes": 36621,
+      "sha256": "d29925b653544cbb6154b6c478aea692c6938c614dda008f1cb604358fae2395",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4699000,
+      "count": 2275,
+      "bounds": [
+        378494.50243106287,
+        4698993.7155135,
+        229.9257394146068,
+        379004.5237472248,
+        4699504.7457198,
+        295.19316809742014
+      ],
+      "bytes": 376915,
+      "sha256": "ead0df3f6b8d8cce794dfa3f984763427e7b18c48e3c43a5f3f1591b7bed1551",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378500_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378500,
+      "north": 4699000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        378500.0,
+        4699000.0,
+        229.463,
+        379000.0,
+        4699500.0,
+        272.229
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378500_4699000.city.jsonl.gz",
+      "bytes": 432363,
+      "sha256": "2742262f59165373b2ff2868137b2a4785e83ad215aa49e934015ee0ed6ccb72",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378500_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4699500,
+      "count": 83,
+      "bounds": [
+        378495.643,
+        4699498.611,
+        249.163,
+        378958.339,
+        4700036.211,
+        287.756
+      ],
+      "bytes": 37513,
+      "sha256": "bce852b49d0ef2496e70ec3e268135301a00e0672689508f80f8ddde4e1c55f2",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4699500,
+      "count": 1855,
+      "bounds": [
+        378494.0160635928,
+        4699494.4129858,
+        230.13433251953376,
+        379002.0612447011,
+        4700003.044500464,
+        306.57819564256465
+      ],
+      "bytes": 299109,
+      "sha256": "e4f220cb79ae4eb3e36d5f43d55ae172aa0eb0b2fc36e832134e87f7b82b6e48",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378500_4699500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378500,
+      "north": 4699500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        378500.0,
+        4699500.0,
+        229.682,
+        379000.0,
+        4700000.0,
+        282.871
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378500_4699500.city.jsonl.gz",
+      "bytes": 427631,
+      "sha256": "469e2561ce8d2fb2c2aa8ebd46fb8c60b9a5d299082f188fdc1a5dd5639e8f5b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378500_4699500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4700000,
+      "count": 7,
+      "bounds": [
+        378502.608,
+        4699998.938,
+        253.439,
+        378704.483,
+        4700363.831,
+        283.004
+      ],
+      "bytes": 5709,
+      "sha256": "99675f4aadec59eb1100d6d2fb14f14da142a317f30e8d19c4aeb3c3413a8216",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4700000,
+      "count": 1475,
+      "bounds": [
+        378497.9898624987,
+        4699996.041315163,
+        234.26766354859362,
+        379002.8526917857,
+        4700502.071938824,
+        321.3995595576456
+      ],
+      "bytes": 230751,
+      "sha256": "6b4fd593a23b99ceb38e37f5cd0fd735be721f0479c498c369e7128fe8e88c7e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378500_4700000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378500,
+      "north": 4700000,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        378500.0,
+        4700000.0,
+        233.777,
+        379000.0,
+        4700500.0,
+        274.358
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378500_4700000.city.jsonl.gz",
+      "bytes": 370924,
+      "sha256": "d9fe3119c4e91fb3235e33bc2c75d59dc54f061bc5763c5feac4e2ac7b4569ec",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378500_4700000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4700500,
+      "count": 9,
+      "bounds": [
+        378471.618,
+        4700537.149,
+        266.371,
+        378724.847,
+        4700742.064,
+        313.639
+      ],
+      "bytes": 8877,
+      "sha256": "118222c61578659706ef1a50871f5f3db5ce3b7dddf9068dd325cea336b8c8fd",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4700500,
+      "count": 1767,
+      "bounds": [
+        378495.1933662968,
+        4700500.478875054,
+        238.51038193327196,
+        379003.6718313051,
+        4701006.344897552,
+        310.64709591793894
+      ],
+      "bytes": 294896,
+      "sha256": "1193a411191f10b001070981bafa53ec0ff49119aea91a76f7b6dab631a8667f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378500_4700500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378500,
+      "north": 4700500,
+      "count": 1,
+      "faces": 55268,
+      "vertices": 28040,
+      "bounds": [
+        378500.0,
+        4700500.0,
+        237.7,
+        379000.0,
+        4701000.0,
+        274.79
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 280,
+      "file": "terrain/378500_4700500.city.jsonl.gz",
+      "bytes": 417779,
+      "sha256": "9bbaf71190e4964903b726f117c8a87eeb80a94eb35e12d173bcc4a242602d16",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378500_4700500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/378500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4701000,
+      "count": 14,
+      "bounds": [
+        378475.79,
+        4701108.055,
+        259.829,
+        378710.135,
+        4701519.126,
+        301.014
+      ],
+      "bytes": 25768,
+      "sha256": "d54dca8f151ab45294acd056dce1eb0c5b7d2704bbe5a8f50a8339d4c95ddb2e",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/378500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/378500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4701000,
+      "count": 1672,
+      "bounds": [
+        378495.619630663,
+        4700993.7726324955,
+        238.59129183775102,
+        379003.46554855385,
+        4701503.248793961,
+        300.53421215393183
+      ],
+      "bytes": 275528,
+      "sha256": "7ef210aa3fac0026bed1c8af5cbb8e71470e5c260140000cd55597e6a8c95f14",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/378500_4701000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 378500,
+      "north": 4701000,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        378500.0,
+        4701000.0,
+        238.33,
+        379000.0,
+        4701500.0,
+        280.432
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/378500_4701000.city.jsonl.gz",
+      "bytes": 429089,
+      "sha256": "5dc703a5f840cea655871603fd7015bece16fd37b1122af344bdbf94681e7e0f",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/378500_4701000.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/379000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 379000,
+      "north": 4698500,
+      "count": 4,
+      "bounds": [
+        378994.77,
+        4698931.417,
+        261.879,
+        379067.082,
+        4699000.153,
+        270.453
+      ],
+      "bytes": 2782,
+      "sha256": "580ae0eb566eca16853975bcada3b453631e816951bc6c685f6f1c5a29e9111b",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/379000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/379000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4698500,
+      "count": 1689,
+      "bounds": [
+        378995.8273945285,
+        4698496.136199125,
+        247.94336487621496,
+        379501.68450600357,
+        4699005.502792289,
+        300.4043155131471
+      ],
+      "bytes": 267468,
+      "sha256": "f9938e0128058258e0af9752885d9ace2c273d59cbb8f2c794f74718d13f4811",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/379000_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 379000,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        379000.0,
+        4698500.0,
+        247.818,
+        379500.0,
+        4699000.0,
+        284.736
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/379000_4698500.city.jsonl.gz",
+      "bytes": 383660,
+      "sha256": "ba5487d35bc9531197f033b0747b46c3a3c961af8c74c6a2606c7f8a170799f4",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/379000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "buildings/379000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 379000,
+      "north": 4699000,
+      "count": 1,
+      "bounds": [
+        379015.609,
+        4699008.334,
+        262.481,
+        379018.939,
+        4699012.223,
+        265.396
+      ],
+      "bytes": 805,
+      "sha256": "6056a391be047c3dd951e2079580902a7965e1062b0de0cad5d9080a0cfaebcb",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/buildings/379000_4699000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/379000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4699000,
+      "count": 2935,
+      "bounds": [
+        378996.4017409409,
+        4698997.603875054,
+        260.5350775817827,
+        379503.47974989284,
+        4699504.4412612375,
+        314.3933475021648
+      ],
+      "bytes": 467851,
+      "sha256": "c268443992604719f57118524645799181a18c75b074978b2c6068bc102e413c",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/vegetation/379000_4699000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 379000,
+      "north": 4699000,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        379000.0,
+        4699000.0,
+        259.715,
+        379500.0,
+        4699500.0,
+        286.28
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/379000_4699000.city.jsonl.gz",
+      "bytes": 425123,
+      "sha256": "fbb1fa583782393131ecd310266209d0280b15eedecb08c3075adf6521719559",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/terrain/379000_4699000.city.jsonl.gz"
+    }
+  ]
+}
