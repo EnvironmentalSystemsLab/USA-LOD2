@@ -1,7 +1,8 @@
 import proj4 from "proj4";
 
 const utm18N = "+proj=utm +zone=18 +ellps=GRS80 +units=m +no_defs";
-const toWgs84 = proj4(utm18N, "EPSG:4326");
+const utm12N = "+proj=utm +zone=12 +ellps=GRS80 +units=m +no_defs";
+const projectedCrs = new Map([[6347, utm18N], [26918, utm18N], [26912, utm12N]]);
 const filePattern = /^(buildings|vegetation|terrain)\/(-?\d+)_(-?\d+)\.city\.jsonl\.gz$/;
 
 export async function loadCityTiles(source, signal) {
@@ -11,10 +12,12 @@ export async function loadCityTiles(source, signal) {
   const data = await response.json();
   const epsg = data.dataset?.expectedEpsg;
   const size = data.dataset?.tileSize;
-  if (epsg !== 6347 || !Number.isFinite(size) || size <= 0 || !Array.isArray(data.tiles)) {
+  const definition = projectedCrs.get(epsg);
+  if (!definition || !Number.isFinite(size) || size <= 0 || !Array.isArray(data.tiles)) {
     throw new Error("Unsupported city tile catalogue");
   }
 
+  const toWgs84 = proj4(definition, "EPSG:4326");
   const cells = new Map();
   for (const asset of data.tiles) {
     const file = filePattern.exec(asset.file);

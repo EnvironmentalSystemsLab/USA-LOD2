@@ -52,9 +52,30 @@
       "url": "samples/ithaca-terrain-2026-12-20.zip",
       "bytes": 145328,
       "sha256": "2d39b9fa378fbf31fd66210c45e13bc5211f93c42ec106ee5524ee9c0cefa946"
+    },
+    {
+      "label": "County preview · Buildings",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/buildings/376000_4698500.city.jsonl.gz",
+      "bytes": 69387,
+      "sha256": "4bb8e36a7c518a35e1afa413bcaa00b3ed6514c4ab0e049dae383b7a03d12fdf"
+    },
+    {
+      "label": "County preview · Vegetation",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/vegetation/376000_4698500.city.jsonl.gz",
+      "bytes": 223961,
+      "sha256": "f983e1d19f8a17288b660bf8c3188fad8ebe15a3299d22d8159d153ffe001175"
+    },
+    {
+      "label": "County preview · Terrain",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/terrain/376000_4698500.city.jsonl.gz",
+      "bytes": 362186,
+      "sha256": "55ce11ad3e5b54d719e92a2d5701f0919c2930f6b840e449bda0d29682142628"
     }
   ],
-  "note": "Ithaca has 83 CityJSONSeq cells with buildings, vegetation and terrain. The separate EnergyAtlas sample contains 55 buildings. County-wide processing is underway.",
+  "note": "Ithaca has 83 CityJSONSeq cells with buildings, vegetation and terrain. The separate EnergyAtlas sample contains 55 buildings. County-wide processing is underway. A separate 500 m county preview is also available.",
   "coverageFile": "coverage.geojson",
   "sample": {
     "fitted": 40,
@@ -75,5 +96,18 @@
     "featuredTile": "376500_4699500",
     "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/ithaca",
     "catalogue": "catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json"
+  },
+  "previewViewer": {
+    "name": "CityJSON files",
+    "city": "Tompkins preview",
+    "location": "Tompkins County preview",
+    "timeZone": "America/New_York",
+    "center": [
+      -76.50443094850628,
+      42.43120021729144
+    ],
+    "featuredTile": "376000_4698500",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/county-preview",
+    "catalogue": "catalog/us/36-ny/36109-tompkins/county-preview/catalogue.json"
   }
 }

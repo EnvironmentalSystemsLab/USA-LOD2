@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "geoid": "36001",
-  "status": "processing",
+  "status": "sample",
   "epsg": 26918,
   "license": "ODbL-1.0",
   "asOf": "2026-12-20",
@@ -45,5 +45,42 @@
       }
     ]
   },
-  "assets": []
+  "assets": [
+    {
+      "label": "County preview · Buildings",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/buildings/598500_4723500.city.jsonl.gz",
+      "bytes": 153844,
+      "sha256": "396bd0ba1a2061523f7d30b6ce4b6c176cc4a1be452f55e09348e09509f93083"
+    },
+    {
+      "label": "County preview · Vegetation",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/vegetation/598500_4723500.city.jsonl.gz",
+      "bytes": 196479,
+      "sha256": "96237605219ca7d464c926997c767618cf58a3a3fb1c867df3c1040fb59a2967"
+    },
+    {
+      "label": "County preview · Terrain",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/terrain/598500_4723500.city.jsonl.gz",
+      "bytes": 421488,
+      "sha256": "d5bb135cedf5d8b16f17bbd5a2a027c9cde4966b0be7d2f29585133d65b1b11a"
+    }
+  ],
+  "viewer": {
+    "name": "CityJSON files",
+    "city": "Albany preview",
+    "location": "Albany County preview",
+    "timeZone": "America/New_York",
+    "center": [
+      -73.79509964550729,
+      42.65988136608654
+    ],
+    "featuredTile": "598500_4723500",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36001-albany/county-preview",
+    "catalogue": "catalog/us/36-ny/36001-albany/county-preview/catalogue.json"
+  },
+  "note": "One 500 m inspection cell with buildings, estimated trees, and terrain. Countywide processing continues.",
+  "coverageFile": "coverage.geojson"
 }

@@ -1,0 +1,130 @@
+{
+  "format": "CityJSONSeq 2.0",
+  "dataset": {
+    "title": "Albany County preview",
+    "expectedEpsg": 26918,
+    "verticalEpsg": 5703,
+    "tileSize": 500
+  },
+  "layers": {
+    "buildings": {
+      "settings": {
+        "sourceBatch": "187_1476"
+      },
+      "sources": {
+        "footprints": {
+          "name": "Overture Buildings",
+          "release": "2026-12-16.0",
+          "url": "https://docs.overturemaps.org/guides/buildings/"
+        },
+        "lidar": [
+          "NY_FEMAR2_Central_4_2018"
+        ]
+      }
+    },
+    "vegetation": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Albany County preview",
+        "expectedEpsg": 26918,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            "NY_FEMAR2_Central_4_2018"
+          ]
+        }
+      },
+      "engine": "EnergyAtlas CountyBatch, with a final stem-clearance filter",
+      "settings": {
+        "FacadeBuffer": 1.5,
+        "IgnoreClasses": false
+      },
+      "stemClearance": 1.5
+    },
+    "terrain": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Albany County preview",
+        "expectedEpsg": 26918,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            "NY_FEMAR2_Central_4_2018"
+          ]
+        }
+      }
+    }
+  },
+  "tiles": [
+    {
+      "file": "buildings/598500_4723500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 598500,
+      "north": 4723500,
+      "count": 305,
+      "bounds": [
+        598489.21179,
+        4723493.1601,
+        58.80604,
+        599009.18534,
+        4724006.35418,
+        96.48181
+      ],
+      "bytes": 153844,
+      "sha256": "396bd0ba1a2061523f7d30b6ce4b6c176cc4a1be452f55e09348e09509f93083",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/buildings/598500_4723500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/598500_4723500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 598500,
+      "north": 4723500,
+      "count": 1387,
+      "bounds": [
+        598493.5585951889,
+        4723496.228242461,
+        57.80378,
+        599004.9685029458,
+        4724008.282365467,
+        98.5392196580408
+      ],
+      "bytes": 196479,
+      "sha256": "96237605219ca7d464c926997c767618cf58a3a3fb1c867df3c1040fb59a2967",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/vegetation/598500_4723500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 598500,
+      "north": 4723500,
+      "count": 1,
+      "faces": 55778,
+      "vertices": 28224,
+      "bounds": [
+        598500.0,
+        4723500.0,
+        57.496,
+        599000.0,
+        4724000.0,
+        71.614
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/598500_4723500.city.jsonl.gz",
+      "bytes": 421488,
+      "sha256": "d5bb135cedf5d8b16f17bbd5a2a027c9cde4966b0be7d2f29585133d65b1b11a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/terrain/598500_4723500.city.jsonl.gz"
+    }
+  ]
+}

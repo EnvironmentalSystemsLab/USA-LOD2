@@ -1,0 +1,130 @@
+{
+  "format": "CityJSONSeq 2.0",
+  "dataset": {
+    "title": "Maricopa County preview",
+    "expectedEpsg": 26912,
+    "verticalEpsg": 5703,
+    "tileSize": 500
+  },
+  "layers": {
+    "buildings": {
+      "settings": {
+        "sourceBatch": "135_1155"
+      },
+      "sources": {
+        "footprints": {
+          "name": "Overture Buildings",
+          "release": "2026-12-16.0",
+          "url": "https://docs.overturemaps.org/guides/buildings/"
+        },
+        "lidar": [
+          "AZ_MaricopaPinal_1_2020"
+        ]
+      }
+    },
+    "vegetation": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Maricopa County preview",
+        "expectedEpsg": 26912,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            "AZ_MaricopaPinal_1_2020"
+          ]
+        }
+      },
+      "engine": "EnergyAtlas CountyBatch, with a final stem-clearance filter",
+      "settings": {
+        "FacadeBuffer": 1.5,
+        "IgnoreClasses": false
+      },
+      "stemClearance": 1.5
+    },
+    "terrain": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Maricopa County preview",
+        "expectedEpsg": 26912,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            "AZ_MaricopaPinal_1_2020"
+          ]
+        }
+      }
+    }
+  },
+  "tiles": [
+    {
+      "file": "buildings/432500_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 432500,
+      "north": 3698000,
+      "count": 465,
+      "bounds": [
+        432496.32388,
+        3697994.06701,
+        408.53456,
+        433007.09434,
+        3698485.91382,
+        427.46745
+      ],
+      "bytes": 172465,
+      "sha256": "70ea911d38e2a018723e7baf902598eb6503fc006488b4e2bad63f1484520e1a",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/buildings/432500_3698000.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/432500_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 432500,
+      "north": 3698000,
+      "count": 735,
+      "bounds": [
+        432498.90884972864,
+        3697996.9598063836,
+        408.04233,
+        432999.0320932459,
+        3698503.6369595313,
+        433.9267957061806
+      ],
+      "bytes": 98799,
+      "sha256": "304050d49f2c0034c2dbdcbba96fbf06f320a38527262149c3c3d27aebbb29f9",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/vegetation/432500_3698000.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 432500,
+      "north": 3698000,
+      "count": 1,
+      "faces": 56448,
+      "vertices": 28561,
+      "bounds": [
+        432500.0,
+        3698000.0,
+        407.601,
+        433000.0,
+        3698500.0,
+        413.741
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/432500_3698000.city.jsonl.gz",
+      "bytes": 369763,
+      "sha256": "6eff28cdc2a767c9c0070780fb65dad1109c675a12dff856bf70f3e780dba783",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/terrain/432500_3698000.city.jsonl.gz"
+    }
+  ]
+}

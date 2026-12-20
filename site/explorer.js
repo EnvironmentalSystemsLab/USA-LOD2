@@ -273,9 +273,7 @@ async function start() {
     canvas.style.cursor = "";
   }
 
-  async function exploreCity(requestedTile, grid = false) {
-    const source = entries.get(selected?.id)?.viewer;
-    if (!source) return;
+  async function exploreCity(source, requestedTile, grid, isPreview) {
     closeCity();
     focused = false;
     const request = new AbortController();
@@ -310,7 +308,7 @@ async function start() {
         source.basemap ? load(source.basemap).catch(() => null) : null,
       ]);
       if (request.signal.aborted) return;
-      city = { tiles, source, tilesModule, basemap, active: null };
+      city = { tiles, source, tilesModule, basemap, isPreview, active: null };
       $("tile-max").textContent = format(tiles[0].buildings.count);
       const picker = $(grid ? "grid-select" : "city-tile");
       picker.replaceChildren(...tiles.map((tile) =>
@@ -352,7 +350,7 @@ async function start() {
       (tile.vegetation ? " · " + format(tile.vegetation.count) + " trees" : "");
     if (tile.terrain) $("cell-counts").append(" · Terrain");
     tileDownloads("grid-downloads", tile);
-    if (update) history.replaceState(null, "", gridLink(selected, tile.id));
+    if (update) history.replaceState(null, "", gridLink(selected, tile.id, city.isPreview));
     draw();
   }
 
@@ -372,12 +370,12 @@ async function start() {
     $("city-tile").value = tile.id;
     $("tile-label").textContent = tile.id.replace("_", ", ");
     tileDownloads("tile-links", tile);
-    lastModel = { county: selected, tile: tile.id };
+    lastModel = { county: selected, tile: tile.id, isPreview: city.isPreview };
     const counts = `${format(tile.buildings.count)} buildings`;
     const trees = tile.vegetation ? ` and ${format(tile.vegetation.count)} trees` : "";
     $("city-status").textContent = `Loading ${counts}${trees}…`;
     drawMap();
-    if (updateHash) history.replaceState(null, "", `#county=${selected.id}&tile=${tile.id}`);
+    if (updateHash) history.replaceState(null, "", modelLink(selected, tile.id, city.isPreview));
 
     try {
       const optional = async (layer, loader) => {
@@ -477,6 +475,9 @@ async function start() {
     const references = elem("div", "", "detail-links");
     if (entry.viewer) references.append(link("CityJSON files ↗", entry.viewer.url),
       link("Tile catalog JSON", entry.viewer.catalogue));
+    if (entry.previewViewer) references.append(
+      link("Open county preview in 3D", modelLink(county, entry.previewViewer.featuredTile, true)),
+      link("County preview catalog JSON", entry.previewViewer.catalogue));
     references.append(link("Dataset manifest", entry.path));
     if (entry.license) references.append(link(entry.license, "./data-notice.txt"));
     if (entry.coverageFile) {
@@ -774,8 +775,15 @@ async function start() {
   }
   const stateLink = (id) => "#state=" + id;
   const countyLink = (county) => "#county=" + county.id;
-  const gridLink = (county, id) => countyLink(county) + "&city=" +
-    encodeURIComponent(entries.get(county.id).viewer.city) + (id ? "&cell=" + id : "");
+  const viewerFor = (county, isPreview) => {
+    const entry = entries.get(county?.id);
+    return isPreview ? entry?.previewViewer : entry?.viewer;
+  };
+  const previewParam = (isPreview) => isPreview ? "&preview=1" : "";
+  const gridLink = (county, id, isPreview = false) => countyLink(county) + "&city=" +
+    encodeURIComponent(viewerFor(county, isPreview).city) + (id ? "&cell=" + id : "") + previewParam(isPreview);
+  const modelLink = (county, id, isPreview) =>
+    countyLink(county) + "&tile=" + encodeURIComponent(id) + previewParam(isPreview);
   function breadcrumbs(cityName) {
     const crumbs = $("crumbs");
     crumbs.replaceChildren();
@@ -792,10 +800,10 @@ async function start() {
     deepLink();
     window.scrollTo(0, 0);
   }
-  function openModel(county, id) {
+  function openModel(county, id, isPreview = selected === county && city?.isPreview) {
     if (!county) return;
-    const target = id ?? entries.get(county.id).viewer.featuredTile;
-    navigate(target ? countyLink(county) + "&tile=" + target : gridLink(county));
+    const target = id ?? viewerFor(county, isPreview).featuredTile;
+    navigate(target ? modelLink(county, target, isPreview) : gridLink(county, undefined, isPreview));
   }
   $("grid-select").addEventListener("change", (event) => {
     selectCell(city.tiles.find((tile) => tile.id === event.target.value));
@@ -807,7 +815,8 @@ async function start() {
   $("grid-nav").addEventListener("click", () => {
     if (gridMode) return;
     const county = entries.get(selected?.id)?.viewer ? selected : lastModel?.county ?? featuredCounty;
-    navigate(gridLink(county, city?.active?.id ?? (lastModel?.county === county ? lastModel.tile : null)));
+    const recent = lastModel?.county === county ? lastModel : undefined;
+    navigate(gridLink(county, city?.active?.id ?? recent?.tile, city?.isPreview ?? recent?.isPreview));
   });
   $("explore-city").addEventListener("click", () => navigate(gridLink(selected ?? featuredCounty)));
   $("model-nav").disabled = !featuredCounty;
@@ -815,7 +824,7 @@ async function start() {
     if (!$("city-panel").hidden) return;
     if (gridMode && city?.active) openModel(selected, city.active.id);
     else if (entries.get(selected?.id)?.viewer) openModel(selected);
-    else openModel(lastModel?.county ?? featuredCounty, lastModel?.tile);
+    else openModel(lastModel?.county ?? featuredCounty, lastModel?.tile, lastModel?.isPreview);
   });
   $("coverage-nav").addEventListener("click", () => navigate("#coverage"));
   region.addEventListener("change", () => navigate(region.value ? stateLink(region.value) : "#coverage"));
@@ -831,11 +840,12 @@ async function start() {
     const params = new URLSearchParams(location.hash.slice(1));
     selected = byId.get(params.get("county"));
     region.value = selected?.id.slice(0, 2) ?? (byState.has(params.get("state")) ? params.get("state") : "");
-    const viewer = entries.get(selected?.id)?.viewer;
+    const isPreview = params.get("preview") === "1" && !!viewerFor(selected, true);
+    const viewer = viewerFor(selected, isPreview);
     hovered = null;
     if (viewer && (params.get("tile") || params.has("city"))) {
       const grid = !params.has("tile");
-      exploreCity(params.get(grid ? "cell" : "tile"), grid);
+      exploreCity(viewer, params.get(grid ? "cell" : "tile"), grid, isPreview);
       return;
     }
     closeCity();

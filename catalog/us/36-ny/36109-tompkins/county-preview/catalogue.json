@@ -1,0 +1,130 @@
+{
+  "format": "CityJSONSeq 2.0",
+  "dataset": {
+    "title": "Tompkins County preview",
+    "expectedEpsg": 26918,
+    "verticalEpsg": 5703,
+    "tileSize": 500
+  },
+  "layers": {
+    "buildings": {
+      "settings": {
+        "sourceBatch": "117_1468"
+      },
+      "sources": {
+        "footprints": {
+          "name": "Overture Buildings",
+          "release": "2026-12-16.0",
+          "url": "https://docs.overturemaps.org/guides/buildings/"
+        },
+        "lidar": [
+          "NY_FingerLakes_1_2020"
+        ]
+      }
+    },
+    "vegetation": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Tompkins County preview",
+        "expectedEpsg": 26918,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            "NY_FingerLakes_1_2020"
+          ]
+        }
+      },
+      "engine": "EnergyAtlas CountyBatch, with a final stem-clearance filter",
+      "settings": {
+        "FacadeBuffer": 1.5,
+        "IgnoreClasses": false
+      },
+      "stemClearance": 1.5
+    },
+    "terrain": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Tompkins County preview",
+        "expectedEpsg": 26918,
+        "verticalEpsg": 5703,
+        "tileSize": 500,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            "NY_FingerLakes_1_2020"
+          ]
+        }
+      }
+    }
+  },
+  "tiles": [
+    {
+      "file": "buildings/376000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4698500,
+      "count": 196,
+      "bounds": [
+        375990.29206,
+        4698494.89854,
+        117.11731,
+        376494.24296,
+        4699015.30026,
+        159.03065
+      ],
+      "bytes": 69387,
+      "sha256": "4bb8e36a7c518a35e1afa413bcaa00b3ed6514c4ab0e049dae383b7a03d12fdf",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/buildings/376000_4698500.city.jsonl.gz"
+    },
+    {
+      "file": "vegetation/376000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4698500,
+      "count": 1616,
+      "bounds": [
+        375998.21745631756,
+        4698494.840934522,
+        116.7462,
+        376503.54343824566,
+        4699004.3777974285,
+        194.94227505310747
+      ],
+      "bytes": 223961,
+      "sha256": "f983e1d19f8a17288b660bf8c3188fad8ebe15a3299d22d8159d153ffe001175",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/vegetation/376000_4698500.city.jsonl.gz"
+    },
+    {
+      "layer": "terrain",
+      "east": 376000,
+      "north": 4698500,
+      "count": 1,
+      "faces": 56112,
+      "vertices": 28392,
+      "bounds": [
+        376000.0,
+        4698500.0,
+        116.679,
+        376500.0,
+        4699000.0,
+        180.68
+      ],
+      "spacing": 3.0,
+      "estimatedVertices": 0,
+      "file": "terrain/376000_4698500.city.jsonl.gz",
+      "bytes": 362186,
+      "sha256": "55ce11ad3e5b54d719e92a2d5701f0919c2930f6b840e449bda0d29682142628",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/terrain/376000_4698500.city.jsonl.gz"
+    }
+  ]
+}

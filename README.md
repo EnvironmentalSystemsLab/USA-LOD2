@@ -7,9 +7,15 @@ USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equiva
 
 ## Download CityJSONSeq
 
+County previews each include one aligned 500 m cell with buildings, vegetation, and terrain:
+[Albany](https://es.aap.cornell.edu/USA-LOD2/#county=36001&tile=598500_4723500) ·
+[Maricopa](https://es.aap.cornell.edu/USA-LOD2/#county=04013&tile=432500_3698000) ·
+[Tompkins](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=376000_4698500&preview=1).
+
+
 [Browse the Ithaca tile table](catalog/us/36-ny/36109-tompkins/ithaca/README.md) · [Buildings](catalog/us/36-ny/36109-tompkins/ithaca/buildings/) · [Vegetation](catalog/us/36-ny/36109-tompkins/ithaca/vegetation/) · [Terrain](catalog/us/36-ny/36109-tompkins/ithaca/terrain/)
 
-All 249 compressed files are stored here in USA-LOD2. The [machine-readable catalog](https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json) lists a relative path, public download URL, bounds, counts, byte size and SHA-256 checksum for every layer in each of 83 cells. Unzip the gzip stream and read the first line as the CityJSON header. Each remaining line is a CityJSONFeature.
+All 249 compressed Ithaca files are stored here in USA-LOD2. The [machine-readable catalog](https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json) lists a relative path, public download URL, bounds, counts, byte size and SHA-256 checksum for every layer in each of 83 cells. Unzip the gzip stream and read the first line as the CityJSON header. Each remaining line is a CityJSONFeature.
 
 ## Research citation
 

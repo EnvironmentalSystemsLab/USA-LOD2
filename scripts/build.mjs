@@ -57,8 +57,8 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         }
       }
     }
-    if (entry.viewer) {
-      const { city, center, basemap, timeZone } = entry.viewer;
+    for (const viewer of [entry.viewer, entry.previewViewer].filter(Boolean)) {
+      const { city, center, basemap, timeZone } = viewer;
       assert(typeof timeZone === "string" && timeZone.length, `Missing viewer time zone in ${path}`);
       new Intl.DateTimeFormat("en-US", { timeZone });
       assert(city && center?.length === 2 && center.every(Number.isFinite), `Missing city or map center in ${path}`);
@@ -68,7 +68,7 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         assert(layers.water?.type === "MultiPolygon" && ["roads", "major"].every(
           (name) => layers[name]?.type === "MultiLineString"), `Invalid basemap layers in ${path}`);
       }
-      const { catalogue, featuredTile, url } = entry.viewer;
+      const { catalogue, featuredTile, url } = viewer;
       assert(dirname(dirname(catalogue)) === directory && /^[a-z0-9-]+$/.test(basename(dirname(catalogue))) &&
         basename(catalogue) === "catalogue.json", "Invalid city catalog path");
       assert(url === "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/" + dirname(catalogue),
