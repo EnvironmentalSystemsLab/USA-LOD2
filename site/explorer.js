@@ -109,6 +109,7 @@ async function start() {
     preview?.dispose();
     preview = null;
     $("viewer-layout").hidden = true;
+    $("viewer-key").hidden = true;
   }
 
   function closeCity() {
@@ -174,22 +175,36 @@ async function start() {
     if (tile.vegetation) downloads.push(link("Download vegetation tile", tile.vegetation.url));
     for (const download of downloads) download.setAttribute("download", "");
     $("tile-links").replaceChildren(...downloads);
-    $("city-status").textContent = `Loading ${format(tile.buildings.count)} buildings…`;
+    const counts = `${format(tile.buildings.count)} buildings`;
+    const trees = tile.vegetation ? ` and ${format(tile.vegetation.count)} trees` : "";
+    $("city-status").textContent = `Loading ${counts}${trees}…`;
     drawMap();
     if (updateHash) history.replaceState(null, "", `#county=${selected.id}&tile=${tile.id}`);
     if (scroll) $("city-panel").scrollIntoView({ block: "nearest" });
 
     try {
-      const [{ previewTile }, models] = await Promise.all([
-        import("./city-viewer.js"), city.tilesModule.loadBuildingTile(tile, request.signal),
+      const forestRequest = tile.vegetation
+        ? city.tilesModule.loadVegetationTile(tile, request.signal).catch((error) => {
+          if (!request.signal.aborted) console.warn("Unable to load tree tile", error);
+          return null;
+        })
+        : null;
+      const [{ previewTile }, models, forest] = await Promise.all([
+        import("./city-viewer.js"), city.tilesModule.loadBuildingTile(tile, request.signal), forestRequest,
       ]);
       if (request.signal.aborted) return;
       $("viewer-layout").hidden = false;
       preview = previewTile({
         host: $("viewer-stage"), picker: $("city-building"), detail: $("building-detail"),
         reset: $("viewer-reset"), plan: $("viewer-plan"),
-      }, models, tile);
-      $("city-status").textContent = `${format(preview.count)} buildings · Drag to orbit · Scroll to zoom`;
+      }, models, tile, forest, $("show-trees").checked);
+      if (preview.vegetationError) console.warn("Unable to draw tree tile", preview.vegetationError);
+      const treeStatus = preview.treeCount ? ` · ${format(preview.treeCount)} trees`
+        : tile.vegetation && (!forest || preview.vegetationError) ? " · Trees unavailable" : "";
+      $("tree-key").hidden = !preview.treeCount;
+      $("tree-toggle").hidden = !preview.treeCount;
+      $("viewer-key").hidden = false;
+      $("city-status").textContent = `${format(preview.count)} buildings${treeStatus} · Drag to orbit · Scroll to zoom`;
     } catch (error) {
       if (!request.signal.aborted) {
         $("viewer-layout").hidden = true;
@@ -444,6 +459,9 @@ async function start() {
     const hit = locate(event);
     if (hit?.tile) chooseTile(hit.tile, { scroll: true });
     else if (hit?.county) select(hit.county, { reveal: true });
+  });
+  $("show-trees").addEventListener("change", (event) => {
+    preview?.showTrees(event.target.checked);
   });
   $("city-tile").addEventListener("change", (event) => {
     if (city) chooseTile(city.tiles.find((tile) => tile.id === event.target.value));

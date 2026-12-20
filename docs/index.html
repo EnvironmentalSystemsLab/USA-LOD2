@@ -6,8 +6,8 @@
   <meta name="description" content="Explore public LiDAR-derived LoD2 building model coverage across U.S. counties and county equivalents.">
   <meta name="theme-color" content="#ffffff">
   <title>Open LoD2 US · Coverage Explorer</title>
-  <link rel="stylesheet" href="./styles.css?v=9bd9a4735522">
-  <script type="module" src="./explorer-DHUR2XRE.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=d2f17b87a0ad">
+  <script type="module" src="./explorer-CFSP3NVN.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -67,6 +67,15 @@
             <div id="tile-links" class="tile-links"></div>
           </div>
           <p id="city-status" role="status"></p>
+          <div id="viewer-key" class="viewer-key" hidden>
+            <ul class="legend" aria-label="3D model color legend">
+              <li><i class="swatch fitted-roof" aria-hidden="true"></i> LiDAR-fitted roof</li>
+              <li><i class="swatch inferred-roof" aria-hidden="true"></i> Inferred roof</li>
+              <li><i class="swatch selected-building" aria-hidden="true"></i> Selected building</li>
+              <li id="tree-key" hidden><i class="swatch tree-crown" aria-hidden="true"></i> Estimated trees</li>
+            </ul>
+            <label id="tree-toggle" class="toggle" hidden><input type="checkbox" id="show-trees" checked> Show trees</label>
+          </div>
           <div id="viewer-layout" class="viewer-layout" hidden>
             <div id="viewer-stage" class="viewer-stage"></div>
             <div class="building-panel">

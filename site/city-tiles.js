@@ -37,9 +37,9 @@ export async function loadCityTiles(source, signal) {
   return tiles.sort((a, b) => b.buildings.count - a.buildings.count || a.id.localeCompare(b.id));
 }
 
-export async function loadBuildingTile(tile, signal) {
-  const response = await fetch(tile.buildings.url, { signal });
-  if (!response.ok) throw new Error(`Building tile request failed (${response.status})`);
+async function loadTile(tile, layer, signal) {
+  const response = await fetch(tile[layer].url, { signal });
+  if (!response.ok) throw new Error(`${layer} tile request failed (${response.status})`);
   const blob = await response.blob();
   const magic = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
   const text = magic[0] === 31 && magic[1] === 139
@@ -55,6 +55,10 @@ export async function loadBuildingTile(tile, signal) {
   }
   const features = lines.filter((line) => line.trim()).map((line) => JSON.parse(line));
   if (!features.length || features.some((feature) => feature.type !== "CityJSONFeature"
-      || !feature.CityObjects || !Array.isArray(feature.vertices))) throw new Error("Invalid building tile");
+      || !feature.CityObjects || !Array.isArray(feature.vertices))) throw new Error(`Invalid ${layer} tile`);
   return { header, features };
 }
+
+export const loadBuildingTile = (tile, signal) => loadTile(tile, "buildings", signal);
+
+export const loadVegetationTile = (tile, signal) => loadTile(tile, "vegetation", signal);

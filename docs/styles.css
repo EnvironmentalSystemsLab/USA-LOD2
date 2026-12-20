@@ -28,6 +28,11 @@
   --county-line: #f9fcff;
   --state-line: #94aec2;
   --sample-extent: #e8def6;
+  --roof-fitted: #71a7ce;
+  --roof-inferred: #b09acb;
+  --building-highlight: #24669d;
+  --tree-crown: #5a8657;
+  --tree-trunk: #796852;
   --available: #196e67;
   --partial: #386e9b;
   --sample: #6945a7;
@@ -115,6 +120,12 @@ h2 { font-size: 1rem; margin: 0; font-weight: 700; }
 .city-controls label { min-width: min(15rem, 100%); }
 .tile-links { font-size: .8rem; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
 #city-status { color: var(--subtle); margin: 0; padding: 0 1.1rem .72rem; font-size: .81rem; }
+.viewer-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .8rem; padding: .6rem 1.1rem; color: var(--subtle); font-size: .79rem; border-top: 1px solid var(--line); }
+.viewer-key .toggle { display: inline-flex; align-items: center; gap: .26rem; }
+.swatch.fitted-roof { background: var(--roof-fitted); }
+.swatch.inferred-roof { background: var(--roof-inferred); }
+.swatch.selected-building { background: var(--building-highlight); }
+.swatch.tree-crown { background: var(--tree-crown); }
 .viewer-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(205px, 245px); border-top: 1px solid var(--line); }
 .viewer-stage { height: clamp(280px, 34vw, 490px); background: var(--map); }
 .viewer-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
