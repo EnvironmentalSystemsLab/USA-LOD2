@@ -362,6 +362,7 @@ h2 { font-size: 1rem; margin: 0; font-weight: 700; }
 .layer-picker summary:hover, .save-layers:hover, .save-selection:hover { background: #0065d6; color: white; }
 .layer-picker summary:focus-visible, .save-layers:focus-visible, .save-selection:focus-visible { outline-color: white; }
 .layer-list, .download-error { position: absolute; top: calc(100% + 7px); right: 0; width: max(100%, 230px); border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--paper); color: var(--ink); font-size: 13px; box-shadow: var(--lift); z-index: 4; }
+.layer-list .layer-terms { display: block; margin-top: 10px; text-align: center; font-size: 12px; color: var(--link); }
 .layer-list strong { display: block; padding: 0 3px 7px; border-bottom: 1px solid var(--line); }
 .layer-list label { display: flex; gap: 9px; align-items: center; min-height: 38px; cursor: pointer; }
 .layer-list input { width: 16px; height: 16px; }

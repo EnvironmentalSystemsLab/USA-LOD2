@@ -19,7 +19,9 @@ export async function tileFile(tile, layers, signal) {
   const files = await Promise.all(layers.map((layer) => readLayer(tile, layer, signal)));
   if (files.length === 1) return [files[0][0], new Blob([files[0][1]], { type: "application/gzip" })];
   const { zipSync } = await import("fflate");
-  const data = zipSync(Object.fromEntries(files), { level: 0 });
+  const data = zipSync(Object.fromEntries(files), {
+    level: 0, comment: "Layer terms and sources: https://es.aap.cornell.edu/USA-LOD2/data-notice.txt",
+  });
   return ["USA-LOD2-" + tile.id + ".zip", new Blob([data], { type: "application/zip" })];
 }
 

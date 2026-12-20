@@ -114,6 +114,7 @@ for (const name of ["index.html", "styles.css", "assets", "geo", "samples"]) {
 }
 await cp("catalog", join(output, "catalog"), { recursive: true });
 await writeFile(join(output, ".nojekyll"), "");
+await cp("LICENSE", join(output, "license.txt"));
 await cp("licenses/data-notice.txt", join(output, "data-notice.txt"));
 const softwareLicenses = [["USA-LOD2", "LICENSE"],
   ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "internmap", "three", "suncalc", "fflate"].map((name) => [name, join("node_modules", name, "LICENSE")]),

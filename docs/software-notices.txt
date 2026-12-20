@@ -1,26 +1,63 @@
 USA-LOD2
 
-MIT License
+USA-LOD2 Noncommercial License 1.0
+Copyright (c) 2026 ESL (Environmental Systems Lab)
 
-Copyright (c) 2026 ESL
+1. Scope
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license covers the original software, documentation, interface design
+and original data contributions in USA-LOD2 to the extent that ESL controls
+the relevant copyright or database rights. These are the "Materials".
+The same conditions apply to portions of the Materials in modified copies.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Separate terms govern third-party software, fonts, externally hosted data
+and datasets identified under another license. In particular, the Overture-
+derived databases and county sample packages identified as ODbL 1.0 remain
+under that license. See licenses/data-notice.txt for the data sources.
+This license places no conditions on public domain material, facts, or
+rights available independently under applicable law or another license.
+It does not withdraw permissions already granted for earlier releases.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Noncommercial permission
+
+Subject to these conditions, ESL grants you a worldwide, royalty-free,
+nonexclusive license to use, reproduce, modify, display and distribute the
+Materials for noncommercial purposes, including noncommercial research,
+education and personal projects. Keep the copyright notice and this license
+with copies and substantial excerpts. Identify your changes when sharing
+modified versions. Pass these conditions on with the Materials.
+
+3. Commercial use requires a separate license
+
+Obtain a separate written commercial license from the rights holder before
+using the Materials for commercial advantage or monetary compensation.
+This includes use in paid products, consulting, client work, hosted services
+and internal business operations for commercial gain. The purpose of the use
+determines whether it is commercial, regardless of the user's legal status.
+
+For licensing inquiries, contact the Environmental Systems Lab at
+tkdogan@cornell.edu and identify USA-LOD2 and the intended use.
+
+4. No AI or machine learning training
+
+You may not use the Materials, in whole or in part, directly or indirectly,
+to train, pretrain, fine-tune, distill or otherwise update the parameters
+of an artificial intelligence or machine learning model. This includes
+collecting, transforming or supplying the Materials for training datasets
+and using them to generate synthetic training examples. This condition
+applies to commercial and noncommercial training, including research.
+A commercial license does not by itself authorize AI training.
+
+5. Reservation, termination and disclaimer
+
+ESL reserves all rights it has not expressly granted. No trademark rights
+or endorsement are granted. Your permissions under this license end
+automatically if you breach its conditions.
+
+The Materials are provided as is, without warranties of any kind, including
+accuracy, merchantability, fitness for a particular purpose or noninfringement.
+To the extent permitted by law, the rights holders and contributors are not
+liable for claims or damages arising from the Materials or their use.
 
 ---
 

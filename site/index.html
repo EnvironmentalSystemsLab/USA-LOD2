@@ -8,6 +8,7 @@
   <title>USA LoD2 · Building explorer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23007aff' d='M12 1L23 7V17L12 23L1 17V7Z'/%3E%3Cpath stroke='white' stroke-width='1.5' fill='none' d='M1 7L12 13L23 7M12 13V23'/%3E%3C/svg%3E">
   <link id="catalog-data" rel="preload" href="./catalog.json" as="fetch" crossorigin>
+  <link rel="license" href="./license.txt">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./explorer.js"></script>
 </head>
@@ -69,6 +70,7 @@
                   <label><input type="checkbox" value="vegetation" checked>Vegetation</label>
                   <label><input type="checkbox" value="terrain" checked>Terrain</label>
                   <button class="save-selection">Download selected</button>
+                  <a class="layer-terms" href="./data-notice.txt" target="_blank" rel="noopener">Layer licenses and sources ↗</a>
                 </div>
               </details>
               <div class="download-error" role="alert" hidden></div>
@@ -213,11 +215,13 @@
     </section>
     <details class="container about">
       <summary>About coverage and licensing</summary>
+      <p><strong>Original USA-LOD2 material</strong> is available for noncommercial use under the <a href="./license.txt">project license</a>. AI training is prohibited. For commercial use, <a href="mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license">request a separate license</a>.</p>
+      <p>The <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> governs the Overture-derived databases and Ithaca sample packages. Ithaca3d building and vegetation tiles have separate sources. Check the <a href="./data-notice.txt">terms for each layer</a>.</p>
       <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
       <p>Ithaca terrain uses USGS 3DEP Finger Lakes 2020 ground and water returns on a 3 m grid. Heights are in metres above NAVD88. Horizontal alignment is approximate. Gaps indicate insufficient LiDAR support.</p>
       <p>Ithaca streets and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a>. Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
     </details>
   </main>
-  <footer class="footer"><div class="container">Open LoD2 US <span><a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a> · <a href="https://es.aap.cornell.edu/research/">Research</a> · <a href="./catalog.json">Catalog JSON</a></span></div></footer>
+  <footer class="footer"><div class="container">USA-LOD2 <span><a href="./license.txt">License</a> · <a href="./data-notice.txt">Data terms</a> · <a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a> · <a href="https://es.aap.cornell.edu/research/">Research</a> · <a href="./catalog.json">Catalog JSON</a></span></div></footer>
 </body>
 </html>

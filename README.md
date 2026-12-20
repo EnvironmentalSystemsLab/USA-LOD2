@@ -1,7 +1,9 @@
 # USA-LOD2
 US buildings, vegetation and terrain
 
-Open LoD2 US catalogs LiDAR-derived building models by U.S. county and county equivalent, using five-character Census GEOIDs. The coverage explorer includes all 50 states, the District of Columbia, Puerto Rico, and four other U.S. territories. Downloadable study areas and work in progress are marked separately.
+USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equivalent, using five-character Census GEOIDs. The coverage explorer includes all 50 states, the District of Columbia, Puerto Rico, and four other U.S. territories. Downloadable study areas and work in progress are marked separately.
+
+**Use terms** — The [USA-LOD2 Noncommercial License](LICENSE) permits noncommercial use of original ESL materials. Commercial use requires a [separate written license](mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license). **AI and machine learning training are prohibited**, including for research. [Data and third-party exceptions](#sources-and-licenses) apply.
 
 ## Explore locally
 
@@ -114,6 +116,15 @@ GitHub Pages serves the generated `docs/` directory from `main`. After changing 
 
 ## Sources and licenses
 
-The repository code uses the [MIT License](LICENSE). The Ithaca sample and Overture-derived model databases use [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep the [data notice](licenses/data-notice.txt) with model packages and retain the underlying source attribution. [Overture attribution and licensing](https://docs.overturemaps.org/attribution/)
+USA-LOD2 is source-available. The [project license](LICENSE) covers the original software, documentation, interface and any independently protected original data contributions controlled by ESL. It preserves prior grants, including the [MIT release at 961856d](https://github.com/EnvironmentalSystemsLab/USA-LOD2/blob/961856d/LICENSE).
+
+| Material | Terms |
+| --- | --- |
+| Original USA-LOD2 materials, including any ESL rights in the standalone terrain compilation | [Noncommercial use only, no AI training](LICENSE). Contact [ESLAB](mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license) for a commercial license. |
+| Overture-derived model databases and the Ithaca sample ZIPs | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The project restrictions do not limit ODbL rights. Retain the [data notice](licenses/data-notice.txt) and [Overture attribution](https://docs.overturemaps.org/attribution/). |
+| Buildings and vegetation fetched from Ithaca3d | Separate [source catalog](https://es.aap.cornell.edu/Ithaca3d/catalogue.json). Confirm reuse rights with the source provider. |
+| Third-party libraries and fonts | [Individual software notices](docs/software-notices.txt) |
+
+The project license leaves independently available facts and public domain sources unrestricted. Packaging multiple layers together preserves their respective terms.
 
 The map uses 2025 Census 1:20 million cartographic boundaries, supplemented by TIGERweb geometry for American Samoa, Guam, the Northern Mariana Islands, and the U.S. Virgin Islands. These display boundaries identify jurisdictions. Use authoritative analysis boundaries for clipping point clouds. [Census cartographic boundaries](https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html) · [Census TIGERweb](https://tigerweb.geo.census.gov/tigerweb/)

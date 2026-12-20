@@ -476,6 +476,7 @@ async function start() {
     }
     const references = elem("div", "", "detail-links");
     references.append(link("Dataset manifest", entry.path));
+    if (entry.license) references.append(link(entry.license, "./data-notice.txt"));
     if (entry.coverageFile) {
       references.append(link(entry.status === "sample" ? "Sample extent" : "Coverage extent",
         entry.path.replace(/dataset\.json$/, entry.coverageFile)));
