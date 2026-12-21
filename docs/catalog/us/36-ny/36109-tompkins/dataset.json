@@ -130,5 +130,18 @@
     "featuredTile": "376196_4698724",
     "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/county-completed",
     "catalogue": "catalog/us/36-ny/36109-tompkins/county-completed/catalogue.json"
+  },
+  "demonstrator": {
+    "name": "CityJSON files",
+    "city": "City and Town of Ithaca, New York",
+    "location": "City and Town of Ithaca, New York",
+    "timeZone": "America/New_York",
+    "center": [
+      -76.49571236502233,
+      42.44797487037733
+    ],
+    "featuredTile": "376800_4700400",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/municipal-demonstrator",
+    "catalogue": "catalog/us/36-ny/36109-tompkins/municipal-demonstrator/catalogue.json"
   }
 }

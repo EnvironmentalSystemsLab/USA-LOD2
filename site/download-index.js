@@ -32,7 +32,7 @@ export function downloadIndex({ get, elem, link, entries, counties, states, labe
       const heading = elem("th");
       heading.scope = "row";
       if (dataset.view) {
-        const view = link(id, modelLink(county, id, dataset.view === "preview"));
+        const view = link(id, modelLink(county, id, dataset.view === "municipal" ? "municipal" : dataset.view === "preview"));
         view.title = "Open this tile in 3D";
         heading.append(view);
       } else {

@@ -1,3 +1,4 @@
+import { resolve as absoluteTilePath } from "node:path";
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { basename, dirname, join } from "node:path";
@@ -15,6 +16,7 @@ assert(allCounties.size === countyShape.features.length, "Duplicate county GEOID
 assert(countyShape.features.every((feature) => allStates.has(feature.id.slice(0, 2))), "County without state geometry");
 
 const entries = [];
+const repositoryTiles = new Set();
 const repositoryOnly = new Set();
 const catalog = "catalog/us";
 for (const state of await readdir(catalog, { withFileTypes: true })) {
@@ -58,7 +60,7 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         }
       }
     }
-    for (const viewer of [entry.viewer, entry.previewViewer].filter(Boolean)) {
+    for (const viewer of [entry.viewer, entry.previewViewer, entry.demonstrator].filter(Boolean)) {
       const { city, center, basemap, timeZone } = viewer;
       assert(typeof timeZone === "string" && timeZone.length, `Missing viewer time zone in ${path}`);
       new Intl.DateTimeFormat("en-US", { timeZone });
@@ -84,13 +86,18 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         const id = east + "_" + north;
         const layers = cells.get(id) ?? new Set();
         assert(["buildings", "vegetation", "terrain"].includes(layer) && !layers.has(layer) &&
-          Number.isSafeInteger(east) && Number.isSafeInteger(north) && Number.isSafeInteger(count) && count > 0 &&
+          Number.isSafeInteger(east) && Number.isSafeInteger(north) && Number.isSafeInteger(count) && count >= (layer === "terrain" ? 1 : 0) &&
           file === layer + "/" + id + ".city.jsonl.gz", "Invalid layer " + file);
         layers.add(layer);
         cells.set(id, layers);
         const local = join(dirname(catalogue), file);
         const bytes = await readFile(local);
-        assert(asset.url === "https://es.aap.cornell.edu/USA-LOD2/" + local &&
+        const repositoryHosted = data.dataset.tileHosting === "github-raw";
+        if (repositoryHosted) repositoryTiles.add(absoluteTilePath(local));
+        const base = repositoryHosted
+          ? "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/"
+          : "https://es.aap.cornell.edu/USA-LOD2/";
+        assert(asset.url === base + local &&
           bytes.length === asset.bytes && bytes.length < 5_000_000 &&
           createHash("sha256").update(bytes).digest("hex") === asset.sha256, "Tile mismatch " + file);
       }
@@ -114,13 +121,14 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
       const data = await readJson(filename);
       if (data.format !== "CityJSONSeq 2.0" || !Array.isArray(data.tiles)) continue;
       const view = entry.viewer?.catalogue === filename ? "model"
-        : entry.previewViewer?.catalogue === filename ? "preview" : null;
+        : entry.previewViewer?.catalogue === filename ? "preview"
+        : entry.demonstrator?.catalogue === filename ? "municipal" : null;
       const repoOnly = data.dataset?.downloadOnly === true;
       assert(!repoOnly || !view, "A viewer cannot use a repository-only catalog: " + filename);
       if (repoOnly) repositoryOnly.add(base);
       downloadCatalogues.push({ path: filename, title: data.dataset?.title || folder.name, view, repoOnly });
     }
-    const priority = { model: 0, preview: 1 };
+    const priority = { municipal: 0, model: 1, preview: 2 };
     downloadCatalogues.sort((a, b) => (priority[a.view] ?? 2) - (priority[b.view] ?? 2));
     entries.push({ ...entry, path, areas, downloadCatalogues });
   }
@@ -136,7 +144,7 @@ for (const name of ["index.html", "styles.css", "assets", "geo", "samples"]) {
     await cp(path, join(output, name), { recursive: true });
   }
 }
-await cp("catalog", join(output, "catalog"), { recursive: true, filter: path => !repositoryOnly.has(path) });
+await cp("catalog", join(output, "catalog"), { recursive: true, filter: path => !repositoryOnly.has(path) && !repositoryTiles.has(absoluteTilePath(path)) });
 // Keep previously published terrain links working after the county catalog migration.
 const ithacaPath = "catalog/us/36-ny/36109-tompkins/ithaca";
 const ithaca = await readJson(join(ithacaPath, "catalogue.json"));

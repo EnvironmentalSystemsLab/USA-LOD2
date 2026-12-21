@@ -23,15 +23,17 @@ export async function loadCityTiles(source, signal) {
   for (const asset of data.tiles) {
     const file = filePattern.exec(asset.file);
     if (!file || file[1] !== asset.layer || asset.east !== Number(file[2]) || asset.north !== Number(file[3])
-        || !Number.isSafeInteger(asset.count) || asset.count <= 0) continue;
+        || !Number.isSafeInteger(asset.count) || asset.count < (asset.layer === "terrain" ? 1 : 0)) continue;
     const id = file[2] + "_" + file[3];
     const cell = cells.get(id) ?? { id, east: asset.east, north: asset.north, size, epsg };
-    // Resolve beside the catalog so a local build never needs another data host.
-    cell[asset.layer] = { url: new URL(asset.file, catalogue).href, count: asset.count };
+    const url = data.dataset.tileHosting === "github-raw" ? new URL(asset.url) : new URL(asset.file, catalogue);
+    if (data.dataset.tileHosting === "github-raw" && (url.origin !== "https://raw.githubusercontent.com" ||
+        !url.pathname.startsWith("/EnvironmentalSystemsLab/USA-LOD2/main/catalog/"))) continue;
+    cell[asset.layer] = { url: url.href, count: asset.count };
     cells.set(id, cell);
   }
 
-  const tiles = [...cells.values()].filter((cell) => cell.buildings?.count).map((cell) => {
+  const tiles = [...cells.values()].filter((cell) => cell.buildings && (cell.buildings.count || cell.terrain?.count)).map((cell) => {
     const { east, north } = cell;
     const ring = [[east, north], [east + size, north], [east + size, north + size],
       [east, north + size], [east, north]].map((point) => toWgs84(point));
@@ -44,7 +46,7 @@ export async function loadCityTiles(source, signal) {
       type: "Polygon", coordinates: [ring],
     } } };
   });
-  if (!tiles.length) throw new Error("No building tiles are listed");
+  if (!tiles.length) throw new Error("No model tiles are listed");
   return tiles.sort((a, b) => b.buildings.count - a.buildings.count || a.id.localeCompare(b.id));
 }
 
@@ -65,7 +67,7 @@ async function loadTile(tile, layer, signal) {
     throw new Error("Unexpected CityJSON tile header");
   }
   const features = lines.filter((line) => line.trim()).map((line) => JSON.parse(line));
-  if (!features.length || features.some((feature) => feature.type !== "CityJSONFeature"
+  if (features.length !== tile[layer].count || features.some((feature) => feature.type !== "CityJSONFeature"
       || !feature.CityObjects || !Array.isArray(feature.vertices))) throw new Error(`Invalid ${layer} tile`);
   return { header, features };
 }

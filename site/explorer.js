@@ -635,6 +635,8 @@ async function start() {
     const references = elem("div", "", "detail-links");
     if (entry.viewer) references.append(link("CityJSON files ↗", entry.viewer.url),
       link("Tile catalog JSON", entry.viewer.catalogue));
+    if (entry.demonstrator) references.append(
+      link("Explore " + entry.demonstrator.city, gridLink(county, undefined, "municipal")));
     if (entry.previewViewer) references.append(
       link("Open county preview in 3D", modelLink(county, entry.previewViewer.featuredTile, true)),
       link("County preview catalog JSON", entry.previewViewer.catalogue));
@@ -969,9 +971,9 @@ async function start() {
   const countyLink = (county) => "#county=" + county.id;
   const viewerFor = (county, isPreview) => {
     const entry = entries.get(county?.id);
-    return isPreview ? entry?.previewViewer : entry?.viewer;
+    return isPreview === "municipal" ? entry?.demonstrator : isPreview ? entry?.previewViewer : entry?.viewer;
   };
-  const previewParam = (isPreview) => isPreview ? "&preview=1" : "";
+  const previewParam = (isPreview) => isPreview === "municipal" ? "&demo=1" : isPreview ? "&preview=1" : "";
   const gridLink = (county, id, isPreview = false) => countyLink(county) + "&city=" +
     encodeURIComponent(viewerFor(county, isPreview).city) + (id ? "&cell=" + id : "") + previewParam(isPreview);
   const modelLink = (county, id, isPreview) =>
@@ -1039,7 +1041,8 @@ async function start() {
     const params = new URLSearchParams(location.hash.slice(1));
     selected = byId.get(params.get("county"));
     region.value = selected?.id.slice(0, 2) ?? (byState.has(params.get("state")) ? params.get("state") : "");
-    const isPreview = params.get("preview") === "1" && !!viewerFor(selected, true);
+    const isPreview = params.get("demo") === "1" && viewerFor(selected, "municipal") ? "municipal"
+      : params.get("preview") === "1" && !!viewerFor(selected, true);
     const viewer = viewerFor(selected, isPreview);
     hovered = null;
     const dataMode = params.has("downloads");

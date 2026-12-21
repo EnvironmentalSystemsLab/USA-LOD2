@@ -338,6 +338,8 @@ function shadowSurface(group, vegetation, bounds) {
     }
   }
   const size = bounds.getSize(new Vector3());
+  if (buildingBounds.isEmpty()) buildingBounds.copy(bounds);
+  const buildingCenter = buildingBounds.getCenter(new Vector3());
   const center = bounds.getCenter(new Vector3());
   const geometry = new PlaneGeometry(size.x + 180, size.z + 180, 64, 64);
   geometry.rotateX(-Math.PI / 2);
@@ -408,7 +410,7 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   let renderer;
   try {
     group = buildingMeshes(data, origin, material);
-    if (!group.children.length) throw new Error("This tile contains no renderable building meshes");
+    if (!group.children.length && !terrain) throw new Error("This tile contains no renderable models");
     if (forest) {
       try {
         vegetation = vegetationMeshes(forest, origin);
@@ -435,7 +437,6 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   host.replaceChildren(renderer.domElement);
   const scene = new Scene();
   const buildingBounds = new Box3().setFromObject(group);
-  const buildingCenter = buildingBounds.getCenter(new Vector3());
   const bounds = buildingBounds.clone();
   if (vegetation) {
     scene.add(vegetation.group);
@@ -452,6 +453,8 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
       console.warn("Unable to display terrain", error);
     }
   }
+  if (buildingBounds.isEmpty()) buildingBounds.copy(bounds);
+  const buildingCenter = buildingBounds.getCenter(new Vector3());
   const center = bounds.getCenter(new Vector3());
   const span = Math.max(bounds.getSize(new Vector3()).length(), 45);
   let ground;
@@ -627,7 +630,8 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
   resize.observe(host);
 
   const byId = new Map(group.children.map((mesh) => [mesh.userData.id, mesh]));
-  picker.replaceChildren(new Option("Select a building", ""));
+  picker.disabled = byId.size === 0;
+  picker.replaceChildren(new Option(byId.size ? "Select a building" : "No buildings in this cell", ""));
   for (const [id, mesh] of byId) picker.add(new Option(mesh.userData.attrs.ubid || id, id));
   let selection;
   function select(mesh) {

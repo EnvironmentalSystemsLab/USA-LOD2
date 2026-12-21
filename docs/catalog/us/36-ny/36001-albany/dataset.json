@@ -104,5 +104,18 @@
     "basemap": "geo/albany.json"
   },
   "note": "The county viewer includes 595 completed cells from 8 validated batches. Countywide processing continues.",
-  "coverageFile": "coverage.geojson"
+  "coverageFile": "coverage.geojson",
+  "demonstrator": {
+    "name": "CityJSON files",
+    "city": "Albany City, New York",
+    "location": "Albany City, New York",
+    "timeZone": "America/New_York",
+    "center": [
+      -73.76290673112631,
+      42.65278409605048
+    ],
+    "featuredTile": "601200_4722800",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36001-albany/municipal-demonstrator",
+    "catalogue": "catalog/us/36-ny/36001-albany/municipal-demonstrator/catalogue.json"
+  }
 }
