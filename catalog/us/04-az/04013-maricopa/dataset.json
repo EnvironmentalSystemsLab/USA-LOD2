@@ -4,7 +4,7 @@
   "status": "sample",
   "epsg": 26912,
   "license": "ODbL-1.0",
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "verticalReference": "NAVD88 elevations in metres",
   "progress": {
     "footprintsQueued": 1666485,
@@ -77,40 +77,61 @@
   },
   "assets": [
     {
-      "label": "County preview · Buildings",
+      "label": "County preview \u00b7 Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/buildings/432500_3698000.city.jsonl.gz",
       "bytes": 148961,
       "sha256": "4fcefd7de323dfaef3205dbe078dc5e62bf59ebb2360a54400aa5743fd00f015"
     },
     {
-      "label": "County preview · Vegetation",
+      "label": "County preview \u00b7 Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/vegetation/432500_3698000.city.jsonl.gz",
       "bytes": 88347,
       "sha256": "6fcb61328ee257894293c2adf1ed1337ca3dcaf381c2bb689883984a27b5d436"
     },
     {
-      "label": "County preview · Terrain",
+      "label": "County preview \u00b7 Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/terrain/432500_3698000.city.jsonl.gz",
       "bytes": 369323,
       "sha256": "6303f9b86948770d081f509b19b06b1e898cead7a8c930e17e38b54c2835ceae"
+    },
+    {
+      "label": "Completed tiles \u00b7 Buildings",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-completed/buildings/432502_3698108.city.jsonl.gz",
+      "bytes": 64008,
+      "sha256": "5bac4e1eeeb46e4409d43f96e8cd4e420dba98529f31daed5e24aa1168841d3b"
+    },
+    {
+      "label": "Completed tiles \u00b7 Vegetation",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-completed/vegetation/432502_3698108.city.jsonl.gz",
+      "bytes": 39121,
+      "sha256": "9682546eb8ee701c6d55c6a43c3974c3e0b1cfc77ffec962cbf525b930757984"
+    },
+    {
+      "label": "Completed tiles \u00b7 Terrain",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-completed/terrain/432502_3698108.city.jsonl.gz",
+      "bytes": 173942,
+      "sha256": "e13950f4023bb5b5bc158470edad7b19607f89da930a667de5080d8f94539ba6"
     }
   ],
   "viewer": {
     "name": "CityJSON files",
-    "city": "Maricopa preview",
-    "location": "Maricopa County preview",
+    "city": "Maricopa County completed tiles",
+    "location": "Maricopa County completed tiles",
     "timeZone": "America/Phoenix",
     "center": [
-      -111.72335080476216,
-      33.42150105724565
+      -111.72429862780787,
+      33.42165787713824
     ],
-    "featuredTile": "432500_3698000",
-    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/04-az/04013-maricopa/county-preview",
-    "catalogue": "catalog/us/04-az/04013-maricopa/county-preview/catalogue.json"
+    "featuredTile": "432502_3698108",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/04-az/04013-maricopa/county-completed",
+    "catalogue": "catalog/us/04-az/04013-maricopa/county-completed/catalogue.json"
   },
-  "note": "One 500 m inspection cell with buildings, estimated trees, and terrain. Countywide processing continues.",
+  "note": "The county viewer includes 646 completed cells from 8 validated batches. Countywide processing continues.",
   "coverageFile": "coverage.geojson"
 }

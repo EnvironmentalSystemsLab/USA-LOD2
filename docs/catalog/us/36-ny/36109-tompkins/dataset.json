@@ -4,7 +4,7 @@
   "status": "sample",
   "epsg": 26918,
   "license": "ODbL-1.0",
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "verticalReference": "NAVD88 elevations in metres",
   "progress": {
     "footprintsQueued": 67238,
@@ -54,28 +54,49 @@
       "sha256": "2d39b9fa378fbf31fd66210c45e13bc5211f93c42ec106ee5524ee9c0cefa946"
     },
     {
-      "label": "County preview · Buildings",
+      "label": "County preview \u00b7 Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/buildings/376000_4698500.city.jsonl.gz",
       "bytes": 66464,
       "sha256": "cd31ba1b120d56e12de1a328ed1f0e8e25e998a8c81fc8882aafebcf75d2f1d5"
     },
     {
-      "label": "County preview · Vegetation",
+      "label": "County preview \u00b7 Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/vegetation/376000_4698500.city.jsonl.gz",
       "bytes": 219586,
       "sha256": "e52d3b38aa5fb222ef2270a9e1503e20db93e7812bb1435fa5aad8c67dc9bb93"
     },
     {
-      "label": "County preview · Terrain",
+      "label": "County preview \u00b7 Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-preview/terrain/376000_4698500.city.jsonl.gz",
       "bytes": 362426,
       "sha256": "39ebde000019891ff0c712582a0fdb4cfea340b23120704f0e2fc498c73dde5e"
+    },
+    {
+      "label": "Completed tiles \u00b7 Buildings",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-completed/buildings/376196_4698724.city.jsonl.gz",
+      "bytes": 67661,
+      "sha256": "f28865f551038ff0cc67226b5758f122ef1b09497ae25b7f4af6cf409a2ac077"
+    },
+    {
+      "label": "Completed tiles \u00b7 Vegetation",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-completed/vegetation/376196_4698724.city.jsonl.gz",
+      "bytes": 102149,
+      "sha256": "8dcbb9ec3b8d3a71aba146efa53f77f362796074f026d846a8d8838e44ee9921"
+    },
+    {
+      "label": "Completed tiles \u00b7 Terrain",
+      "format": "CityJSONSeq 2.0 (gzip)",
+      "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36109-tompkins/county-completed/terrain/376196_4698724.city.jsonl.gz",
+      "bytes": 172150,
+      "sha256": "a61c2d38db480b8ab6a20f8b1751d62aef69451ab8b08e08db3768249f79f85c"
     }
   ],
-  "note": "Ithaca has 83 CityJSONSeq cells with buildings, vegetation and terrain. The separate EnergyAtlas sample contains 55 buildings. County-wide processing is underway. A separate 500 m county preview is also available.",
+  "note": "The county viewer includes 489 completed cells from 8 validated batches. Countywide processing continues.",
   "coverageFile": "coverage.geojson",
   "sample": {
     "fitted": 40,
@@ -99,15 +120,15 @@
   },
   "previewViewer": {
     "name": "CityJSON files",
-    "city": "Tompkins preview",
-    "location": "Tompkins County preview",
+    "city": "Tompkins County completed tiles",
+    "location": "Tompkins County completed tiles",
     "timeZone": "America/New_York",
     "center": [
-      -76.50443094850628,
-      42.43120021729144
+      -76.50317156873784,
+      42.43242350652139
     ],
-    "featuredTile": "376000_4698500",
-    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/county-preview",
-    "catalogue": "catalog/us/36-ny/36109-tompkins/county-preview/catalogue.json"
+    "featuredTile": "376196_4698724",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36109-tompkins/county-completed",
+    "catalogue": "catalog/us/36-ny/36109-tompkins/county-completed/catalogue.json"
   }
 }
