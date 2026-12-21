@@ -128,12 +128,20 @@
             <option value="massing">Massing</option>
             <option value="confidence">Roof confidence</option>
             <option value="height">Building height</option>
+            <option value="cover" id="cover-mode" disabled>Ground cover</option>
             <option value="elevation" id="elevation-mode">Terrain elevation</option>
             <option value="roof">Roof source</option>
           </select></label>
           <div class="color-key">
             <div class="ramp" id="elevation-key" hidden><span id="elevation-min"></span><i></i><span id="elevation-max"></span></div>
             <div class="ramp" id="height-key" hidden>0 m<i></i><span id="height-max"></span></div>
+            <ul id="cover-key" class="legend" aria-label="Ground cover classes" hidden>
+              <li><i class="swatch cover-paved"></i>Paved</li>
+              <li><i class="swatch cover-open"></i>Open ground</li>
+              <li><i class="swatch cover-water"></i>Water</li>
+              <li><i class="swatch cover-built"></i>Built</li>
+              <li><i class="swatch cover-unknown"></i>Unknown</li>
+            </ul>
             <ul id="roof-key" class="legend" aria-label="Roof colors" hidden>
               <li><i class="swatch fitted-roof"></i>LiDAR-fitted</li>
               <li><i class="swatch inferred-roof"></i>Inferred</li>

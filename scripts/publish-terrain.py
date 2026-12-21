@@ -33,8 +33,14 @@ def convert(tile, epsg, size, source):
                   transform=dict(scale=[.001]*3, translate=[east, north, 0]),
                   metadata=dict(identifier=uid, geographicalExtent=bounds, title=source,
                                 referenceSystem=f"https://www.opengis.net/def/crs/EPSG/0/{epsg}"))
+    attributes = dict(gridSpacing=tile["spacing"], estimatedVertices=tile["estimatedVertices"])
+    cover = tile.get("cover", [])
+    if cover:
+        if len(cover) != len(faces) or any(type(code) is not int or not 0 <= code <= 4 for code in cover):
+            raise ValueError("Invalid ground cover face classes")
+        attributes["groundCoverPerTriangle"] = [cover]
     relief = dict(type="TINRelief", geographicalExtent=bounds,
-                  attributes=dict(gridSpacing=tile["spacing"], estimatedVertices=tile["estimatedVertices"]),
+                  attributes=attributes,
                   geometry=[dict(type="CompositeSurface", lod="1", boundaries=[[tri] for tri in faces])])
     feature = dict(type="CityJSONFeature", id=uid, vertices=encoded, CityObjects={uid: relief})
     data = gzip.compress(line(header) + line(feature), compresslevel=6, mtime=0)

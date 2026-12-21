@@ -77,6 +77,8 @@ python3 scripts/publish-vegetation.py trees IthacaFootprintData.geojson original
 
 ### Terrain examples and source data
 
+For classified terrain, choose **Ground cover** in the 3D color menu. The viewer reads EnergyAtlas’s per-triangle classes for paved ground, open ground, water, built surfaces and unknown ground. Terrain elevation remains available for both classified and unclassified tiles.
+
 The [terrain catalog](catalog/us/36-ny/36109-tompkins/ithaca/terrain/) covers all 83 Ithaca cells. EnergyAtlas reconstructed a 3 m grid using USGS 3DEP NY_FingerLakes_1_2020 ground and water returns (classes 2 and 9) with 45 m of context around each cell. Areas without nearby support remain open. Each file contains a CityJSONSeq 2.0 `TINRelief` with triangle indices in a `CompositeSurface`.
 
 The grid uses projected coordinates (EPSG:6347 horizontally and NAVD88 in metres vertically). The conversion from cached EPSG:26918 coordinates used an approximate datum transformation with no horizontal shift because local correction grids were unavailable. Allow for horizontal uncertainty when comparing these examples with survey data.

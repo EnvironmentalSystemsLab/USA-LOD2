@@ -260,6 +260,8 @@ function inspect(panel, mesh, header, toWgs84) {
 export function terrainGeometry({ header, features }, origin) {
   const positions = [];
   const indices = [];
+  const cover = [];
+  let classified = false;
   let low = Infinity, high = -Infinity;
   for (const feature of features) {
     const start = positions.length / 3;
@@ -271,14 +273,20 @@ export function terrainGeometry({ header, features }, origin) {
     }
     for (const relief of Object.values(feature.CityObjects)) {
       if (relief.type !== "TINRelief") continue;
-      for (const surface of relief.geometry ?? []) {
+      for (const [index, surface] of (relief.geometry ?? []).entries()) {
         if (!["CompositeSurface", "MultiSurface"].includes(surface.type)) continue;
-        for (const rings of surface.boundaries) {
+        const codes = relief.attributes?.groundCoverPerTriangle?.[index];
+        const labeled = Array.isArray(codes) && codes.length === surface.boundaries.length;
+        for (const [face, rings] of surface.boundaries.entries()) {
           if (rings.length !== 1 || rings[0].length !== 3 ||
               rings[0].some((i) => !Number.isInteger(i) || i < 0 || i >= feature.vertices.length)) {
             throw new Error("Invalid terrain triangle");
           }
           for (const i of rings[0]) indices.push(start + i);
+          const code = labeled ? codes[face] : 0;
+          const valid = Number.isInteger(code) && code >= 0 && code <= 4;
+          classified ||= valid && labeled;
+          cover.push(valid ? code : 0);
         }
       }
     }
@@ -297,7 +305,20 @@ export function terrainGeometry({ header, features }, origin) {
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.userData = { min, max, faces: indices.length / 3 };
-  return geometry;
+  if (!classified) return geometry;
+
+  // Preserve smooth geometric normals, but keep class colors flat across each triangle.
+  const expanded = geometry.toNonIndexed();
+  geometry.dispose();
+  const palette = ["#9a9a94", "#66666d", "#a4bf7b", "#4897bb", "#b58b70"].map((hex) => new Color(hex));
+  const coverColors = new Float32Array(cover.length * 9);
+  for (const [face, code] of cover.entries()) {
+    for (let vertex = 0; vertex < 3; vertex++) palette[code].toArray(coverColors, face * 9 + vertex * 3);
+  }
+  expanded.setAttribute("elevationColor", expanded.getAttribute("color"));
+  expanded.setAttribute("coverColor", new Float32BufferAttribute(coverColors, 3));
+  expanded.userData = { ...geometry.userData, classified: true };
+  return expanded;
 }
 
 // Only shadows are drawn on this interpolated surface. The source coordinates stay intact.
@@ -523,9 +544,14 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     if (ground) ground.material.opacity = document.documentElement.dataset.theme === "dark" ? .68 : .26;
     if (land) {
       const elevation = mode === "elevation";
-      land.material.color.copy(elevation ? new Color("#ffffff") : color("--terrain"));
-      if (land.material.vertexColors !== elevation) {
-        land.material.vertexColors = elevation;
+      const cover = mode === "cover" && land.geometry.userData.classified;
+      const colored = Boolean(elevation || cover);
+      if (land.geometry.userData.classified) {
+        land.geometry.setAttribute("color", land.geometry.getAttribute(cover ? "coverColor" : "elevationColor"));
+      }
+      land.material.color.copy(colored ? new Color("#ffffff") : color("--terrain"));
+      if (land.material.vertexColors !== colored) {
+        land.material.vertexColors = colored;
         land.material.needsUpdate = true;
       }
     }

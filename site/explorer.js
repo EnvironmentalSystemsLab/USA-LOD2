@@ -342,7 +342,7 @@ async function start() {
       sunTime = time.value;
       syncTime();
     }
-    if (event.target === $("show-terrain") && !event.target.checked && $("mode").value === "elevation") {
+    if (event.target === $("show-terrain") && !event.target.checked && ["elevation", "cover"].includes($("mode").value)) {
       $("mode").value = "massing";
       updateMode();
     }
@@ -363,11 +363,11 @@ async function start() {
   function updateMode() {
     const mode = $("mode").value;
     $("confidence-summary").setAttribute("aria-pressed", String(mode === "confidence"));
-    if (mode === "elevation" && !$("show-terrain").checked) {
+    if (["elevation", "cover"].includes(mode) && !$("show-terrain").checked) {
       $("show-terrain").checked = true;
       preview?.customize(settings());
     }
-    for (const key of ["massing", "roof", "height", "confidence", "elevation"]) $(key + "-key").hidden = mode !== key;
+    for (const key of ["massing", "roof", "height", "confidence", "elevation", "cover"]) $(key + "-key").hidden = mode !== key;
     preview?.recolor(mode);
   }
   $("mode").addEventListener("change", updateMode);
@@ -563,14 +563,16 @@ async function start() {
       const relief = preview.terrain;
       $("terrain-toggle").hidden = !relief;
       $("elevation-mode").disabled = !relief;
+      $("cover-mode").disabled = !relief?.classified;
+      if ((!relief && $("mode").value === "elevation") || (!relief?.classified && $("mode").value === "cover")) {
+        $("mode").value = "massing";
+        updateMode();
+      }
       if (relief) {
         $("elevation-min").textContent = relief.min + " m";
         $("elevation-max").textContent = relief.max + " m";
         $("terrain-info").textContent = relief.min + "–" + relief.max + " m · " +
           format(relief.faces) + " triangles";
-      } else if ($("mode").value === "elevation") {
-        $("mode").value = "massing";
-        updateMode();
       }
       for (const [level, count] of Object.entries(preview.confidenceCounts)) {
         $(level + "-count").textContent = format(count) + " " + level;

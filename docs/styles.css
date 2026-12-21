@@ -477,3 +477,12 @@ dialog::backdrop { background: #0007; }
   .map-actions button { padding-inline: 5px; }
   #map-title { font-size: 13px; }
 }
+
+.cover-paved { background: #66666d; }
+.cover-open { background: #a4bf7b; }
+.cover-water { background: #4897bb; }
+.cover-built { background: #b58b70; }
+.cover-unknown { background: #9a9a94; }
+@media (max-width: 760px) {
+  #cover-key { font-size: 10px; gap: 3px 8px; }
+}

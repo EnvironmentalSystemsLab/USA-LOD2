@@ -57,3 +57,20 @@ test("downloads preserve exactly the requested compressed layers", async () => {
   await assert.rejects(tileFile(tile, []), /Missing layer/);
   await assert.rejects(tileFile({ id }, ["terrain"]), /Missing layer/);
 });
+
+test("classified relief keeps separate colors on adjacent faces that share ground vertices", () => {
+  const header = { transform: { scale: [1, 1, 1], translate: [0, 0, 0] } };
+  const relief = { type: "TINRelief", attributes: { groundCoverPerTriangle: [[1, 3]] },
+    geometry: [{ type: "CompositeSurface", boundaries: [[[0, 1, 2]], [[1, 3, 2]]] }] };
+  const features = [{ vertices: [[0, 0, 0], [1, 0, 0], [0, 1, 1], [1, 1, 1]], CityObjects: { relief } }];
+  const geometry = terrainGeometry({ header, features }, [0, 0, 0]);
+  assert.equal(geometry.userData.classified, true);
+  assert.equal(geometry.userData.faces, 2);
+  assert.equal(geometry.index, null);
+  const color = geometry.getAttribute("coverColor").array;
+  assert.deepEqual(color.slice(0, 3), color.slice(3, 6));
+  assert.deepEqual(color.slice(9, 12), color.slice(12, 15));
+  assert.notDeepEqual(color.slice(0, 3), color.slice(9, 12));
+  assert.equal(geometry.getAttribute("elevationColor").count, 6);
+  geometry.dispose();
+});
