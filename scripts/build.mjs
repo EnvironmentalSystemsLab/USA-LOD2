@@ -130,7 +130,7 @@ await cp("CITATION.txt", join(output, "citation.txt"));
 await cp("LICENSE", join(output, "license.txt"));
 await cp("licenses/data-notice.txt", join(output, "data-notice.txt"));
 const softwareLicenses = [["USA-LOD2", "LICENSE"],
-  ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "internmap", "three", "suncalc", "fflate"].map((name) => [name, join("node_modules", name, "LICENSE")]),
+  ...["d3-geo", "d3-scale-chromatic", "d3-color", "d3-interpolate", "d3-array", "d3-selection", "d3-zoom", "d3-dispatch", "d3-drag", "d3-ease", "d3-timer", "d3-transition", "internmap", "three", "suncalc", "fflate"].map((name) => [name, join("node_modules", name, "LICENSE")]),
   ["Proj4js", "node_modules/proj4/LICENSE.md"],
   ["wkt-parser", "node_modules/wkt-parser/LICENSE.md"],
   ["mgrs", "node_modules/mgrs/license.md"],

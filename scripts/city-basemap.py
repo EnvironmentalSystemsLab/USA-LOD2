@@ -47,7 +47,7 @@ def main():
         for line in parts(geom, "LineString"):
             target.append(coords(line.simplify(.00005)))
             name = record.FULLNAME
-            if name and line.length > .009 and (name not in streets or line.length > streets[name].length):
+            if name and (name not in streets or line.length > streets[name].length):
                 streets[name] = line
     water = unary_union([geom for _, geom in clip(args.water, bounds)]).simplify(.00004)
     polygons = []
@@ -55,12 +55,16 @@ def main():
         # D3 spherical projection expects clockwise exterior rings.
         polygon = orient(polygon, sign=-1)
         polygons.append([coords(polygon.exterior), *map(coords, polygon.interiors)])
-    labels = []
+    labels, search = [], []
     for name, line in sorted(streets.items(), key=lambda item: -item[1].length):
         point = line.interpolate(.5, normalized=True)
-        labels.append([name, [round(point.x, 5), round(point.y, 5)]])
+        entry = [name, [round(point.x, 5), round(point.y, 5)]]
+        search.append(entry)
+        if line.length > .009:
+            labels.append(entry)
     layers = {
         "labels": labels,
+        "search": search,
         "water": {"type": "MultiPolygon", "coordinates": polygons},
         "roads": {"type": "MultiLineString", "coordinates": roads},
         "major": {"type": "MultiLineString", "coordinates": major},

@@ -9,8 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23007aff' d='M12 1L23 7V17L12 23L1 17V7Z'/%3E%3Cpath stroke='white' stroke-width='1.5' fill='none' d='M1 7L12 13L23 7M12 13V23'/%3E%3C/svg%3E">
   <link id="catalog-data" rel="preload" href="./catalog.json?v=b6d1f52093ea" as="fetch" crossorigin>
   <link rel="license" href="./license.txt">
-  <link rel="stylesheet" href="./styles.css?v=59c75325eb5d">
-  <script type="module" src="./explorer-6FPSCFUY.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=b01b569f0e5a">
+  <script type="module" src="./explorer-ZSBLQ56J.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -48,7 +48,7 @@
               <details id="tile-picker" class="popover">
                 <summary><svg class="icon grid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tile map<span id="tile-label"></span></summary>
                 <div class="sheet">
-                  <label for="city-tile">500 m tiles</label>
+                  <label for="city-tile">Tiles</label>
                   <select id="city-tile"></select>
                   <div id="tile-map"></div>
                   <div class="ramp"><span>1</span><i></i><span id="tile-max"></span> buildings</div>
@@ -170,8 +170,24 @@
                 <button type="button" class="primary-action" id="open-tile" hidden>Open 3D</button>
               </div>
             </div>
+            <div id="grid-search" class="grid-search" hidden>
+              <form id="place-search" role="search">
+                <label class="sr-only" for="place-query">Find a street, latitude and longitude, or tile ID</label>
+                <input id="place-query" type="search" placeholder="Street, lat/long, or tile ID" autocomplete="off" required>
+                <button type="submit">Find</button>
+              </form>
+              <div id="place-results"></div>
+              <div id="place-status" role="status"></div>
+            </div>
             <div class="map-stage" id="map-stage">
               <canvas id="map" aria-label="Coverage map. Use the county list for keyboard selection." role="img"></canvas>
+              <div id="grid-controls" class="grid-controls floating" role="group" aria-label="Tile map controls" hidden>
+                <button type="button" id="grid-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" id="grid-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" id="grid-fit" aria-label="Fit all tiles" title="Fit all tiles">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg>
+                </button>
+              </div>
               <span id="tooltip" class="tooltip" hidden></span>
             </div>
             <div class="map-footer">
@@ -188,7 +204,7 @@
             </div>
           </div>
           <aside class="sidebar" id="grid-sidebar" aria-label="City tiles" hidden>
-            <h2>500 m tiles</h2>
+            <h2 id="grid-size">Tiles</h2>
             <p id="grid-status" role="status"></p>
             <div id="grid-info" hidden>
               <label for="grid-select">Selected tile</label>

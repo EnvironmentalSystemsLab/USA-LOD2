@@ -1,3 +1,5 @@
+import { select } from "d3-selection";
+import { zoom, zoomIdentity } from "d3-zoom";
 import { setMapLink } from "./map-link.js";
 import { mountDownload } from "./downloads.js";
 import { interpolateTurbo } from "d3-scale-chromatic";
@@ -116,6 +118,139 @@ async function start() {
   let ratio = 1;
   let outline = [];
   let extent = [];
+  let gridProjection;
+  let gridTransform = zoomIdentity;
+  let searchPin;
+  let drawPending = false;
+  const gridCanvas = select(canvas);
+  const maxGridZoom = 24;
+  const mapZoom = zoom()
+    .filter((event) => gridMode && Boolean(city) && !event.button && (!event.ctrlKey || event.type === "wheel"))
+    .extent(() => [[0, 0], [mapWidth, mapHeight]])
+    .scaleExtent([1, maxGridZoom])
+    .clickDistance(4)
+    .on("start", ({ sourceEvent }) => {
+      if (sourceEvent?.type === "mousedown" || sourceEvent?.type === "touchstart") canvas.classList.add("dragging");
+    })
+    .on("end", () => canvas.classList.remove("dragging"))
+    .on("zoom", ({ transform }) => {
+      gridTransform = transform;
+      if (!gridMode || !city) return;
+      $("tooltip").hidden = true;
+      hoveredTile = undefined;
+      $("grid-zoom-in").disabled = transform.k >= maxGridZoom;
+      $("grid-zoom-out").disabled = transform.k <= 1;
+      if (!drawPending) {
+        drawPending = true;
+        requestAnimationFrame(() => {
+          drawPending = false;
+          draw();
+        });
+      }
+    });
+  // Keep double-click available for opening a tile in 3D.
+  gridCanvas.call(mapZoom).on("dblclick.zoom", null);
+  const centerMap = () => [mapWidth / 2, mapHeight / 2];
+  $("grid-zoom-in").addEventListener("click", () => gridCanvas.call(mapZoom.scaleBy, 1.6));
+  $("grid-zoom-out").addEventListener("click", () => gridCanvas.call(mapZoom.scaleBy, 1 / 1.6));
+  function fitGrid() {
+    searchPin = undefined;
+    $("place-status").textContent = "";
+    $("place-results").replaceChildren();
+    gridCanvas.call(mapZoom.transform, zoomIdentity);
+  }
+  $("grid-fit").addEventListener("click", fitGrid);
+  canvas.addEventListener("keydown", (event) => {
+    if (!gridMode || !city) return;
+    const offsets = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] };
+    if (offsets[event.key]) {
+      const [x, y] = offsets[event.key];
+      gridCanvas.call(mapZoom.translateBy, x / gridTransform.k, y / gridTransform.k);
+    } else if (["+", "=", "-"].includes(event.key)) {
+      gridCanvas.call(mapZoom.scaleBy, event.key === "-" ? 1 / 1.6 : 1.6);
+    } else if (event.key === "Home") {
+      fitGrid();
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
+
+  function showGridControls(visible) {
+    $("grid-search").hidden = $("grid-controls").hidden = !visible;
+    canvas.toggleAttribute("data-interactive", visible);
+    canvas.tabIndex = visible ? 0 : -1;
+  }
+  const streetKey = (name) => normalize(name).replace(/[^a-z0-9 ]/g, " ").trim()
+    .replace(/\b(street|avenue|road|drive|lane|boulevard|court|place|way|parkway)\b/g, (suffix) => ({
+      street: "st", avenue: "ave", road: "rd", drive: "dr", lane: "ln", boulevard: "blvd",
+      court: "ct", place: "pl", way: "way", parkway: "pkwy",
+    })[suffix]).replace(/\s+/g, " ");
+
+  function showMapResult(point, description) {
+    searchPin = point;
+    $("place-results").replaceChildren();
+    const [x, y] = gridProjection(point);
+    const tile = tileAt(x, y)?.tile;
+    if (tile) selectCell(tile);
+    $("place-status").textContent = tile ? description : description + " · No published tile at this point.";
+    const scale = Math.max(gridTransform.k, 5);
+    const [cx, cy] = centerMap();
+    gridCanvas.call(mapZoom.transform, zoomIdentity.translate(cx - x * scale, cy - y * scale).scale(scale));
+  }
+
+  $("place-search").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!gridMode || !city || !gridProjection) return;
+    const query = $("place-query").value.trim();
+    const results = $("place-results");
+    const status = $("place-status");
+    results.replaceChildren();
+    searchPin = undefined;
+    const cell = city.tiles.find(({ id }) => id === query);
+    if (cell) {
+      showMapResult([cell.location.lon, cell.location.lat], "Tile " + cell.id);
+      return;
+    }
+    const coords = /^(-?\d+(?:\.\d+)?)[, ]+\s*(-?\d+(?:\.\d+)?)$/.exec(query);
+    if (coords) {
+      const lat = Number(coords[1]);
+      const lon = Number(coords[2]);
+      const point = [lon, lat];
+      const [x, y] = gridProjection(point);
+      if (Math.abs(lat) < 90 && Math.abs(lon) <= 180 && x >= -mapWidth && x <= mapWidth * 2 &&
+          y >= -mapHeight && y <= mapHeight * 2) {
+        showMapResult(point, `${lat.toFixed(5)}, ${lon.toFixed(5)}`);
+      } else {
+        status.textContent = "Those coordinates are outside this map.";
+        draw();
+      }
+      return;
+    }
+    const houseNumber = /^\d+[a-z]?\s+/i.exec(query);
+    const needle = streetKey(query.replace(/^\d+[a-z]?\s+/i, "").split(",")[0]);
+    const streets = city.basemap?.search ?? city.basemap?.labels ?? [];
+    const matches = streets.filter(([name]) => needle && streetKey(name).includes(needle))
+      .sort(([a], [b]) => Number(streetKey(b) === needle) - Number(streetKey(a) === needle) || a.localeCompare(b))
+      .slice(0, 8);
+    const choose = ([name, point]) => showMapResult(point, name + (houseNumber ? " · Street match only" : " · Approximate street location"));
+    if (matches.length === 1) {
+      choose(matches[0]);
+    } else if (matches.length > 1) {
+      status.textContent = houseNumber ? "Choose a street. House numbers aren’t indexed." : "Choose a matching street.";
+      for (const match of matches) {
+        const button = elem("button", match[0]);
+        button.type = "button";
+        button.addEventListener("click", () => choose(match));
+        results.append(button);
+      }
+      draw();
+    } else {
+      status.textContent = "No matching street. Try a street name, latitude and longitude, or tile ID.";
+      draw();
+    }
+  });
+
   for (const state of states) {
     const option = elem("option", state.properties.name);
     option.value = state.id;
@@ -260,6 +395,12 @@ async function start() {
     tileShapes = [];
     hoveredTile = undefined;
     gridMode = false;
+    showGridControls(false);
+    gridCanvas.call(mapZoom.transform, zoomIdentity);
+    $("place-query").value = "";
+    $("place-status").textContent = "";
+    $("place-results").replaceChildren();
+    searchPin = gridProjection = undefined;
     contextPaths = null;
     $("grid-sidebar").hidden = true;
     $("county-sidebar").hidden = false;
@@ -318,6 +459,10 @@ async function start() {
       $("city-controls").hidden = grid;
       const tile = tiles.find((item) => item.id === (requestedTile ?? source.featuredTile)) ?? tiles[0];
       if (grid) {
+        $("grid-size").textContent = `${tiles[0].size} m tiles`;
+        $("grid-zoom-out").disabled = true;
+        $("grid-zoom-in").disabled = false;
+        showGridControls(true);
         $("grid-info").hidden = false;
         $("grid-status").textContent = "Choose a cell on the map or from the list.";
         $("grid-max").textContent = format(tiles[0].buildings.count);
@@ -524,15 +669,19 @@ async function start() {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, mapWidth, mapHeight);
     ctx.lineJoin = "round";
+    const view = gridMode ? gridTransform : zoomIdentity;
+    ctx.save();
+    ctx.translate(view.x, view.y);
+    ctx.scale(view.k, view.k);
     if (contextPaths) {
       ctx.fillStyle = color("untracked");
       ctx.fill(contextPaths.water);
       ctx.strokeStyle = color("subtle");
       ctx.globalAlpha = .32;
-      ctx.lineWidth = gridMode ? 1 : .45;
+      ctx.lineWidth = gridMode ? 1 / view.k : .45;
       ctx.stroke(contextPaths.roads);
       ctx.globalAlpha = .55;
-      ctx.lineWidth = gridMode ? 2 : .8;
+      ctx.lineWidth = gridMode ? 2 / view.k : .8;
       ctx.stroke(contextPaths.major);
       ctx.globalAlpha = 1;
     }
@@ -543,19 +692,21 @@ async function start() {
       ctx.fill(path);
       ctx.globalAlpha = .65;
       ctx.strokeStyle = color("subtle");
-      ctx.lineWidth = .8;
+      ctx.lineWidth = .8 / view.k;
       ctx.stroke(path);
     }
     ctx.globalAlpha = 1;
     for (const { tile, path } of tileShapes) {
       if (tile.id !== city?.active?.id && tile.id !== hoveredTile) continue;
       ctx.strokeStyle = color("paper");
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 5 / view.k;
       ctx.stroke(path);
       ctx.strokeStyle = color(tile.id === city.active?.id ? "accent" : "ink");
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3 / view.k;
       ctx.stroke(path);
     }
+    ctx.restore();
+    ctx.globalAlpha = 1;
     if (gridMode && contextPaths) {
       ctx.save();
       ctx.font = "600 11px Open Sans, sans-serif";
@@ -565,7 +716,8 @@ async function start() {
       ctx.fillStyle = color("subtle");
       ctx.globalAlpha = .9;
       const drawn = [];
-      for (const [label, [x, y]] of contextPaths.labels) {
+      for (const [label, point] of contextPaths.labels) {
+        const [x, y] = view.apply(point);
         const half = ctx.measureText(label).width / 2;
         if (x < half + 8 || x > mapWidth - half - 8 || y < 16 || y > mapHeight - 8) continue;
         if (drawn.some(([cx, cy]) => Math.abs(cx - x) < 144 && Math.abs(cy - y) < 84)) continue;
@@ -574,6 +726,16 @@ async function start() {
         drawn.push([x, y]);
       }
       ctx.restore();
+    }
+    if (gridMode && searchPin && gridProjection) {
+      const [x, y] = view.apply(gridProjection(searchPin));
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = color("accent");
+      ctx.fill();
+      ctx.strokeStyle = color("paper");
+      ctx.lineWidth = 2;
+      ctx.stroke();
     }
     const colors = Object.fromEntries(Object.keys(labels).map((key) => [key, color(key)]));
     const countyLine = color("county-line");
@@ -645,15 +807,19 @@ async function start() {
     const padding = city ? (gridMode ? 22 : 10) : Math.min(36, mapWidth * .065);
     const fit = [[padding, padding], [mapWidth - padding, mapHeight - padding]];
     canvas.setAttribute("aria-label", city
-      ? "City building tile map. Use the tile list for keyboard selection."
+      ? gridMode ? "Tile map. Arrow keys pan, plus and minus zoom, Home fits all tiles." : "City building tile map."
       : "Coverage map. Use the county list for keyboard selection.");
     $("coverage-legend").hidden = !!city;
-    $("map-note").textContent = city ? (city.basemap ? "Streets & water · U.S. Census 2025" : "500 m grid") : "2025 Census boundaries";
+    $("map-note").textContent = city ? (city.basemap ? "Streets & water · U.S. Census 2025" : `${city.tiles[0].size} m grid`) : "2025 Census boundaries";
     tileShapes = [];
     contextPaths = null;
     if (city) {
       const tiles = city.tiles.map((tile) => ({ tile, feature: rewind(tile.feature) }));
       const projection = geoMercator().fitExtent(fit, collection(tiles.map(({ feature }) => feature)));
+      if (gridMode) {
+        gridProjection = projection;
+        mapZoom.translateExtent([[-mapWidth, -mapHeight], [mapWidth * 2, mapHeight * 2]]);
+      }
       const path = geoPath(projection);
       if (city.basemap) {
         contextPaths = Object.fromEntries(["water", "roads", "major"].map(
@@ -666,7 +832,7 @@ async function start() {
       mapShapes = [];
       outline = extent = markers = [];
       $("map-title").textContent = city.source.location + " · " + city.tiles.length + " tiles";
-      $("map-description").textContent = "Select a tile for downloads. Double-click it or choose Open 3D.";
+      $("map-description").textContent = gridMode ? "Drag to pan. Scroll or pinch to zoom. Double-click a tile to open 3D." : "Select a tile to open it in 3D.";
       draw();
       return;
     }
@@ -702,12 +868,22 @@ async function start() {
     draw();
   }
 
+  function tileAt(x, y) {
+    ctx.save();
+    ctx.resetTransform();
+    const shape = tileShapes.find(({ bounds: [[x0, y0], [x1, y1]], path }) =>
+      x >= x0 && x <= x1 && y >= y0 && y <= y1 && ctx.isPointInPath(path, x, y));
+    ctx.restore();
+    return shape;
+  }
+
   function locate(event) {
     const rect = canvas.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
+    if (city) return tileAt(...(gridMode ? gridTransform : zoomIdentity).invert([x, y]));
     const distance = ({ center }) => Math.hypot(center[0] - x, center[1] - y);
-    const marker = !city && (markers.filter((item) => distance(item) <= 10).sort((a, b) => distance(a) - distance(b))[0]
+    const marker = (markers.filter((item) => distance(item) <= 10).sort((a, b) => distance(a) - distance(b))[0]
       ?? markers.find(({ labelBox }) => {
         if (!labelBox) return false;
         const [left, top, width, height] = labelBox;
@@ -716,13 +892,14 @@ async function start() {
     if (marker) return marker;
     ctx.save();
     ctx.resetTransform();
-    const shape = (city ? tileShapes : mapShapes).find(({ bounds: [[x0, y0], [x1, y1]], path }) =>
+    const shape = mapShapes.find(({ bounds: [[x0, y0], [x1, y1]], path }) =>
       x >= x0 && x <= x1 && y >= y0 && y <= y1 && ctx.isPointInPath(path, x, y));
     ctx.restore();
     return shape;
   }
 
   canvas.addEventListener("pointermove", (event) => {
+    if (canvas.classList.contains("dragging")) return;
     const hit = locate(event);
     const county = hit?.county;
     const tile = hit?.tile;
@@ -765,7 +942,7 @@ async function start() {
   canvas.addEventListener("dblclick", (event) => {
     if (!gridMode) return;
     const tile = locate(event)?.tile;
-    if (tile) openModel(selected, tile.id);
+    if (tile) openModel(selected, tile.id, city.isPreview);
   });
   $("city-tile").addEventListener("change", (event) => {
     if (city) chooseTile(city.tiles.find((tile) => tile.id === event.target.value));

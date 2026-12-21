@@ -376,3 +376,19 @@ h2 { font-size: 1rem; margin: 0; font-weight: 700; }
   #tile-links .save-layers, #tile-links summary { min-height: 48px; }
   .layer-list { max-height: 65dvh; overflow-y: auto; }
 }
+
+
+#map[data-interactive] { touch-action: none; cursor: grab; }
+#map[data-interactive].dragging { cursor: grabbing !important; }
+#map[data-interactive]:focus-visible { outline-offset: -3px; }
+.grid-controls { position: absolute; right: 12px; bottom: 12px; display: grid; z-index: 2; }
+.grid-controls button { display: grid; place-items: center; width: 42px; height: 42px; font-size: 22px; }
+.grid-controls button + button { border-top: 1px solid var(--line); }
+.grid-controls button:hover, .grid-controls button:focus-visible { color: var(--link); }
+.grid-search { padding: .5rem 1rem; border-top: 1px solid var(--line); }
+#place-search { display: flex; gap: .5rem; }
+#place-query { box-sizing: border-box; flex: 1; min-width: 0; padding: .45rem .6rem; color: var(--ink); background: var(--map); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+#place-search button, #place-results button { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 6px; }
+#place-results { display: flex; flex-wrap: wrap; gap: .35rem; }
+#place-results button, #place-status:not(:empty) { margin-top: .35rem; font-size: .8rem; }
+#place-search button:hover, #place-results button:hover { color: var(--link); border-color: var(--link); }
