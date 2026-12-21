@@ -15,6 +15,7 @@ assert(allCounties.size === countyShape.features.length, "Duplicate county GEOID
 assert(countyShape.features.every((feature) => allStates.has(feature.id.slice(0, 2))), "County without state geometry");
 
 const entries = [];
+const repositoryOnly = new Set();
 const catalog = "catalog/us";
 for (const state of await readdir(catalog, { withFileTypes: true })) {
   if (!state.isDirectory()) continue;
@@ -102,7 +103,26 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
     const areas = entry.coverageFile ? await readJson(join(directory, entry.coverageFile)) : null;
     if (areas) assert(areas.type === "FeatureCollection" && Array.isArray(areas.features),
       `Invalid coverage geometry in ${path}`);
-    entries.push({ ...entry, path, areas });
+    const downloadCatalogues = [];
+    for (const folder of await readdir(directory, { withFileTypes: true })) {
+      if (!folder.isDirectory() || !/^[a-z0-9-]+$/.test(folder.name)) continue;
+      const base = join(directory, folder.name);
+      const filename = join(base, "catalogue.json");
+      if (!(await stat(filename).catch(error => {
+        if (error.code !== "ENOENT") throw error;
+      }))) continue;
+      const data = await readJson(filename);
+      if (data.format !== "CityJSONSeq 2.0" || !Array.isArray(data.tiles)) continue;
+      const view = entry.viewer?.catalogue === filename ? "model"
+        : entry.previewViewer?.catalogue === filename ? "preview" : null;
+      const repoOnly = data.dataset?.downloadOnly === true;
+      assert(!repoOnly || !view, "A viewer cannot use a repository-only catalog: " + filename);
+      if (repoOnly) repositoryOnly.add(base);
+      downloadCatalogues.push({ path: filename, title: data.dataset?.title || folder.name, view, repoOnly });
+    }
+    const priority = { model: 0, preview: 1 };
+    downloadCatalogues.sort((a, b) => (priority[a.view] ?? 2) - (priority[b.view] ?? 2));
+    entries.push({ ...entry, path, areas, downloadCatalogues });
   }
 }
 assert(new Set(entries.map(({ geoid }) => geoid)).size === entries.length, "Duplicate catalog GEOID");
@@ -116,7 +136,7 @@ for (const name of ["index.html", "styles.css", "assets", "geo", "samples"]) {
     await cp(path, join(output, name), { recursive: true });
   }
 }
-await cp("catalog", join(output, "catalog"), { recursive: true });
+await cp("catalog", join(output, "catalog"), { recursive: true, filter: path => !repositoryOnly.has(path) });
 // Keep previously published terrain links working after the county catalog migration.
 const ithacaPath = "catalog/us/36-ny/36109-tompkins/ithaca";
 const ithaca = await readJson(join(ithacaPath, "catalogue.json"));

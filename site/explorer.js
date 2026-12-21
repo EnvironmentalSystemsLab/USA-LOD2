@@ -1,3 +1,4 @@
+import { downloadIndex } from "./download-index.js";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
 import { setMapLink } from "./map-link.js";
@@ -262,6 +263,18 @@ async function start() {
   $("load-status").hidden = true;
   $("explorer").hidden = false;
 
+  const countyDialog = $("county-sidebar");
+  const feedback = $("place-feedback");
+  new MutationObserver(() => {
+    feedback.hidden = !$("place-status").textContent && !$("place-results").childElementCount;
+  }).observe(feedback, { childList: true, subtree: true, characterData: true });
+  $("show-info").addEventListener("click", () => $("site-info").showModal());
+  $("show-counties").addEventListener("click", () => {
+    listing();
+    details();
+    countyDialog.showModal();
+  });
+
   const featuredCounty = counties.find((county) => entries.get(county.id)?.viewer);
   const sceneMode = (enabled) => {
     $("coverage").hidden = enabled;
@@ -359,7 +372,7 @@ async function start() {
   }
   $("mode").addEventListener("change", updateMode);
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || $("site-info").open || countyDialog.open) return;
     const layers = document.querySelector(".layer-picker[open]");
     if (layers) {
       layers.open = false;
@@ -403,8 +416,7 @@ async function start() {
     searchPin = gridProjection = undefined;
     contextPaths = null;
     $("grid-sidebar").hidden = true;
-    $("county-sidebar").hidden = false;
-    $("open-tile").hidden = true;
+    if (countyDialog.open) countyDialog.close();
     $("grid-key").hidden = true;
     $("tile-links").replaceChildren();
     $("grid-downloads").replaceChildren();
@@ -425,8 +437,6 @@ async function start() {
     $("grid-nav").disabled = $("model-nav").disabled = false;
     sceneMode(!grid);
     $("grid-sidebar").hidden = !grid;
-    $("county-sidebar").hidden = grid;
-    $("national").hidden = true;
     $("grid-info").hidden = true;
     $("grid-status").textContent = "Loading city tiles…";
     $("explore-city").hidden = true;
@@ -467,7 +477,6 @@ async function start() {
         $("grid-status").textContent = "Choose a cell on the map or from the list.";
         $("grid-max").textContent = format(tiles[0].buildings.count);
         $("grid-key").hidden = false;
-        $("open-tile").hidden = false;
         selectCell(tile, false);
         drawMap();
       } else {
@@ -989,9 +998,7 @@ async function start() {
   $("grid-select").addEventListener("change", (event) => {
     selectCell(city.tiles.find((tile) => tile.id === event.target.value));
   });
-  for (const key of ["open-tile", "grid-open"]) {
-    $(key).addEventListener("click", () => openModel(selected, city.active.id));
-  }
+  $("grid-open").addEventListener("click", () => openModel(selected, city.active.id));
   $("grid-nav").disabled = !featuredCounty;
   $("grid-nav").addEventListener("click", () => {
     if (gridMode) return;
@@ -1008,7 +1015,14 @@ async function start() {
     else openModel(lastModel?.county ?? featuredCounty, lastModel?.tile, lastModel?.isPreview);
   });
   $("coverage-nav").addEventListener("click", () => navigate("#coverage"));
-  region.addEventListener("change", () => navigate(region.value ? stateLink(region.value) : "#coverage"));
+  region.addEventListener("change", () => {
+    const directoryOpen = countyDialog.open;
+    navigate(region.value ? stateLink(region.value) : "#coverage");
+    if (directoryOpen) {
+      countyDialog.showModal();
+      region.focus();
+    }
+  });
   tracked.addEventListener("change", listing);
   search.addEventListener("input", listing);
   search.addEventListener("keydown", (event) => {
@@ -1017,6 +1031,8 @@ async function start() {
       if (first) navigate(countyLink(first));
     }
   });
+  const dataIndex = downloadIndex({ get: $, elem, link, entries, counties: byId, states, labels, modelLink, navigate });
+  $("data-nav").addEventListener("click", () => navigate("#downloads" + (selected ? "&county=" + selected.id : "")));
   function deepLink() {
     const params = new URLSearchParams(location.hash.slice(1));
     selected = byId.get(params.get("county"));
@@ -1024,6 +1040,18 @@ async function start() {
     const isPreview = params.get("preview") === "1" && !!viewerFor(selected, true);
     const viewer = viewerFor(selected, isPreview);
     hovered = null;
+    const dataMode = params.has("downloads");
+    $("download-index").hidden = !dataMode;
+    $("data-nav").setAttribute("aria-current", String(dataMode));
+    if (dataMode) {
+      closeCity();
+      $("coverage").hidden = true;
+      $("coverage-nav").setAttribute("aria-current", "false");
+      $("grid-nav").disabled = $("model-nav").disabled = !featuredCounty;
+      dataIndex.show(params.get("county"), params.get("state"));
+      return;
+    }
+    dataIndex.close();
     if (viewer && (params.get("tile") || params.has("city"))) {
       const grid = !params.has("tile");
       exploreCity(viewer, params.get(grid ? "cell" : "tile"), grid, isPreview);
@@ -1033,7 +1061,6 @@ async function start() {
     focused = !!selected;
     search.value = "";
     tracked.checked = !region.value;
-    $("national").hidden = !!region.value;
     const shortcut = selected ?? featuredCounty;
     const source = entries.get(shortcut?.id)?.viewer;
     $("explore-city").hidden = !source || !scoped(shortcut);

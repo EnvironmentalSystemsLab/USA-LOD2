@@ -21,9 +21,12 @@
         <button id="coverage-nav"><svg class="icon map" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15"/></svg> U.S. map</button>
         <button id="grid-nav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Tile grid</button>
         <button id="model-nav"><svg class="icon cube" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10"/></svg> 3D model</button>
+        <button id="data-nav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg> Downloads</button>
       </nav>
       <div class="utilities">
-        <a href="./catalog.json">Catalog ↗</a>
+        <button id="show-info" aria-haspopup="dialog" aria-label="About, citation and licensing" title="About, citation and licensing">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/></svg>
+        </button>
         <button id="theme" title="Dark mode" aria-label="Dark mode" aria-pressed="false"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
     </div>
@@ -150,37 +153,28 @@
         </div>
       </section>
       <div id="coverage" class="container">
-        <section id="national" class="intro" aria-label="National coverage">
-          <div class="intro-body">
-            <p>Explore U.S. building models by state and county, or choose a blue marker to browse 3D tiles.</p>
-            <dl class="stats" aria-label="Catalog totals">
-              <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
-              <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
-              <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
-            </dl>
-          </div>
-        </section>
         <div class="explorer">
           <div class="map-card">
-            <nav id="crumbs" aria-label="Map location"></nav>
             <div class="map-head">
-              <div><h2 id="map-title">United States</h2><p id="map-description">Select a county to see its coverage.</p></div>
+              <div class="map-heading"><nav id="crumbs" aria-label="Map location"></nav><h2 id="map-title">United States</h2></div>
               <div class="map-actions">
+                <button type="button" id="show-counties" aria-haspopup="dialog">Counties</button>
                 <button type="button" id="explore-city" class="primary-action" hidden>Explore 3D tiles</button>
-                <button type="button" class="primary-action" id="open-tile" hidden>Open 3D</button>
               </div>
-            </div>
-            <div id="grid-search" class="grid-search" hidden>
-              <form id="place-search" role="search">
-                <label class="sr-only" for="place-query">Find a street, latitude and longitude, or tile ID</label>
-                <input id="place-query" type="search" placeholder="Street, lat/long, or tile ID" autocomplete="off" required>
-                <button type="submit">Find</button>
-              </form>
-              <div id="place-results"></div>
-              <div id="place-status" role="status"></div>
             </div>
             <div class="map-stage" id="map-stage">
               <canvas id="map" aria-label="Coverage map. Use the county list for keyboard selection." role="img"></canvas>
+              <div id="grid-search" class="grid-search" hidden>
+                <form id="place-search" role="search">
+                  <label class="sr-only" for="place-query">Find a street, latitude and longitude, or tile ID</label>
+                  <input id="place-query" type="search" placeholder="Street, lat/long, or tile ID" autocomplete="off" required>
+                  <button type="submit">Find</button>
+                </form>
+                <div id="place-feedback" hidden>
+                  <div id="place-results"></div>
+                  <div id="place-status" role="status"></div>
+                </div>
+              </div>
               <div id="grid-controls" class="grid-controls floating" role="group" aria-label="Tile map controls" hidden>
                 <button type="button" id="grid-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
                 <button type="button" id="grid-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
@@ -200,26 +194,25 @@
                 <li><i class="swatch untracked"></i> Untracked</li>
               </ul>
               <div id="grid-key" class="ramp" hidden>1<i></i><span id="grid-max"></span> buildings</div>
+              <p id="map-description" class="map-description">Select a county to see its coverage.</p>
               <span id="map-note">2025 Census boundaries</span>
             </div>
+            <section id="grid-sidebar" aria-label="Tile actions" hidden>
+              <p id="grid-status" class="sr-only" role="status"></p>
+              <div id="grid-info" hidden>
+                <label for="grid-select" id="grid-size">Tiles</label>
+                <select id="grid-select"></select>
+                <p id="cell-counts" aria-live="polite"></p>
+                <a id="grid-coordinates" class="tile-coordinates" target="_blank" rel="noopener noreferrer" hidden></a>
+                <button id="grid-open" class="download">Open 3D ↗</button>
+                <div id="grid-downloads"></div>
+              </div>
+            </section>
           </div>
-          <aside class="sidebar" id="grid-sidebar" aria-label="City tiles" hidden>
-            <h2 id="grid-size">Tiles</h2>
-            <p id="grid-status" role="status"></p>
-            <div id="grid-info" hidden>
-              <label for="grid-select">Selected tile</label>
-              <select id="grid-select"></select>
-              <p id="cell-counts" aria-live="polite"></p>
-              <a id="grid-coordinates" class="tile-coordinates" target="_blank" rel="noopener noreferrer" hidden></a>
-              <button id="grid-open" class="download">Open 3D ↗</button>
-              <div id="grid-downloads"></div>
-              <p>Download the whole tile as a ZIP or use the arrow to choose layers. Single layers are compressed CityJSONSeq files.</p>
-            </div>
-          </aside>
-          <aside class="sidebar" id="county-sidebar" aria-label="County directory and details">
+          <dialog id="county-sidebar" aria-labelledby="county-dialog-title">
+            <div class="dialog-head"><h2 id="county-dialog-title">County directory</h2><form method="dialog"><button aria-label="Close county directory">✕</button></form></div>
             <div id="details" class="details" aria-live="polite"></div>
             <div class="directory">
-              <h2>County directory</h2>
               <label for="query">Search counties</label>
               <input type="search" id="query" placeholder="City, county, state, or GEOID" autocomplete="off">
               <label class="sr-only" for="state">State or territory</label>
@@ -228,21 +221,65 @@
               <ul id="results" class="results" aria-label="Matching counties"></ul>
               <p id="result-count" class="result-count" aria-live="polite"></p>
             </div>
-          </aside>
+          </dialog>
         </div>
       </div>
+      <section id="download-index" aria-labelledby="download-title" hidden>
+        <div class="index-toolbar">
+          <h2 id="download-title">Download data</h2>
+          <label>State <select id="data-state"></select></label>
+          <label>County <select id="data-county"></select></label>
+          <a href="./catalog.json">Catalog JSON ↗</a>
+        </div>
+        <div class="index-content">
+          <div id="data-summary"></div>
+          <div id="data-packages"></div>
+          <section id="data-tiles" aria-label="Tile downloads" hidden>
+            <div class="data-tools">
+              <label>Dataset <select id="data-dataset"></select></label>
+              <label>Find tile <input id="data-query" type="search" placeholder="Tile ID or easting" autocomplete="off"></label>
+              <a id="data-repo">Browse files on GitHub ↗</a>
+            </div>
+            <p id="data-status" role="status"></p>
+            <div class="data-pagination" id="data-pagination" hidden>
+              <button id="data-prev" type="button">Previous</button>
+              <span id="data-range"></span>
+              <button id="data-next" type="button">Next</button>
+            </div>
+            <div class="data-table-wrap" id="data-table-wrap" hidden>
+              <table class="data-table">
+                <thead><tr><th scope="col">Tile ID</th><th scope="col">Buildings</th><th scope="col">Vegetation</th><th scope="col">Terrain</th></tr></thead>
+                <tbody id="data-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
     </section>
-    <details class="container about">
-      <summary>Coverage, citation and licensing</summary>
-      <p><strong>Original USA-LOD2 material</strong> is available for noncommercial use under the <a href="./license.txt">project license</a>. AI training is prohibited. For commercial use, <a href="mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license">request a separate license</a>.</p>
-      <p><strong>Research use</strong> under the project license requires citing the methods manuscript by Timur Dogan and Shuyi Chen, <cite>USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?</cite> (2026, in preparation). <a href="./citation.txt">Citation instructions</a> · <a href="./CITATION.cff" download>Download citation file</a></p>
-      <p>The <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> governs the Overture-derived databases and Ithaca sample packages. The CityJSONSeq tiles have separate sources and terms. Check the <a href="./data-notice.txt">terms for each layer</a>.</p>
-      <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
-      <p>Ithaca trees are LiDAR estimates. EnergyAtlas filters wall and roof returns before fitting crowns. These tiles also exclude estimated trunk centers within 1.5 m of a building footprint. Crowns may still overhang roofs.</p>
-      <p>Ithaca terrain uses USGS 3DEP Finger Lakes 2020 ground and water returns on a 3 m grid. Heights are in metres above NAVD88. Horizontal alignment is approximate. Gaps indicate insufficient LiDAR support.</p>
-      <p>Tile-grid streets and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a>. Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
-    </details>
+    <dialog id="site-info" aria-labelledby="info-title">
+      <div class="dialog-head"><h2 id="info-title">Coverage, citation and licensing</h2><form method="dialog"><button aria-label="Close information">✕</button></form></div>
+      <div class="dialog-content">
+        <section id="national" class="intro" aria-label="National coverage">
+          <div class="intro-body">
+            <p>Explore U.S. building models by state and county. Blue map markers lead to the tile grid.</p>
+            <dl class="stats" aria-label="Catalog totals">
+              <div><dd id="jurisdiction-count">—</dd><dt>County equivalents</dt></div>
+              <div><dd id="tracked-count">—</dd><dt>Tracked counties</dt></div>
+              <div><dd id="download-count">—</dd><dt>With downloads</dt></div>
+            </dl>
+          </div>
+        </section>
+
+        <p><strong>Original USA-LOD2 material</strong> is available for noncommercial use under the <a href="./license.txt">project license</a>. AI training is prohibited. For commercial use, <a href="mailto:tkdogan@cornell.edu?subject=USA-LOD2%20commercial%20license">request a separate license</a>.</p>
+        <p><strong>Research use</strong> under the project license requires citing the methods manuscript by Timur Dogan and Shuyi Chen, <cite>USA-LOD2: How reliable are reconstructed roofs when LiDAR observations are missing?</cite> (2026, in preparation). <a href="./citation.txt">Citation instructions</a> · <a href="./CITATION.cff" download>Download citation file</a></p>
+        <p>The <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> governs the Overture-derived databases and Ithaca sample packages. The CityJSONSeq tiles have separate sources and terms. Check the <a href="./data-notice.txt">terms for each layer</a>.</p>
+        <p>County colors show catalog status. Published coverage polygons, where supplied, show the model extent when focusing a county. A sample covers a small study area. A catalog entry can report LiDAR gaps and inferred roofs separately.</p>
+        <p>Ithaca trees are LiDAR estimates. EnergyAtlas filters wall and roof returns before fitting crowns. These tiles also exclude estimated trunk centers within 1.5 m of a building footprint. Crowns may still overhang roofs.</p>
+        <p>Ithaca terrain uses USGS 3DEP Finger Lakes 2020 ground and water returns on a 3 m grid. Heights are in metres above NAVD88. Horizontal alignment is approximate. Gaps indicate insufficient LiDAR support.</p>
+        <p>Tile-grid streets and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a>. Boundaries come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau</a>. Current reconstruction uses <a href="https://www.usgs.gov/tools/lidarexplorer">USGS point clouds</a> and <a href="https://docs.overturemaps.org/attribution/">Overture Buildings</a>. Dataset manifests identify the sources and terms for each package. <a href="./data-notice.txt">Data notice</a> · <a href="./software-notices.txt">Software licenses</a>.</p>
+        <p><a href="./citation.txt">Cite</a> · <a href="./license.txt">License</a> · <a href="./data-notice.txt">Data terms</a> · <a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a> · <a href="https://es.aap.cornell.edu/research/">Research</a> · <a href="./catalog.json">Catalog JSON</a></p>
+      </div>
+    </dialog>
   </main>
-  <footer class="footer"><div class="container">USA-LOD2 <span><a href="./citation.txt">Cite</a> · <a href="./license.txt">License</a> · <a href="./data-notice.txt">Data terms</a> · <a href="https://es.aap.cornell.edu/">Environmental Systems Lab</a> · <a href="https://es.aap.cornell.edu/research/">Research</a> · <a href="./catalog.json">Catalog JSON</a></span></div></footer>
 </body>
 </html>

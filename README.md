@@ -7,6 +7,9 @@ USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equiva
 
 ## Download CityJSONSeq
 
+Open the [Downloads index](https://es.aap.cornell.edu/USA-LOD2/#downloads) to choose a state, county and dataset. Search by tile ID and download individual layers directly from GitHub.
+
+
 County previews each include one aligned 500 m cell with buildings, vegetation, and terrain:
 [Albany](https://es.aap.cornell.edu/USA-LOD2/#county=36001&tile=598500_4723500) ·
 [Maricopa](https://es.aap.cornell.edu/USA-LOD2/#county=04013&tile=432500_3698000) ·
@@ -136,6 +139,8 @@ A state directory uses its two-digit Census code and postal abbreviation. A coun
 | Partial | Production downloads cover part of the planned county footprint inventory. |
 | Available | The county release is published with known omissions recorded. |
 | Untracked | The county has no catalog entry. |
+
+To list a county dataset in Downloads, put its CityJSONSeq `catalogue.json` beside its `buildings/`, `vegetation/` and `terrain/` folders under the county. Set `dataset.downloadOnly` to `true` in the tile catalog to keep that dataset in the repository and out of the Pages build. The index reads the catalog and files from GitHub. Give the 3D viewer a separate catalog for any tiles you want to show on Pages.
 
 ## Releases without Git LFS
 
