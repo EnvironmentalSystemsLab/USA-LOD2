@@ -1,3 +1,4 @@
+import { setMapLink } from "./map-link.js";
 import { mountDownload } from "./downloads.js";
 import { interpolateTurbo } from "d3-scale-chromatic";
 import { geoAlbersUsa, geoMercator, geoPath } from "d3-geo";
@@ -344,25 +345,13 @@ async function start() {
     mountDownload($(host), tile, downloadRequest.signal);
   }
 
-  function showTileCoordinates(id, { lat, lon }) {
-    const coordinates = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-    const maps = new URL("https://www.google.com/maps/search/");
-    maps.search = new URLSearchParams({ api: "1", query: `${lat},${lon}` });
-    const anchor = $(id);
-    anchor.href = maps.href;
-    anchor.textContent = coordinates + " ↗";
-    anchor.setAttribute("aria-label", `Tile center ${coordinates}, open in Google Maps in a new tab`);
-    anchor.title = "Open tile center in Google Maps";
-    anchor.hidden = false;
-  }
-
   function selectCell(tile, update = true) {
     city.active = tile;
     $("grid-select").value = tile.id;
     $("cell-counts").textContent = format(tile.buildings.count) + " buildings" +
       (tile.vegetation ? " · " + format(tile.vegetation.count) + " trees" : "");
     if (tile.terrain) $("cell-counts").append(" · Terrain");
-    showTileCoordinates("grid-coordinates", tile.location);
+    setMapLink($("grid-coordinates"), tile.location, "Tile center");
     tileDownloads("grid-downloads", tile);
     if (update) history.replaceState(null, "", gridLink(selected, tile.id, city.isPreview));
     draw();
@@ -383,7 +372,7 @@ async function start() {
     city.active = tile;
     $("city-tile").value = tile.id;
     $("tile-label").textContent = tile.id.replace("_", ", ");
-    showTileCoordinates("city-coordinates", tile.location);
+    setMapLink($("city-coordinates"), tile.location, "Tile center");
     tileDownloads("tile-links", tile);
     lastModel = { county: selected, tile: tile.id, isPreview: city.isPreview };
     const counts = `${format(tile.buildings.count)} buildings`;

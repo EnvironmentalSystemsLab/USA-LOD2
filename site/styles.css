@@ -100,6 +100,7 @@ h1 { font-size: 17px; font-weight: 650; letter-spacing: -.045em; border-left: 1p
 .location { left: var(--gap); top: var(--gap); padding: 15px 17px 9px; max-width: min(345px, 100% - 2 * var(--gap)); z-index: 2; }
 .location h2 { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.045em; }
 #city-status { color: var(--subtle); font-size: 12px; margin-top: 4px; }
+.building-coordinates { color: var(--link); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .tile-coordinates { display: inline-block; margin: 4px 0; color: var(--link); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
 #city-controls { display: flex; align-items: center; border-top: 1px solid var(--line); margin: 12px -6px -4px; padding-top: 5px; }
 #tile-picker { margin-right: auto; }

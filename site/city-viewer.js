@@ -1,3 +1,4 @@
+import { setMapLink } from "./map-link.js";
 import { localSun } from "./sun.js";
 import { roofConfidence } from "./roof-fit.js";
 import { interpolateTurbo } from "d3-scale-chromatic";
@@ -64,6 +65,9 @@ function buildingMeshes(data, origin, material) {
         const attrs = building.attributes ?? {};
         const positions = [];
         const roofs = [];
+        let mapPoint;
+        let bestArea = 0;
+        let bestIsGround = false;
         for (const geometry of (building.geometry ?? [])) {
           const solid = geometry.type === "Solid";
           if (!solid && !["MultiSurface", "CompositeSurface"].includes(geometry.type)) continue;
@@ -74,6 +78,18 @@ function buildingMeshes(data, origin, material) {
               const roleIndex = solid ? values?.[shellIndex]?.[faceIndex] : values?.[faceIndex];
               const role = geometry.semantics?.surfaces?.[roleIndex]?.type;
               for (const triangle of triangulate(face, points)) {
+                // A ground triangle gives a point inside the footprint, including on concave buildings.
+                // Fall back to the projection of a model face when ground semantics are unavailable.
+                const isGround = role === "GroundSurface";
+                if (isGround || !bestIsGround) {
+                  const [a, b, c] = triangle.map((index) => points[index]);
+                  const area = Math.abs((b.x - a.x) * (c.z - a.z) - (b.z - a.z) * (c.x - a.x));
+                  if (area > 1e-8 && ((isGround && !bestIsGround) || area > bestArea)) {
+                    bestIsGround = isGround;
+                    bestArea = area;
+                    mapPoint = [origin[0] + (a.x + b.x + c.x) / 3, origin[1] - (a.z + b.z + c.z) / 3];
+                  }
+                }
                 for (const index of triangle) {
                   positions.push(...points[index]);
                   roofs.push(role === "RoofSurface");
@@ -91,7 +107,7 @@ function buildingMeshes(data, origin, material) {
         geometry.computeBoundingBox();
         const height = geometry.boundingBox.max.y - geometry.boundingBox.min.y;
         mesh.castShadow = mesh.receiveShadow = true;
-        mesh.userData = { id, attrs, feature, roofs, height, confidence: roofConfidence(attrs) };
+        mesh.userData = { id, attrs, feature, roofs, height, mapPoint, confidence: roofConfidence(attrs) };
         group.add(mesh);
       }
     }
@@ -180,13 +196,13 @@ function vegetationMeshes({ header, features }, origin) {
   return { group, count };
 }
 
-function inspect(panel, mesh, header) {
+function inspect(panel, mesh, header, toWgs84) {
   panel.replaceChildren();
   if (!mesh) {
     panel.textContent = "Select a building to see roof-fit details and download its CityJSON.";
     return;
   }
-  const { attrs, id, feature, confidence } = mesh.userData;
+  const { attrs, id, feature, confidence, mapPoint } = mesh.userData;
   const rating = document.createElement("strong");
   rating.className = "rating " + confidence;
   rating.textContent = confidence[0].toUpperCase() + confidence.slice(1) + " roof confidence";
@@ -195,7 +211,15 @@ function inspect(panel, mesh, header) {
     : attrs.inferred !== false || !Number.isFinite(attrs.p90Error) ? "Insufficient fit information to assess this roof."
     : "P90 is the vertical error at the 90th percentile of supporting LiDAR points. Lower is better.";
   const list = document.createElement("dl");
+  let coordinates = null;
+  if (mapPoint) {
+    const [lon, lat] = toWgs84(mapPoint);
+    coordinates = document.createElement("a");
+    coordinates.className = "building-coordinates";
+    setMapLink(coordinates, { lat, lon }, "Building location", 6);
+  }
   const values = [["Building", attrs.ubid || id],
+    ["Coordinates", coordinates],
     ["Model height", number.format(mesh.userData.height) + " m"],
     ["Roof", attrs.inferred === true ? "Inferred" : attrs.inferred === false ? "LiDAR-fitted" : null],
     ["Method", attrs.roofMethod || null],
@@ -208,7 +232,7 @@ function inspect(panel, mesh, header) {
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
     term.textContent = label;
-    detail.textContent = value;
+    detail.append(value);
     list.append(term, detail);
   }
   const download = document.createElement("button");
@@ -585,7 +609,7 @@ export function previewTile({ host, picker, detail, reset, plan, scale, mode, on
     selection = mesh;
     if (selection) selection.material = selectedMaterial;
     picker.value = mesh?.userData.id ?? "";
-    inspect(detail, mesh, header);
+    inspect(detail, mesh, header, tile.toWgs84);
     onPick(Boolean(mesh));
     render();
   }

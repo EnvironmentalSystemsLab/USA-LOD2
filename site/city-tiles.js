@@ -17,7 +17,8 @@ export async function loadCityTiles(source, signal) {
     throw new Error("Unsupported city tile catalogue");
   }
 
-  const toWgs84 = proj4(definition, "EPSG:4326");
+  const projection = proj4(definition, "EPSG:4326");
+  const toWgs84 = (point) => projection.forward(point);
   const cells = new Map();
   for (const asset of data.tiles) {
     const file = filePattern.exec(asset.file);
@@ -33,13 +34,13 @@ export async function loadCityTiles(source, signal) {
   const tiles = [...cells.values()].filter((cell) => cell.buildings?.count).map((cell) => {
     const { east, north } = cell;
     const ring = [[east, north], [east + size, north], [east + size, north + size],
-      [east, north + size], [east, north]].map((point) => toWgs84.forward(point));
-    const [lon, lat] = toWgs84.forward([east + size / 2, north + size / 2]);
+      [east, north + size], [east, north]].map((point) => toWgs84(point));
+    const [lon, lat] = toWgs84([east + size / 2, north + size / 2]);
     // Account for the angle between UTM grid north and true north.
-    const [x, y] = toWgs84.inverse([lon, lat + .001]);
+    const [x, y] = projection.inverse([lon, lat + .001]);
     const northAngle = Math.atan2(x - east - size / 2, y - north - size / 2);
     const location = { lon, lat, northAngle, timeZone: source.timeZone };
-    return { ...cell, location, feature: { type: "Feature", geometry: {
+    return { ...cell, location, toWgs84, feature: { type: "Feature", geometry: {
       type: "Polygon", coordinates: [ring],
     } } };
   });
