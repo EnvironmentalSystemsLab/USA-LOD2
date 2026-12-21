@@ -47,8 +47,12 @@ The standalone Ithaca terrain uses USGS 3DEP NY_FingerLakes_1_2020 returns.
 County manifests and batch reports identify the survey and footprint release.
 https://www.usgs.gov/3d-elevation-program
 
-The U.S. Census Bureau supplies the boundaries. Ithaca street and water
-context is clipped and simplified from the 2025 TIGER/Line Tompkins County
-layers.
+The U.S. Census Bureau supplies the boundaries. Tile-grid street and
+water context is clipped and simplified from the 2025 TIGER/Line Roads
+and Area Hydrography files for Albany, Maricopa and Tompkins counties.
+https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_36001_roads.zip
+https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_36001_areawater.zip
+https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_04013_roads.zip
+https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_04013_areawater.zip
 https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_36109_roads.zip
 https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_36109_areawater.zip

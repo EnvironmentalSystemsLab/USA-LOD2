@@ -100,7 +100,8 @@
     ],
     "featuredTile": "598590_4723702",
     "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36001-albany/county-completed",
-    "catalogue": "catalog/us/36-ny/36001-albany/county-completed/catalogue.json"
+    "catalogue": "catalog/us/36-ny/36001-albany/county-completed/catalogue.json",
+    "basemap": "geo/albany.json"
   },
   "note": "The county viewer includes 595 completed cells from 8 validated batches. Countywide processing continues.",
   "coverageFile": "coverage.geojson"
