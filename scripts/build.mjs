@@ -93,7 +93,7 @@ for (const state of await readdir(catalog, { withFileTypes: true })) {
         const local = join(dirname(catalogue), file);
         const bytes = await readFile(local);
         const repositoryHosted = data.dataset.tileHosting === "github-raw";
-        if (repositoryHosted) repositoryTiles.add(absoluteTilePath(local));
+        if (repositoryHosted) repositoryTiles.add(absoluteTilePath(dirname(local)));
         const base = repositoryHosted
           ? "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/"
           : "https://es.aap.cornell.edu/USA-LOD2/";
