@@ -100,6 +100,7 @@ h1 { font-size: 17px; font-weight: 650; letter-spacing: -.045em; border-left: 1p
 .location { left: var(--gap); top: var(--gap); padding: 15px 17px 9px; max-width: min(345px, 100% - 2 * var(--gap)); z-index: 2; }
 .location h2 { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.045em; }
 #city-status { color: var(--subtle); font-size: 12px; margin-top: 4px; }
+.tile-coordinates { display: inline-block; margin: 4px 0; color: var(--link); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
 #city-controls { display: flex; align-items: center; border-top: 1px solid var(--line); margin: 12px -6px -4px; padding-top: 5px; }
 #tile-picker { margin-right: auto; }
 summary::-webkit-details-marker { display: none; }
@@ -298,7 +299,7 @@ h2 { font-size: 1rem; margin: 0; font-weight: 700; }
 @media (min-width: 761px) { #open-tile { display: none; } }
 #grid-open:hover { background: var(--link); color: var(--paper); }
 #grid-key i { max-width: 135px; }
-#cell-counts { font-weight: 650; }
+#grid-sidebar #cell-counts { margin-bottom: 0; font-weight: 650; }
 #details { border: 0; border-bottom: 1px solid var(--line); }
 #details[hidden] + .directory { border: 0; }
 #map-stage { touch-action: manipulation; }

@@ -269,6 +269,7 @@ async function start() {
     $("tile-picker").open = false;
     sceneMode(false);
     $("city-controls").hidden = true;
+    $("city-coordinates").hidden = $("grid-coordinates").hidden = true;
     $("tooltip").hidden = true;
     canvas.style.cursor = "";
   }
@@ -343,12 +344,25 @@ async function start() {
     mountDownload($(host), tile, downloadRequest.signal);
   }
 
+  function showTileCoordinates(id, { lat, lon }) {
+    const coordinates = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    const maps = new URL("https://www.google.com/maps/search/");
+    maps.search = new URLSearchParams({ api: "1", query: `${lat},${lon}` });
+    const anchor = $(id);
+    anchor.href = maps.href;
+    anchor.textContent = coordinates + " ↗";
+    anchor.setAttribute("aria-label", `Tile center ${coordinates}, open in Google Maps in a new tab`);
+    anchor.title = "Open tile center in Google Maps";
+    anchor.hidden = false;
+  }
+
   function selectCell(tile, update = true) {
     city.active = tile;
     $("grid-select").value = tile.id;
     $("cell-counts").textContent = format(tile.buildings.count) + " buildings" +
       (tile.vegetation ? " · " + format(tile.vegetation.count) + " trees" : "");
     if (tile.terrain) $("cell-counts").append(" · Terrain");
+    showTileCoordinates("grid-coordinates", tile.location);
     tileDownloads("grid-downloads", tile);
     if (update) history.replaceState(null, "", gridLink(selected, tile.id, city.isPreview));
     draw();
@@ -369,6 +383,7 @@ async function start() {
     city.active = tile;
     $("city-tile").value = tile.id;
     $("tile-label").textContent = tile.id.replace("_", ", ");
+    showTileCoordinates("city-coordinates", tile.location);
     tileDownloads("tile-links", tile);
     lastModel = { county: selected, tile: tile.id, isPreview: city.isPreview };
     const counts = `${format(tile.buildings.count)} buildings`;

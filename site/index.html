@@ -37,6 +37,7 @@
           <div class="location floating">
             <h2 id="city-title">Ithaca, NY</h2>
             <p id="city-status" role="status"></p>
+            <a id="city-coordinates" class="tile-coordinates" target="_blank" rel="noopener noreferrer" hidden></a>
             <button id="confidence-summary" aria-pressed="false" hidden>
               <span>Roof confidence</span>
               <span class="rating high" id="high-count"></span>
@@ -193,6 +194,7 @@
               <label for="grid-select">Selected tile</label>
               <select id="grid-select"></select>
               <p id="cell-counts" aria-live="polite"></p>
+              <a id="grid-coordinates" class="tile-coordinates" target="_blank" rel="noopener noreferrer" hidden></a>
               <button id="grid-open" class="download">Open 3D ↗</button>
               <div id="grid-downloads"></div>
               <p>Download the whole tile as a ZIP or use the arrow to choose layers. Single layers are compressed CityJSONSeq files.</p>
