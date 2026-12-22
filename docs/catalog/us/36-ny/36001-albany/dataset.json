@@ -47,42 +47,42 @@
   },
   "assets": [
     {
-      "label": "County preview \u00b7 Buildings",
+      "label": "County preview · Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/buildings/598500_4723500.city.jsonl.gz",
       "bytes": 130853,
       "sha256": "c9ceb0d4c01da536ef0c9da01eceda4b7fda0f331c8d50c28b8d7dd6a1475b0b"
     },
     {
-      "label": "County preview \u00b7 Vegetation",
+      "label": "County preview · Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/vegetation/598500_4723500.city.jsonl.gz",
       "bytes": 191458,
       "sha256": "7429d9f7d5bf5faca801e43016b3d65836f29b651b158780e9228ba837a71f8d"
     },
     {
-      "label": "County preview \u00b7 Terrain",
+      "label": "County preview · Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-preview/terrain/598500_4723500.city.jsonl.gz",
       "bytes": 421261,
       "sha256": "7c0adfd2b043917032cb868d08ec64daaadf5c9c27f769cfecc0dcce0c103e33"
     },
     {
-      "label": "Completed tiles \u00b7 Buildings",
+      "label": "Completed tiles · Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-completed/buildings/598590_4723702.city.jsonl.gz",
       "bytes": 56536,
       "sha256": "7983171a9083286e9f1f7265212f0d077731758b9cdfcb4ad0a451fe463ffcd4"
     },
     {
-      "label": "Completed tiles \u00b7 Vegetation",
+      "label": "Completed tiles · Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-completed/vegetation/598590_4723702.city.jsonl.gz",
       "bytes": 89093,
       "sha256": "a4048aa0cb4f034337e904d10c5d2d3f28e6c7637116c7681c6f961c71df7345"
     },
     {
-      "label": "Completed tiles \u00b7 Terrain",
+      "label": "Completed tiles · Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/36-ny/36001-albany/county-completed/terrain/598590_4723702.city.jsonl.gz",
       "bytes": 177519,
@@ -91,31 +91,20 @@
   ],
   "viewer": {
     "name": "CityJSON files",
-    "city": "Albany County completed tiles",
-    "location": "Albany County completed tiles",
-    "timeZone": "America/New_York",
-    "center": [
-      -73.79508017197426,
-      42.66088977282219
-    ],
-    "featuredTile": "598590_4723702",
-    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36001-albany/county-completed",
-    "catalogue": "catalog/us/36-ny/36001-albany/county-completed/catalogue.json",
-    "basemap": "geo/albany.json"
-  },
-  "note": "The county viewer includes 595 completed cells from 8 validated batches. Countywide processing continues.",
-  "coverageFile": "coverage.geojson",
-  "demonstrator": {
-    "name": "CityJSON files",
-    "city": "Albany City, New York",
+    "city": "Albany City",
     "location": "Albany City, New York",
     "timeZone": "America/New_York",
     "center": [
-      -73.76290673112631,
-      42.65278409605048
+      -73.74331854019894,
+      42.65617304294146
     ],
-    "featuredTile": "601200_4722800",
+    "featuredTile": "602800_4723200",
     "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/36-ny/36001-albany/municipal-demonstrator",
-    "catalogue": "catalog/us/36-ny/36001-albany/municipal-demonstrator/catalogue.json"
-  }
+    "catalogue": "catalog/us/36-ny/36001-albany/municipal-demonstrator/catalogue.json",
+    "defaultMode": "cover",
+    "basemap": "geo/albany.json",
+    "boundary": "catalog/us/36-ny/36001-albany/municipal-demonstrator/boundary.geojson"
+  },
+  "note": "Explore the 437 published Albany City cells in 3D. Albany County files are available in County downloads as processing continues.",
+  "coverageFile": "coverage.geojson"
 }

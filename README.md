@@ -10,9 +10,7 @@ USA-LOD2 catalogs LiDAR-derived building models by U.S. county and county equiva
 Open the [Downloads index](https://es.aap.cornell.edu/USA-LOD2/#downloads) to choose a state, county and dataset. Search by tile ID and download individual layers directly from GitHub.
 
 
-County previews each include one aligned 500 m cell with buildings, vegetation, and terrain:
-[Albany](https://es.aap.cornell.edu/USA-LOD2/#county=36001&tile=598500_4723500) ·
-[Tompkins](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=376000_4698500&preview=1).
+The municipal 3D views use classified terrain on a 400 m grid. The opening tiles show water, open ground and pavement. [Albany City](https://es.aap.cornell.edu/USA-LOD2/#county=36001&tile=602800_4723200) · [City of Ithaca](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=375600_4700400) · [Town of Ithaca](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=374000_4703200).
 
 [Explore Tempe in 3D](https://es.aap.cornell.edu/USA-LOD2/#county=04013&tile=413600_3699600) across 753 published 400 m cells. The opening tile shows classified ground cover, including water, open ground and pavement. [Download Maricopa County tiles](https://es.aap.cornell.edu/USA-LOD2/#downloads&county=04013&dataset=county-completed).
 
@@ -48,13 +46,13 @@ Open [the local explorer](http://127.0.0.1:5173/). Search by city, county, state
 
 From the **U.S. map**, click the blue **Ithaca · 3D** marker or browse New York → Tompkins County → Ithaca. Orange markers show work in progress. Breadcrumbs take you back up the map.
 
-On the [Ithaca grid](https://es.aap.cornell.edu/USA-LOD2/#county=36109&city=Ithaca), color indicates building count per 500 m cell. Click a cell to update the downloads. Double-click it or choose **Open 3D** to view the model. The same controls work with the tile list. **Tile grid** returns to the selected cell. A link such as `#county=36109&tile=376500_4699500` opens that model directly.
+The [Ithaca grid](https://es.aap.cornell.edu/USA-LOD2/#county=36109&city=Ithaca) outlines the City and Town of Ithaca and shows 628 of 639 planned 400 m cells. Color indicates building count. Click a cell to update the downloads. Double-click it or choose **Open 3D** to view the model. The same controls work with the tile list. **Tile grid** returns to the selected cell.
 
 **Download all 3 layers** saves buildings, vegetation and terrain for the selected cell in one ZIP. Use the arrow on the button to choose a subset in the grid or 3D view. One layer downloads directly as a gzip-compressed CityJSONSeq file. Multiple layers download as a ZIP containing those files. Display settings never change the exported data.
 
 Try the [hillside example](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=378000_4699000). Choose **Terrain elevation** to see a Turbo scale in metres above NAVD88, adjusted to the cell. Toggle **Show terrain** in **Customize** to expose the building bases.
 
-The default massing view pairs outlined buildings with green tree canopies. **Customize** shows tree visibility, tree transparency and building mesh wires. These settings carry over between tiles in the same session. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. The terrain receives shadows. With terrain hidden or unavailable, a surface interpolated from model bases receives shadows for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
+**Massing** pairs outlined buildings with green tree canopies. **Customize** shows tree visibility, tree transparency and building mesh wires. These settings carry over between tiles in the same session. **Building height** colors each mesh by its vertical extent in metres, with a Turbo scale adjusted to the current tile. **Roof source** distinguishes LiDAR-fitted and inferred roofs. The terrain receives shadows. With terrain hidden or unavailable, a surface interpolated from model bases receives shadows for display only. Plan view fits the tile and focus mode hides the interface until you exit it. Light and dark themes follow your system until you choose one.
 
 In **Customize**, toggle **Show shadows** or set **Date** and **Local time**. Drag the time slider to see the sun move across the tile. The initial view uses June 21 at 4 p.m. in the city’s time zone. The date, time and shadow preference carry over between tiles. SunCalc estimates the sun direction from the tile center. Below the horizon the viewer keeps ambient lighting and hides cast shadows. A skipped daylight-saving hour has no solar position, and a repeated hour uses the earlier occurrence. Shadows are illustrative and omit surrounding tiles.
 

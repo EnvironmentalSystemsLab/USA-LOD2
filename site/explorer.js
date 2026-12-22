@@ -102,6 +102,7 @@ async function start() {
   let selected;
   let gridMode = false;
   let contextPaths;
+  let municipalOutline;
   let lastModel;
   let focused = false;
   let city = null;
@@ -415,6 +416,7 @@ async function start() {
     $("place-results").replaceChildren();
     searchPin = gridProjection = undefined;
     contextPaths = null;
+    municipalOutline = null;
     $("grid-sidebar").hidden = true;
     if (countyDialog.open) countyDialog.close();
     $("grid-key").hidden = true;
@@ -456,18 +458,26 @@ async function start() {
     $("city-status").textContent = "Loading the published tile catalogue…";
     try {
       const tilesModule = await import("./city-tiles.js");
-      const [tiles, basemap] = await Promise.all([
+      const [tiles, basemap, boundary] = await Promise.all([
         tilesModule.loadCityTiles(source, request.signal),
         source.basemap ? load(source.basemap).catch(() => null) : null,
+        grid && source.boundary ? load(source.boundary).catch(() => null) : null,
       ]);
       if (request.signal.aborted) return;
-      city = { tiles, source, tilesModule, basemap, isPreview, active: null };
+      city = { tiles, source, tilesModule, basemap, boundary, isPreview, active: null };
       $("tile-max").textContent = format(tiles[0].buildings.count);
       const picker = $(grid ? "grid-select" : "city-tile");
       picker.replaceChildren(...tiles.map((tile) =>
         new Option(`${tile.id.replace("_", ", ")} · ${format(tile.buildings.count)} buildings`, tile.id)));
       $("city-controls").hidden = grid;
+      // Older Ithaca links identify cells on the original 500 m grid.
+      const previousCell = /^(-?\d+)_(-?\d+)$/.exec(requestedTile);
+      const size = tiles[0].size;
+      const replacement = source.previousTileSize && previousCell
+        ? previousCell.slice(1).map((value) => Math.floor((Number(value) + source.previousTileSize / 2) / size) * size).join("_")
+        : null;
       const tile = tiles.find((item) => item.id === requestedTile)
+        ?? tiles.find((item) => item.id === replacement)
         ?? tiles.find((item) => item.id === source.featuredTile) ?? tiles[0];
       if (grid) {
         $("grid-size").textContent = `${tiles[0].size} m tiles`;
@@ -719,6 +729,11 @@ async function start() {
       ctx.stroke(path);
     }
     ctx.globalAlpha = 1;
+    if (municipalOutline) {
+      ctx.strokeStyle = color("ink");
+      ctx.lineWidth = 1.5 / view.k;
+      ctx.stroke(municipalOutline);
+    }
     for (const { tile, path } of tileShapes) {
       if (tile.id !== city?.active?.id && tile.id !== hoveredTile) continue;
       ctx.strokeStyle = color("paper");
@@ -836,6 +851,7 @@ async function start() {
     $("map-note").textContent = city ? (city.basemap ? "Streets & water · U.S. Census 2025" : `${city.tiles[0].size} m grid`) : "2025 Census boundaries";
     tileShapes = [];
     contextPaths = null;
+    municipalOutline = null;
     if (city) {
       const tiles = city.tiles.map((tile) => ({ tile, feature: rewind(tile.feature) }));
       const projection = geoMercator().fitExtent(fit, collection(tiles.map(({ feature }) => feature)));
@@ -844,6 +860,10 @@ async function start() {
         mapZoom.translateExtent([[-mapWidth, -mapHeight], [mapWidth * 2, mapHeight * 2]]);
       }
       const path = geoPath(projection);
+      if (city.boundary?.features?.length) {
+        municipalOutline = new Path2D(path(collection(city.boundary.features.map(rewind))) ?? "");
+        $("map-note").textContent += " · Municipal boundaries outlined";
+      }
       if (city.basemap) {
         contextPaths = Object.fromEntries(["water", "roads", "major"].map(
           (key) => [key, new Path2D(path(city.basemap[key]) ?? "")]));

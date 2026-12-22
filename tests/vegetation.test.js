@@ -4,11 +4,11 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { loadCityTiles } from "../site/city-tiles.js";
 
-const source = JSON.parse(readFileSync("catalog/us/36-ny/36109-tompkins/dataset.json")).viewer;
+const source = { catalogue: "catalog/us/36-ny/36109-tompkins/ithaca/catalogue.json", timeZone: "America/New_York" };
 const catalog = JSON.parse(readFileSync(source.catalogue));
 const root = "https://example.org/USA-LOD2/";
 
-test("all Ithaca layers resolve locally from the same catalog, with facade-filtered trees", async (t) => {
+test("the original Ithaca layers resolve locally from the same catalog, with facade-filtered trees", async (t) => {
   const original = globalThis.document;
   globalThis.document = { baseURI: root };
   t.after(() => {
