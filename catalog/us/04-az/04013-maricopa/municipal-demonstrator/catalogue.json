@@ -1,0 +1,3889 @@
+{
+  "format": "CityJSONSeq 2.0",
+  "dataset": {
+    "title": "Tempe, Arizona",
+    "tileSize": 400,
+    "expectedEpsg": 26912,
+    "verticalEpsg": 5703,
+    "tileHosting": "github-raw"
+  },
+  "layers": {
+    "buildings": {
+      "settings": {
+        "reconstructionCommit": "0525391a",
+        "forcedClassification": true
+      },
+      "sources": {
+        "footprints": {
+          "name": "Overture Buildings",
+          "release": "2026-12-16.0",
+          "url": "https://docs.overturemaps.org/guides/buildings/"
+        },
+        "lidar": [
+          {
+            "workUnit": "AZ_Southwest_2_D23",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_Southwest_3_D23",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_MaricopaPinal_1_2020",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_PimaCo_1_2021",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_Yavapai_2_2021",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_Yavapai_1_2021",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_Southwest_1_D23",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_FEMA_East_2017",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_USFSR3_2_D23",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_NorthCentral_2_B23",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          },
+          {
+            "workUnit": "AZ_NorthCentral_4_B23",
+            "program": "USGS 3DEP",
+            "url": "https://registry.opendata.aws/usgs-lidar/"
+          }
+        ]
+      }
+    },
+    "vegetation": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Tempe, Arizona",
+        "tileSize": 400,
+        "expectedEpsg": 26912,
+        "verticalEpsg": 5703,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            {
+              "workUnit": "AZ_Southwest_2_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Southwest_3_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_MaricopaPinal_1_2020",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_PimaCo_1_2021",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Yavapai_2_2021",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Yavapai_1_2021",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Southwest_1_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_FEMA_East_2017",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_USFSR3_2_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_NorthCentral_2_B23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_NorthCentral_4_B23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            }
+          ]
+        }
+      },
+      "settings": {
+        "FacadeBuffer": 1.5,
+        "IgnoreClasses": false
+      },
+      "stemClearance": 1.5
+    },
+    "terrain": {
+      "format": "CityJSONSeq 2.0",
+      "dataset": {
+        "title": "Tempe, Arizona",
+        "tileSize": 400,
+        "expectedEpsg": 26912,
+        "verticalEpsg": 5703,
+        "sources": {
+          "footprints": {
+            "name": "Overture Buildings",
+            "release": "2026-12-16.0",
+            "url": "https://docs.overturemaps.org/guides/buildings/"
+          },
+          "lidar": [
+            {
+              "workUnit": "AZ_Southwest_2_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Southwest_3_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_MaricopaPinal_1_2020",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_PimaCo_1_2021",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Yavapai_2_2021",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Yavapai_1_2021",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_Southwest_1_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_FEMA_East_2017",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_USFSR3_2_D23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_NorthCentral_2_B23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            },
+            {
+              "workUnit": "AZ_NorthCentral_4_B23",
+              "program": "USGS 3DEP",
+              "url": "https://registry.opendata.aws/usgs-lidar/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "coverage": {
+    "plannedCells": 753,
+    "publishedCells": 64,
+    "boundary": "boundary.geojson",
+    "coverageGaps": "unavailable-cells.geojson"
+  },
+  "tiles": [
+    {
+      "file": "buildings/409600_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3696000,
+      "count": 5,
+      "bounds": [
+        409600.0,
+        3696000.0,
+        350.466,
+        410000.0,
+        3696400.0,
+        381.62
+      ],
+      "bytes": 4881,
+      "sha256": "f291ec390e1b118879cdd3ace58ad06b71048c50f8c0d909ca96e2af7558b951",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3696000.0,
+        350.466,
+        410000.0,
+        3696400.0,
+        381.62
+      ],
+      "bytes": 387848,
+      "sha256": "984838f3570c8b56043eb6ca2c731ee6b98ebf75aedd203de298b73b99b71467",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3696000,
+      "count": 562,
+      "bounds": [
+        409600.0,
+        3696000.0,
+        350.466,
+        410000.0,
+        3696400.0,
+        381.62
+      ],
+      "bytes": 73520,
+      "sha256": "8bd47335289e51ebebb81ba67a516a545b7d9f81d00124a678f1423f3e9ec357",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3696400,
+      "count": 2,
+      "bounds": [
+        409600.0,
+        3696400.0,
+        349.38100000000003,
+        410000.0,
+        3696800.0,
+        391.18500000000006
+      ],
+      "bytes": 5596,
+      "sha256": "2115a0aae4b8212df127939abb607dff21d85cc29aa775cb05a6546731c34658",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3696400.0,
+        349.38100000000003,
+        410000.0,
+        3696800.0,
+        391.18500000000006
+      ],
+      "bytes": 389369,
+      "sha256": "32a109fc81bd4903d5054f45c4b9dbca4e9c6bc2b27e4a7ffea3723d5d6ee9e3",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3696400,
+      "count": 604,
+      "bounds": [
+        409600.0,
+        3696400.0,
+        349.38100000000003,
+        410000.0,
+        3696800.0,
+        391.18500000000006
+      ],
+      "bytes": 76882,
+      "sha256": "66bba60a078883ac40eafa18f6b2f639b8f3119561afcf17e25ea448b64ee953",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3696800,
+      "count": 6,
+      "bounds": [
+        409600.0,
+        3696800.0,
+        346.26300000000003,
+        410000.0,
+        3697200.0,
+        394.96200000000005
+      ],
+      "bytes": 3473,
+      "sha256": "4dc5aad2f9f1c5a986f3260a5a1009eae5a28b029b2bd916f7cfc5de904f80d8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3696800.0,
+        346.26300000000003,
+        410000.0,
+        3697200.0,
+        394.96200000000005
+      ],
+      "bytes": 379920,
+      "sha256": "ecd705764abc182446b795f5e1c14e9dd84cd44bc995c4ec33c59617361f014b",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3696800,
+      "count": 442,
+      "bounds": [
+        409600.0,
+        3696800.0,
+        346.26300000000003,
+        410000.0,
+        3697200.0,
+        394.96200000000005
+      ],
+      "bytes": 57613,
+      "sha256": "2669cfbadd0458f42e738e2248946e2120ccb8c0decb426fb93bd33b0fa173fe",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3697200,
+      "count": 24,
+      "bounds": [
+        409600.0,
+        3697200.0,
+        347.543,
+        410000.0,
+        3697600.0,
+        359.33200000000005
+      ],
+      "bytes": 9975,
+      "sha256": "1b2121ce8273cdc3e4d9ef99498255d33910c024383a61fb23a9d60b202c9c29",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3697200.0,
+        347.543,
+        410000.0,
+        3697600.0,
+        359.33200000000005
+      ],
+      "bytes": 406631,
+      "sha256": "87f422f899b45568fa5cb63e425be787fa877567df31289123c1beb708ca7f27",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3697200,
+      "count": 616,
+      "bounds": [
+        409600.0,
+        3697200.0,
+        347.543,
+        410000.0,
+        3697600.0,
+        359.33200000000005
+      ],
+      "bytes": 81205,
+      "sha256": "1a6c77d2e6a208cc736eae20efdaaa7269edc1b5ac49977a3a7b463b7ab42463",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3697600,
+      "count": 22,
+      "bounds": [
+        409600.0,
+        3697600.0,
+        343.357,
+        410000.0,
+        3698000.0,
+        359.74100000000004
+      ],
+      "bytes": 8147,
+      "sha256": "2125f4b522cd454b69d1b6edd93bb333ab2e3befe9f71df5cfb9ed762e3523df",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3697600.0,
+        343.357,
+        410000.0,
+        3698000.0,
+        359.74100000000004
+      ],
+      "bytes": 401180,
+      "sha256": "4641983178a8aa559de34972f194f7cf296d735864bbb3eb712f683b26544d10",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3697600,
+      "count": 623,
+      "bounds": [
+        409600.0,
+        3697600.0,
+        343.357,
+        410000.0,
+        3698000.0,
+        359.74100000000004
+      ],
+      "bytes": 80585,
+      "sha256": "603b1dd2d920b9dcdb8ce28b1a0440a7be50e5c9a56caaa761428dd1fdb60f3b",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3698000,
+      "count": 38,
+      "bounds": [
+        409600.0,
+        3698000.0,
+        345.86,
+        410000.0,
+        3698400.0,
+        356.33000000000004
+      ],
+      "bytes": 11521,
+      "sha256": "2043fd4ad57b2b71927b13aa56416cb03919261db5cca4d20d9d08560e8dcf24",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3698000.0,
+        345.86,
+        410000.0,
+        3698400.0,
+        356.33000000000004
+      ],
+      "bytes": 406599,
+      "sha256": "edd19cc49855756fd319a01a033a912ed3bd2b0d69f187b28f18f75a6ded65f7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3698000,
+      "count": 407,
+      "bounds": [
+        409600.0,
+        3698000.0,
+        345.86,
+        410000.0,
+        3698400.0,
+        356.33000000000004
+      ],
+      "bytes": 54049,
+      "sha256": "fa7e7607fc84f04ea02a52030b554df0b5b1c6ca8580738b70203d20c8e9ba8a",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3698400,
+      "count": 77,
+      "bounds": [
+        409600.0,
+        3698400.0,
+        346.622,
+        410000.0,
+        3698800.0,
+        351.221
+      ],
+      "bytes": 17472,
+      "sha256": "97ea725ab2eb1c6ea83df9cfb056e37c25c25ea6bee4306790fefb66285e9631",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3698400.0,
+        346.622,
+        410000.0,
+        3698800.0,
+        351.221
+      ],
+      "bytes": 414117,
+      "sha256": "196dcd3a79cf3f7e75e8859ea34c9b4763006dd7523afa7f5821a073bffcd107",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3698400,
+      "count": 460,
+      "bounds": [
+        409600.0,
+        3698400.0,
+        346.622,
+        410000.0,
+        3698800.0,
+        351.221
+      ],
+      "bytes": 60885,
+      "sha256": "e649f659afe3c3f625039ea18bcb1d25b8480457f0879e3af4c361e4c96cf7ca",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/409600_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 409600,
+      "north": 3698800,
+      "count": 38,
+      "bounds": [
+        409600.0,
+        3698800.0,
+        346.10200000000003,
+        410000.0,
+        3699200.0,
+        349.73
+      ],
+      "bytes": 12462,
+      "sha256": "e363fa52801c99d27269f6f2d61b4672af6747fd2715845f2bf4000c9bd779d1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/409600_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/409600_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 409600,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        409600.0,
+        3698800.0,
+        346.10200000000003,
+        410000.0,
+        3699200.0,
+        349.73
+      ],
+      "bytes": 431263,
+      "sha256": "554f3245d986b29f0f83135d9b1ae2e43d4ff2786db900f0ff1e4c44e7e5aaaf",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/409600_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/409600_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 409600,
+      "north": 3698800,
+      "count": 496,
+      "bounds": [
+        409600.0,
+        3698800.0,
+        346.10200000000003,
+        410000.0,
+        3699200.0,
+        349.73
+      ],
+      "bytes": 66809,
+      "sha256": "0fc94377688763cc9c0381963769f7514872065d4a97825a6dfefd70f31ac1f0",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/409600_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3696000,
+      "count": 26,
+      "bounds": [
+        410000.0,
+        3696000.0,
+        350.01500000000004,
+        410400.0,
+        3696400.0,
+        357.723
+      ],
+      "bytes": 6187,
+      "sha256": "a4ec5faa64c83a69c8c6e0e02b3e8ed37f011b8fd4aee831313efc1f5ce36cd1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3696000.0,
+        350.01500000000004,
+        410400.0,
+        3696400.0,
+        357.723
+      ],
+      "bytes": 385326,
+      "sha256": "597229cc22e7960dca5017b71248be072abb83d0a7f6f96d2942f7df8b2be9af",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3696000,
+      "count": 502,
+      "bounds": [
+        410000.0,
+        3696000.0,
+        350.01500000000004,
+        410400.0,
+        3696400.0,
+        357.723
+      ],
+      "bytes": 65319,
+      "sha256": "0ab9ee2cb31d1b7dd74e1133ea73eee89f342be5dac0104733a606ffbc860569",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3696400,
+      "count": 66,
+      "bounds": [
+        410000.0,
+        3696400.0,
+        348.387,
+        410400.0,
+        3696800.0,
+        397.817
+      ],
+      "bytes": 49970,
+      "sha256": "888175d346a89d4b88bfe4bbc791a68f7c4757fca66cd93a4f65c943288a7182",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3696400.0,
+        348.387,
+        410400.0,
+        3696800.0,
+        397.817
+      ],
+      "bytes": 443362,
+      "sha256": "69d93af7fdce35a97f74df257b7e4e8b287278b73dabc870157787ab328188e1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3696400,
+      "count": 863,
+      "bounds": [
+        410000.0,
+        3696400.0,
+        348.387,
+        410400.0,
+        3696800.0,
+        397.817
+      ],
+      "bytes": 110517,
+      "sha256": "233c8ad8ab19eb7b7c9d1edccbd6fe9c92c6dda2e339ab6c583a3c593536e6b7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3696800,
+      "count": 35,
+      "bounds": [
+        410000.0,
+        3696800.0,
+        348.045,
+        410400.0,
+        3697200.0,
+        398.8
+      ],
+      "bytes": 13611,
+      "sha256": "5c34d691ade707b28d55ee41f8ab6bde4d24b2241f35ace7fc1ca14000ff6fc8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3696800.0,
+        348.045,
+        410400.0,
+        3697200.0,
+        398.8
+      ],
+      "bytes": 407895,
+      "sha256": "430141c7d894a0332d9dd532e8ce6b4c501f82f546073c03430e4d31eec6a04a",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3696800,
+      "count": 589,
+      "bounds": [
+        410000.0,
+        3696800.0,
+        348.045,
+        410400.0,
+        3697200.0,
+        398.8
+      ],
+      "bytes": 76656,
+      "sha256": "5b83aa5ddd8a54f3422b8174aa0f13bc788b3deeef208c15c1e0c39a6b876af8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3697200,
+      "count": 7,
+      "bounds": [
+        410000.0,
+        3697200.0,
+        347.605,
+        410400.0,
+        3697600.0,
+        359.18800000000005
+      ],
+      "bytes": 3670,
+      "sha256": "2eac874b5fc5806c5f86165276e23c7b81d9a799e9a8f9b5985b38c86efaa607",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3697200.0,
+        347.605,
+        410400.0,
+        3697600.0,
+        359.18800000000005
+      ],
+      "bytes": 383013,
+      "sha256": "ee5db26d97effe05562494026df0b3f9f287ff197c79fd4b7c807c5954332e19",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3697200,
+      "count": 354,
+      "bounds": [
+        410000.0,
+        3697200.0,
+        347.605,
+        410400.0,
+        3697600.0,
+        359.18800000000005
+      ],
+      "bytes": 45524,
+      "sha256": "61680a015a327fe68925e3ec824440d1be5c63df475d8e042e70019cddeee111",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3697600,
+      "count": 15,
+      "bounds": [
+        410000.0,
+        3697600.0,
+        346.766,
+        410400.0,
+        3698000.0,
+        359.15900000000005
+      ],
+      "bytes": 7125,
+      "sha256": "a7a01572b9310f3f60ac4a0410f09051e2628db2e41a6665ead7e9e395804ad7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3697600.0,
+        346.766,
+        410400.0,
+        3698000.0,
+        359.15900000000005
+      ],
+      "bytes": 396328,
+      "sha256": "675735c3de6666d234a7e5eec13c12562019cb27950f53b884e0ffac4d1955d8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3697600,
+      "count": 310,
+      "bounds": [
+        410000.0,
+        3697600.0,
+        346.766,
+        410400.0,
+        3698000.0,
+        359.15900000000005
+      ],
+      "bytes": 40481,
+      "sha256": "a5cf414b314c1521862fe1d76813aec6cc847845ce885169b365abfa62c2e77b",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3698000,
+      "count": 40,
+      "bounds": [
+        410000.0,
+        3698000.0,
+        346.14700000000005,
+        410400.0,
+        3698400.0,
+        356.34000000000003
+      ],
+      "bytes": 14902,
+      "sha256": "0aa4dd54e33fdf16705b98b823b1ffa2a5add73c5a7b89c9f3ee3d73a0943119",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3698000.0,
+        346.14700000000005,
+        410400.0,
+        3698400.0,
+        356.34000000000003
+      ],
+      "bytes": 395041,
+      "sha256": "799e5387af55148f8b7aa770c1e50ba2c9449e073ce0c6996ac9c1d8e0d44776",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3698000,
+      "count": 406,
+      "bounds": [
+        410000.0,
+        3698000.0,
+        346.14700000000005,
+        410400.0,
+        3698400.0,
+        356.34000000000003
+      ],
+      "bytes": 53358,
+      "sha256": "ca39b96476d63a43684b640d06295e24939463555e352ffeecd6cdd9cccadfe5",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3698400,
+      "count": 149,
+      "bounds": [
+        410000.0,
+        3698400.0,
+        347.00600000000003,
+        410400.0,
+        3698800.0,
+        349.91
+      ],
+      "bytes": 63579,
+      "sha256": "cba391c8b05a16d1159935fc3d9076a16ec93eae0640031198d7fbb618e37980",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3698400.0,
+        347.00600000000003,
+        410400.0,
+        3698800.0,
+        349.91
+      ],
+      "bytes": 510112,
+      "sha256": "75594aaee0f469446b553d3776aa821655e77c177b8cb3f93a6206bc9e76d27d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3698400,
+      "count": 498,
+      "bounds": [
+        410000.0,
+        3698400.0,
+        347.00600000000003,
+        410400.0,
+        3698800.0,
+        349.91
+      ],
+      "bytes": 66661,
+      "sha256": "3c77ba9e6f8ef2f0de6e95a0fc67cb1a829d9056d1b4ce7cf1ff86d89c980066",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410000_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410000,
+      "north": 3698800,
+      "count": 84,
+      "bounds": [
+        410000.0,
+        3698800.0,
+        347.13100000000003,
+        410400.0,
+        3699200.0,
+        350.21000000000004
+      ],
+      "bytes": 30831,
+      "sha256": "09f2e417031c2bbca584fd458a0e3d4d27a54855608a57863c6e260996c08fdc",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410000_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410000_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410000,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        410000.0,
+        3698800.0,
+        347.13100000000003,
+        410400.0,
+        3699200.0,
+        350.21000000000004
+      ],
+      "bytes": 452816,
+      "sha256": "79f673bcaf39cb70fcdc4ff4d47f3ee8e583290215b95e4530aaa164d69fb7e1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410000_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410000_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410000,
+      "north": 3698800,
+      "count": 405,
+      "bounds": [
+        410000.0,
+        3698800.0,
+        347.13100000000003,
+        410400.0,
+        3699200.0,
+        350.21000000000004
+      ],
+      "bytes": 53432,
+      "sha256": "58138d18e0a275a137f1f79f909b04e76bc8a67885e15d6e0f2ba92e9b9e27ec",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410000_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3696000,
+      "count": 36,
+      "bounds": [
+        410400.0,
+        3696000.0,
+        347.63000000000005,
+        410800.0,
+        3696400.0,
+        357.507
+      ],
+      "bytes": 13143,
+      "sha256": "589302838b19bdaaa1e71cdc825f99079b44f5a757e0ef70bdb59bd726c0aa24",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3696000.0,
+        347.63000000000005,
+        410800.0,
+        3696400.0,
+        357.507
+      ],
+      "bytes": 418977,
+      "sha256": "6f0e553070f6edbffec13b7e22d7c1d3a4bf470bf40e28e2653e5a9ad579c4cd",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3696000,
+      "count": 626,
+      "bounds": [
+        410400.0,
+        3696000.0,
+        347.63000000000005,
+        410800.0,
+        3696400.0,
+        357.507
+      ],
+      "bytes": 83084,
+      "sha256": "594128cfbb2574a4294dd3639af4850329ad5312a43c686a6d6270d9bf932a2e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3696400,
+      "count": 27,
+      "bounds": [
+        410400.0,
+        3696400.0,
+        349.56,
+        410800.0,
+        3696800.0,
+        353.77700000000004
+      ],
+      "bytes": 14705,
+      "sha256": "dcb7ec16105e869a2d472fe7248373e6a0524620906438f122bb409ad01d8543",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3696400.0,
+        349.56,
+        410800.0,
+        3696800.0,
+        353.77700000000004
+      ],
+      "bytes": 426871,
+      "sha256": "1ba7697a8e2f2ec31a81cb8d3953da716a0a8413e31246a1d80000ad9f095a65",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3696400,
+      "count": 721,
+      "bounds": [
+        410400.0,
+        3696400.0,
+        349.56,
+        410800.0,
+        3696800.0,
+        353.77700000000004
+      ],
+      "bytes": 97021,
+      "sha256": "2ad0e17c3d4db15d65d417e4b464ffead9e8201c1ae678eb2b316a40ed779da3",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3696800,
+      "count": 49,
+      "bounds": [
+        410400.0,
+        3696800.0,
+        348.68,
+        410800.0,
+        3697200.0,
+        351.55400000000003
+      ],
+      "bytes": 15386,
+      "sha256": "8f4cb09537daa8257e5957455beb81f871d1e3a06c7c9ec5de8d8e081af57d1b",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3696800.0,
+        348.68,
+        410800.0,
+        3697200.0,
+        351.55400000000003
+      ],
+      "bytes": 398385,
+      "sha256": "bfdd8854bd725dccab1a2a725730972a70ec545167873bb9b341659471f9b879",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3696800,
+      "count": 513,
+      "bounds": [
+        410400.0,
+        3696800.0,
+        348.68,
+        410800.0,
+        3697200.0,
+        351.55400000000003
+      ],
+      "bytes": 67068,
+      "sha256": "3c011c89ef6c6269601d3a05f80c10a4418d732ec459f14d15a1207a11645ef2",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3697200,
+      "count": 70,
+      "bounds": [
+        410400.0,
+        3697200.0,
+        348.185,
+        410800.0,
+        3697600.0,
+        351.73800000000006
+      ],
+      "bytes": 23813,
+      "sha256": "e88ca7ba05142d0bb0f2e71ec1e23fd083ff6ae89b35767867107ef5cc2a3336",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3697200.0,
+        348.185,
+        410800.0,
+        3697600.0,
+        351.73800000000006
+      ],
+      "bytes": 444807,
+      "sha256": "4a9bd691099955a0a648ea5cc3d33aa9865bd70ec1f0b8b3845ec27a1724d939",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3697200,
+      "count": 702,
+      "bounds": [
+        410400.0,
+        3697200.0,
+        348.185,
+        410800.0,
+        3697600.0,
+        351.73800000000006
+      ],
+      "bytes": 92344,
+      "sha256": "3132dd58e577d39dd4b564f09b274b791a46f71006bb2a77b76459ecbe3f12c7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3697600,
+      "count": 59,
+      "bounds": [
+        410400.0,
+        3697600.0,
+        347.809,
+        410800.0,
+        3698000.0,
+        350.985
+      ],
+      "bytes": 32531,
+      "sha256": "0d8be5e785767afe2d2e4d9d802ba36e0f2c1390cda9080fb6286ba84faebca2",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3697600.0,
+        347.809,
+        410800.0,
+        3698000.0,
+        350.985
+      ],
+      "bytes": 425201,
+      "sha256": "a4d50acaa9e77578fe378049d6ee296f5eac32c83f52ea8f28392f5191f22691",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3697600,
+      "count": 446,
+      "bounds": [
+        410400.0,
+        3697600.0,
+        347.809,
+        410800.0,
+        3698000.0,
+        350.985
+      ],
+      "bytes": 59516,
+      "sha256": "ed49e82380ef2501fbaacefeaf58b2155a4d3a9614661bcd5df207e1298f2f89",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3698000,
+      "count": 83,
+      "bounds": [
+        410400.0,
+        3698000.0,
+        346.41900000000004,
+        410800.0,
+        3698400.0,
+        353.57000000000005
+      ],
+      "bytes": 38714,
+      "sha256": "2171990f08e2c2f646af855f3466f529bb2648cfb63af429ad17183fb3c56f88",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3698000.0,
+        346.41900000000004,
+        410800.0,
+        3698400.0,
+        353.57000000000005
+      ],
+      "bytes": 425305,
+      "sha256": "58df3dd9807a8e74772cf66e31252d2977f63e60f7663f9145bb0b25271a5b7e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3698000,
+      "count": 680,
+      "bounds": [
+        410400.0,
+        3698000.0,
+        346.41900000000004,
+        410800.0,
+        3698400.0,
+        353.57000000000005
+      ],
+      "bytes": 84481,
+      "sha256": "f2d9ac80567a02503bb556e074d19a0dbd68511b12890b7ada89f43c5b5a942c",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3698400,
+      "count": 126,
+      "bounds": [
+        410400.0,
+        3698400.0,
+        348.47700000000003,
+        410800.0,
+        3698800.0,
+        350.61400000000003
+      ],
+      "bytes": 58070,
+      "sha256": "bb429f0513f3d7dfe00269eb63ac75eac7efc866d8d11a7031035debee79fd68",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3698400.0,
+        348.47700000000003,
+        410800.0,
+        3698800.0,
+        350.61400000000003
+      ],
+      "bytes": 477873,
+      "sha256": "dc1afa07d02c381df063f327a41c65aa8b5e2eb9529dbb0189cc2f716d3fa249",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3698400,
+      "count": 666,
+      "bounds": [
+        410400.0,
+        3698400.0,
+        348.47700000000003,
+        410800.0,
+        3698800.0,
+        350.61400000000003
+      ],
+      "bytes": 86680,
+      "sha256": "814d5fe0fe4d1deffec3d3c4007850c792ae9ae6a3b01ca9f57b5d1184dece63",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410400_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410400,
+      "north": 3698800,
+      "count": 87,
+      "bounds": [
+        410400.0,
+        3698800.0,
+        347.949,
+        410800.0,
+        3699200.0,
+        350.94000000000005
+      ],
+      "bytes": 32360,
+      "sha256": "e39ab598c29c02f61ce96ab035754f9f89f1b91ac5a3e31db0a30e2f80dfaebe",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410400_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410400_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410400,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        410400.0,
+        3698800.0,
+        347.949,
+        410800.0,
+        3699200.0,
+        350.94000000000005
+      ],
+      "bytes": 457689,
+      "sha256": "86de656f1081aac3cd761b73be6107894c1ba3b232c7d5cd38e9e298bde4331e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410400_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410400_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410400,
+      "north": 3698800,
+      "count": 566,
+      "bounds": [
+        410400.0,
+        3698800.0,
+        347.949,
+        410800.0,
+        3699200.0,
+        350.94000000000005
+      ],
+      "bytes": 74020,
+      "sha256": "0d109b3d2b1a5405fef8a06f865593a3c5ea38073c55bdd077b580e6daa401c9",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410400_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3696000,
+      "count": 35,
+      "bounds": [
+        410800.0,
+        3696000.0,
+        351.76800000000003,
+        411200.0,
+        3696400.0,
+        358.27200000000005
+      ],
+      "bytes": 12408,
+      "sha256": "e83875b1e4e8ad3bdd19a14695efd28405679b8e0f1888d7d4d7298dc27fc297",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3696000.0,
+        351.76800000000003,
+        411200.0,
+        3696400.0,
+        358.27200000000005
+      ],
+      "bytes": 383431,
+      "sha256": "4629e51d71983fd15ffcf0517d3f64155925129f988a0ffcb347213962857d25",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3696000,
+      "count": 474,
+      "bounds": [
+        410800.0,
+        3696000.0,
+        351.76800000000003,
+        411200.0,
+        3696400.0,
+        358.27200000000005
+      ],
+      "bytes": 61186,
+      "sha256": "ce31275269a9bc9216c371ae9e4bf8f21d91c09c5c23db2182b8101c17922d5d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3696400,
+      "count": 34,
+      "bounds": [
+        410800.0,
+        3696400.0,
+        350.295,
+        411200.0,
+        3696800.0,
+        357.3
+      ],
+      "bytes": 9420,
+      "sha256": "268b6e359d3e3866bc172bbdcd6c72d2b12f422a0ceadc7c75894d12b9f134cf",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3696400.0,
+        350.295,
+        411200.0,
+        3696800.0,
+        357.3
+      ],
+      "bytes": 411565,
+      "sha256": "c89bc04a45c50795272b0e03c8b9224e4c456151429b0eada63d1904bf8b2f59",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3696400,
+      "count": 448,
+      "bounds": [
+        410800.0,
+        3696400.0,
+        350.295,
+        411200.0,
+        3696800.0,
+        357.3
+      ],
+      "bytes": 59569,
+      "sha256": "fe15697e1ec532f25fdd5a20811852f0cf90674ffdc54fa526b65b7588f72a44",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3696800,
+      "count": 111,
+      "bounds": [
+        410800.0,
+        3696800.0,
+        349.766,
+        411200.0,
+        3697200.0,
+        352.454
+      ],
+      "bytes": 52558,
+      "sha256": "2974ed02c2544401d95c607ca30f91084639a5e8c34af70ad3ba981809cd2e07",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3696800.0,
+        349.766,
+        411200.0,
+        3697200.0,
+        352.454
+      ],
+      "bytes": 486334,
+      "sha256": "c9e413c7379e542ccc79b88eb63dfd2a73684414ad05b97024d619f5d48e4db1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3696800,
+      "count": 615,
+      "bounds": [
+        410800.0,
+        3696800.0,
+        349.766,
+        411200.0,
+        3697200.0,
+        352.454
+      ],
+      "bytes": 82776,
+      "sha256": "d61405ba21b4b448431c317a7a1f5cd36d7c9ab8597caa17e24bb2b6bd3a2f71",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3697200,
+      "count": 162,
+      "bounds": [
+        410800.0,
+        3697200.0,
+        349.814,
+        411200.0,
+        3697600.0,
+        352.045
+      ],
+      "bytes": 64065,
+      "sha256": "1527f42d9ce277d18893bb838a181fba77688996863a48d8a874939a7b88356c",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3697200.0,
+        349.814,
+        411200.0,
+        3697600.0,
+        352.045
+      ],
+      "bytes": 514500,
+      "sha256": "59b8994e81a1c205d0c22554f80070f92e895df519dc9e10673e73a29742b8b8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3697200,
+      "count": 585,
+      "bounds": [
+        410800.0,
+        3697200.0,
+        349.814,
+        411200.0,
+        3697600.0,
+        352.045
+      ],
+      "bytes": 76813,
+      "sha256": "8469d2e01c787d8cad3292c24ad3951fa45fdc59b8e514434756a40f2131dfb5",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3697600,
+      "count": 122,
+      "bounds": [
+        410800.0,
+        3697600.0,
+        349.112,
+        411200.0,
+        3698000.0,
+        354.153
+      ],
+      "bytes": 69619,
+      "sha256": "c6f97accd8802a5adeb59bd58b16c8dced9c9ef4294862066d08800dc3dd8f5a",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3697600.0,
+        349.112,
+        411200.0,
+        3698000.0,
+        354.153
+      ],
+      "bytes": 487487,
+      "sha256": "f78015ac46723302b8225d9c72eafbf9aeeca3a40048b169730550d12bfaa0f0",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3697600,
+      "count": 494,
+      "bounds": [
+        410800.0,
+        3697600.0,
+        349.112,
+        411200.0,
+        3698000.0,
+        354.153
+      ],
+      "bytes": 65304,
+      "sha256": "2319dc759592b9ef46122bd6656b260ef25e7239d41c1bdb704229841c8c8118",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3698000,
+      "count": 143,
+      "bounds": [
+        410800.0,
+        3698000.0,
+        348.499,
+        411200.0,
+        3698400.0,
+        355.485
+      ],
+      "bytes": 69785,
+      "sha256": "093950face532ebcf8c23f6f98c2354293a205a7c0cd26d92f4f01fb8148f054",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3698000.0,
+        348.499,
+        411200.0,
+        3698400.0,
+        355.485
+      ],
+      "bytes": 487615,
+      "sha256": "191049ac86fafaff03df1def94d35ba52ce8407730832ccf01b9c7ef4557187d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3698000,
+      "count": 498,
+      "bounds": [
+        410800.0,
+        3698000.0,
+        348.499,
+        411200.0,
+        3698400.0,
+        355.485
+      ],
+      "bytes": 65057,
+      "sha256": "b1dba95155159d6f332fef2747ab3e7962cc4e207c1efd207806d7293b8790c8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3698400,
+      "count": 125,
+      "bounds": [
+        410800.0,
+        3698400.0,
+        349.221,
+        411200.0,
+        3698800.0,
+        356.38000000000005
+      ],
+      "bytes": 52732,
+      "sha256": "bc9bfb275888a50ab1b1500ae26a2fbddf4bc4285f33c0e68cdb34bb2239caa0",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3698400.0,
+        349.221,
+        411200.0,
+        3698800.0,
+        356.38000000000005
+      ],
+      "bytes": 498184,
+      "sha256": "3749a7cee8c62962b1b5924d2512bc0d12feb000b15af3b0eb32adc5b5435415",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3698400,
+      "count": 731,
+      "bounds": [
+        410800.0,
+        3698400.0,
+        349.221,
+        411200.0,
+        3698800.0,
+        356.38000000000005
+      ],
+      "bytes": 98311,
+      "sha256": "e9da1e1d714bf9c896e9d78e96381488d6b719309fe763a7b4247282bed49562",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/410800_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 410800,
+      "north": 3698800,
+      "count": 165,
+      "bounds": [
+        410800.0,
+        3698800.0,
+        348.899,
+        411200.0,
+        3699200.0,
+        351.887
+      ],
+      "bytes": 61417,
+      "sha256": "5c0e8e903972fe05fc995b9d17621baa9dd903934ca1e57e5b8f7d54c696f6fa",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/410800_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/410800_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 410800,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        410800.0,
+        3698800.0,
+        348.899,
+        411200.0,
+        3699200.0,
+        351.887
+      ],
+      "bytes": 525382,
+      "sha256": "ff61f8ccf0e12b6d6a72be05fb659f1bd2f023700112a411fadbbe79ec66deed",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/410800_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/410800_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 410800,
+      "north": 3698800,
+      "count": 700,
+      "bounds": [
+        410800.0,
+        3698800.0,
+        348.899,
+        411200.0,
+        3699200.0,
+        351.887
+      ],
+      "bytes": 93445,
+      "sha256": "c4c16eb54063fc7f07ffd8768a459b8a1b3a5046f56b3036362617cf6ce0c805",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/410800_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3696000,
+      "count": 27,
+      "bounds": [
+        411200.0,
+        3696000.0,
+        351.894,
+        411600.0,
+        3696400.0,
+        366.51800000000003
+      ],
+      "bytes": 9894,
+      "sha256": "29178ffda1b48a33659c9cf56631db7ec54c73d0c1923eb88c009f05de6ece53",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3696000.0,
+        351.894,
+        411600.0,
+        3696400.0,
+        366.51800000000003
+      ],
+      "bytes": 397748,
+      "sha256": "8603a3daa656d0ce66423b5d22c9af2cb500ece2101688e0b6284c6341098cb8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3696000,
+      "count": 436,
+      "bounds": [
+        411200.0,
+        3696000.0,
+        351.894,
+        411600.0,
+        3696400.0,
+        366.51800000000003
+      ],
+      "bytes": 56861,
+      "sha256": "4ca34dbc96fcd1b5692ac7a6d9e1ac40e478ce2537555484d676d5db3f83b609",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3696400,
+      "count": 36,
+      "bounds": [
+        411200.0,
+        3696400.0,
+        351.30800000000005,
+        411600.0,
+        3696800.0,
+        360.56500000000005
+      ],
+      "bytes": 14187,
+      "sha256": "dc868fbb9cdbfb599c985d8b9a1744cbf1246eedff2377c8d45c9b4789e72967",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3696400.0,
+        351.30800000000005,
+        411600.0,
+        3696800.0,
+        360.56500000000005
+      ],
+      "bytes": 381028,
+      "sha256": "a7a63e135713b566cb8b1aeedbf1be5bc38bbf3ec71bb20eae0a8e200b3bed51",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3696400,
+      "count": 474,
+      "bounds": [
+        411200.0,
+        3696400.0,
+        351.30800000000005,
+        411600.0,
+        3696800.0,
+        360.56500000000005
+      ],
+      "bytes": 61871,
+      "sha256": "a0c3670fc0a95d8c16e09dc79ad566d9020718b9ea8983a13a277c4335950642",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3696800,
+      "count": 126,
+      "bounds": [
+        411200.0,
+        3696800.0,
+        350.57000000000005,
+        411600.0,
+        3697200.0,
+        353.343
+      ],
+      "bytes": 67066,
+      "sha256": "7d9f2af0fb56bf177b544229e6ebb419a5d55f0965a6ce9df2b8e9b7d3478827",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3696800.0,
+        350.57000000000005,
+        411600.0,
+        3697200.0,
+        353.343
+      ],
+      "bytes": 493743,
+      "sha256": "a63203c70f0f7c567e3bad2f2c6dc7392ff84418d4cb94b3b9fbcdb910c66a4d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3696800,
+      "count": 543,
+      "bounds": [
+        411200.0,
+        3696800.0,
+        350.57000000000005,
+        411600.0,
+        3697200.0,
+        353.343
+      ],
+      "bytes": 71703,
+      "sha256": "c72062ca6b72f124dc55318995e1f3b0015b100fb60fc84164bd3a70da0b0fa7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3697200,
+      "count": 152,
+      "bounds": [
+        411200.0,
+        3697200.0,
+        351.16200000000003,
+        411600.0,
+        3697600.0,
+        352.983
+      ],
+      "bytes": 69316,
+      "sha256": "fcbb3de0c060ba4cbc2d853e267c13b33a13a5cea7b95ab0b0535fd113fdc890",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3697200.0,
+        351.16200000000003,
+        411600.0,
+        3697600.0,
+        352.983
+      ],
+      "bytes": 525016,
+      "sha256": "ab0d5ad7d053245b6def58b5998f07f3a012bc3f9a23681c67401a725561194b",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3697200,
+      "count": 671,
+      "bounds": [
+        411200.0,
+        3697200.0,
+        351.16200000000003,
+        411600.0,
+        3697600.0,
+        352.983
+      ],
+      "bytes": 87262,
+      "sha256": "c5abf585195f31fb65ba224eeb5fb109e9cb31d0534776d95cc9a30670450778",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3697600,
+      "count": 142,
+      "bounds": [
+        411200.0,
+        3697600.0,
+        350.13800000000003,
+        411600.0,
+        3698000.0,
+        352.853
+      ],
+      "bytes": 64883,
+      "sha256": "103891a47ee80746c7092c92003a1446c99a17785244356c88948504e34f7876",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3697600.0,
+        350.13800000000003,
+        411600.0,
+        3698000.0,
+        352.853
+      ],
+      "bytes": 514614,
+      "sha256": "efe21a213fe0f289aac74e4e34aaf4cf7fcdb5c7c44c01c6d7d4820fba5e7256",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3697600,
+      "count": 596,
+      "bounds": [
+        411200.0,
+        3697600.0,
+        350.13800000000003,
+        411600.0,
+        3698000.0,
+        352.853
+      ],
+      "bytes": 77764,
+      "sha256": "8e5e1d7b919a7d4bb316fa08cb6dd4e837b418541c3f716450b337774d4da0c7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3698000,
+      "count": 160,
+      "bounds": [
+        411200.0,
+        3698000.0,
+        349.855,
+        411600.0,
+        3698400.0,
+        355.15900000000005
+      ],
+      "bytes": 65945,
+      "sha256": "a2907b43d91fbdeb0a336902379ae67521039ba458ceaf846b34cd1cdc01baf7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3698000.0,
+        349.855,
+        411600.0,
+        3698400.0,
+        355.15900000000005
+      ],
+      "bytes": 506190,
+      "sha256": "8b5865788de0df7019ce9396d38442520c13046397d493b943290fb4c11509e0",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3698000,
+      "count": 607,
+      "bounds": [
+        411200.0,
+        3698000.0,
+        349.855,
+        411600.0,
+        3698400.0,
+        355.15900000000005
+      ],
+      "bytes": 79914,
+      "sha256": "5e79b66f435a386cf1620a5fb09ed4172a44d8016f8180c57722bfb64a30fc4d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3698400,
+      "count": 117,
+      "bounds": [
+        411200.0,
+        3698400.0,
+        350.05100000000004,
+        411600.0,
+        3698800.0,
+        356.38000000000005
+      ],
+      "bytes": 33919,
+      "sha256": "d679ff2ee739127a69bb643efa2487a3faa9a7b17bea9fadae74cf5f3d661c1e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3698400.0,
+        350.05100000000004,
+        411600.0,
+        3698800.0,
+        356.38000000000005
+      ],
+      "bytes": 452456,
+      "sha256": "230fb5bc7864490d5d14972cd89eeb2f44e2c494ef0a905038eec145ca4376a3",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3698400,
+      "count": 696,
+      "bounds": [
+        411200.0,
+        3698400.0,
+        350.05100000000004,
+        411600.0,
+        3698800.0,
+        356.38000000000005
+      ],
+      "bytes": 94533,
+      "sha256": "ab83021153bcecd4924ab3e40b5d65ab29a711ea3161217c14199e5ee10095ed",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411200_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411200,
+      "north": 3698800,
+      "count": 156,
+      "bounds": [
+        411200.0,
+        3698800.0,
+        350.97,
+        411600.0,
+        3699200.0,
+        352.77200000000005
+      ],
+      "bytes": 38196,
+      "sha256": "9a1dca4bd1b576bc57f86087f1388eb07900d8205775320ddcc7fd0774c77e08",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411200_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411200_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411200,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        411200.0,
+        3698800.0,
+        350.97,
+        411600.0,
+        3699200.0,
+        352.77200000000005
+      ],
+      "bytes": 506307,
+      "sha256": "74789c42d4260fca87f576e798c2c67de636762b47274eb1e507de3ff3ec9de1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411200_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411200_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411200,
+      "north": 3698800,
+      "count": 852,
+      "bounds": [
+        411200.0,
+        3698800.0,
+        350.97,
+        411600.0,
+        3699200.0,
+        352.77200000000005
+      ],
+      "bytes": 113183,
+      "sha256": "2fd74158c2090cf66f93b2cbd225eb60f056ebbabd39cefc95e20b2e4c529240",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411200_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3696000,
+      "count": 23,
+      "bounds": [
+        411600.0,
+        3696000.0,
+        352.60100000000006,
+        412000.0,
+        3696400.0,
+        366.54600000000005
+      ],
+      "bytes": 7643,
+      "sha256": "68ac28bc26dc4f0645b8bd8b69cae12e98aaf404cf2016a081f052e72d946d69",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3696000.0,
+        352.60100000000006,
+        412000.0,
+        3696400.0,
+        366.54600000000005
+      ],
+      "bytes": 391572,
+      "sha256": "487e98e0bdccd62b01cda3aff3fbc3bd7ec7bb4409dcb1efc62c921fc17d5eaf",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3696000,
+      "count": 460,
+      "bounds": [
+        411600.0,
+        3696000.0,
+        352.60100000000006,
+        412000.0,
+        3696400.0,
+        366.54600000000005
+      ],
+      "bytes": 60491,
+      "sha256": "08f082d674ab15d5a29d5e2fc8c3574453baf68bd8204510197488ad8d217306",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3696400,
+      "count": 51,
+      "bounds": [
+        411600.0,
+        3696400.0,
+        352.211,
+        412000.0,
+        3696800.0,
+        354.95700000000005
+      ],
+      "bytes": 15228,
+      "sha256": "c70b94052bce1d5a5d112638347671f4f6ba8f894fe46f6a704668a9e8f0326f",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3696400.0,
+        352.211,
+        412000.0,
+        3696800.0,
+        354.95700000000005
+      ],
+      "bytes": 391299,
+      "sha256": "0931c24ceebb8627ce2095289cf3c01ac03365c69d46e5a97b2d6a02fade2337",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3696400,
+      "count": 368,
+      "bounds": [
+        411600.0,
+        3696400.0,
+        352.211,
+        412000.0,
+        3696800.0,
+        354.95700000000005
+      ],
+      "bytes": 49331,
+      "sha256": "e359f0b19c1ad73869a4d00d20356aa30348d9b9cd8fbe1ad49153556732970c",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3696800,
+      "count": 84,
+      "bounds": [
+        411600.0,
+        3696800.0,
+        351.83900000000006,
+        412000.0,
+        3697200.0,
+        353.73800000000006
+      ],
+      "bytes": 39237,
+      "sha256": "5c572129fe82fbb6ed1755d6588a0e65f39b001ceeebe4ed2dc6affc0b31c042",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3696800.0,
+        351.83900000000006,
+        412000.0,
+        3697200.0,
+        353.73800000000006
+      ],
+      "bytes": 432788,
+      "sha256": "1f8a251d3558e542212690ccbabfa56d197c45f2df804b32cb54c6ebc93e0c27",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3696800,
+      "count": 572,
+      "bounds": [
+        411600.0,
+        3696800.0,
+        351.83900000000006,
+        412000.0,
+        3697200.0,
+        353.73800000000006
+      ],
+      "bytes": 76474,
+      "sha256": "2a8c7512eefe784744d9276dc89c0f58d9bc567912ff04ec3119b3ce735896a9",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3697200,
+      "count": 153,
+      "bounds": [
+        411600.0,
+        3697200.0,
+        351.869,
+        412000.0,
+        3697600.0,
+        354.035
+      ],
+      "bytes": 78415,
+      "sha256": "58a079b2bba9fe0ce2b99bf787059fea4e52334061189e1bf7e4c3b9b3c64ef5",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3697200.0,
+        351.869,
+        412000.0,
+        3697600.0,
+        354.035
+      ],
+      "bytes": 525548,
+      "sha256": "c8dd33d0620d3e046d36517e3363363fdffec8842115c14fda2c55b122e28e68",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3697200,
+      "count": 864,
+      "bounds": [
+        411600.0,
+        3697200.0,
+        351.869,
+        412000.0,
+        3697600.0,
+        354.035
+      ],
+      "bytes": 114217,
+      "sha256": "503615d3761a34ec75f15c4c7178a912cd0bc5d7de558db610d4556b8712283a",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3697600,
+      "count": 186,
+      "bounds": [
+        411600.0,
+        3697600.0,
+        351.197,
+        412000.0,
+        3698000.0,
+        353.89200000000005
+      ],
+      "bytes": 79426,
+      "sha256": "1bd0ae12e52a73b2396dcd012876ea7e9d7372f330db02abe70a035304a3249c",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3697600.0,
+        351.197,
+        412000.0,
+        3698000.0,
+        353.89200000000005
+      ],
+      "bytes": 539115,
+      "sha256": "2ac94554f068e1cedef47c969b00e6df99a6e06c8eb951433e6142d4c2b0368e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3697600,
+      "count": 905,
+      "bounds": [
+        411600.0,
+        3697600.0,
+        351.197,
+        412000.0,
+        3698000.0,
+        353.89200000000005
+      ],
+      "bytes": 121262,
+      "sha256": "b0767afa8839f7981c24bd3461f8f1f7ca52d0515679df28557984805a816188",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3698000,
+      "count": 132,
+      "bounds": [
+        411600.0,
+        3698000.0,
+        351.271,
+        412000.0,
+        3698400.0,
+        353.84900000000005
+      ],
+      "bytes": 58095,
+      "sha256": "e7e80f8d33f232b773ff5679a67425573c33dea3ff9f3805a49a66dc8cb25691",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3698000.0,
+        351.271,
+        412000.0,
+        3698400.0,
+        353.84900000000005
+      ],
+      "bytes": 497396,
+      "sha256": "6d5b22988c6e390db44a238919107a2c0b8792cfc4fc201ca2c1de0458a4d644",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3698000,
+      "count": 832,
+      "bounds": [
+        411600.0,
+        3698000.0,
+        351.271,
+        412000.0,
+        3698400.0,
+        353.84900000000005
+      ],
+      "bytes": 111187,
+      "sha256": "e7389dfada9711b3588273494f39c1c5a4cc12251277b33dd80ae8b9215d6a4a",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3698400,
+      "count": 135,
+      "bounds": [
+        411600.0,
+        3698400.0,
+        350.84000000000003,
+        412000.0,
+        3698800.0,
+        353.60400000000004
+      ],
+      "bytes": 36261,
+      "sha256": "150ce50255402ff0734cee820cbba6b89ecffd3042d3cfeedb353ba40903fa67",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3698400.0,
+        350.84000000000003,
+        412000.0,
+        3698800.0,
+        353.60400000000004
+      ],
+      "bytes": 485833,
+      "sha256": "d6fb2e2b5d27dea26f481beeea89aaa6a607ca9e45f767aa2f438206a4907853",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3698400,
+      "count": 759,
+      "bounds": [
+        411600.0,
+        3698400.0,
+        350.84000000000003,
+        412000.0,
+        3698800.0,
+        353.60400000000004
+      ],
+      "bytes": 99922,
+      "sha256": "c144859cbb10767d77b5d6ad6f06ad2508c68e2301cb6db8858314afe8a3971f",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/411600_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 411600,
+      "north": 3698800,
+      "count": 151,
+      "bounds": [
+        411600.0,
+        3698800.0,
+        351.579,
+        412000.0,
+        3699200.0,
+        353.752
+      ],
+      "bytes": 51809,
+      "sha256": "0496a086aa1211214570819bfe5d3b4e562006c5309be00370fb75bb350918cc",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/411600_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/411600_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 411600,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        411600.0,
+        3698800.0,
+        351.579,
+        412000.0,
+        3699200.0,
+        353.752
+      ],
+      "bytes": 513764,
+      "sha256": "318bbadd6e3e64a32a2807981669600bc390b408a5e72117cae9d85876b2f5e9",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/411600_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/411600_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 411600,
+      "north": 3698800,
+      "count": 962,
+      "bounds": [
+        411600.0,
+        3698800.0,
+        351.579,
+        412000.0,
+        3699200.0,
+        353.752
+      ],
+      "bytes": 130253,
+      "sha256": "c0fca087dee58e9d57942554e3b32819fabd733786c9ceaaba84eef3f3905827",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/411600_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3696000,
+      "count": 61,
+      "bounds": [
+        412000.0,
+        3696000.0,
+        354.004,
+        412400.0,
+        3696400.0,
+        366.37800000000004
+      ],
+      "bytes": 28553,
+      "sha256": "496be860850d462f3f5a5a1ab8d512f6e1c9805b61594ec14c518d004a60e8f3",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3696000.0,
+        354.004,
+        412400.0,
+        3696400.0,
+        366.37800000000004
+      ],
+      "bytes": 420801,
+      "sha256": "96b8fe4de692430a442dbca95a23c99f012c133de6017ed6541792f4ec703735",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3696000,
+      "count": 591,
+      "bounds": [
+        412000.0,
+        3696000.0,
+        354.004,
+        412400.0,
+        3696400.0,
+        366.37800000000004
+      ],
+      "bytes": 79731,
+      "sha256": "dadac81b4249db0a16de0c3d33f856c16860250ee4ee7ea9159713ba502c9eda",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3696400,
+      "count": 54,
+      "bounds": [
+        412000.0,
+        3696400.0,
+        352.781,
+        412400.0,
+        3696800.0,
+        356.278
+      ],
+      "bytes": 27687,
+      "sha256": "c4e04b599583b78be00a55a2976609549d66cc2ec92fb9fdff728e53296ed531",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3696400.0,
+        352.781,
+        412400.0,
+        3696800.0,
+        356.278
+      ],
+      "bytes": 419372,
+      "sha256": "8d9fa9b148fd181b8ceb99550b87932212905e2c16d7cb920af2f7a664887684",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3696400,
+      "count": 661,
+      "bounds": [
+        412000.0,
+        3696400.0,
+        352.781,
+        412400.0,
+        3696800.0,
+        356.278
+      ],
+      "bytes": 89079,
+      "sha256": "8422210ca723c1353aff3fb8e7e2a03231e83e0f356233052cc327b0ff676163",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3696800,
+      "count": 79,
+      "bounds": [
+        412000.0,
+        3696800.0,
+        352.709,
+        412400.0,
+        3697200.0,
+        354.88300000000004
+      ],
+      "bytes": 49040,
+      "sha256": "826f01df9eb34bcd36a46f118ff674b9e2adff3a3bc30164a61aa4f7c40e388f",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3696800.0,
+        352.709,
+        412400.0,
+        3697200.0,
+        354.88300000000004
+      ],
+      "bytes": 440429,
+      "sha256": "a2ec2d714ff66779ef3d9b864d9aa460d5919a1a262851bc9d4c8e7def7495d2",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3696800,
+      "count": 458,
+      "bounds": [
+        412000.0,
+        3696800.0,
+        352.709,
+        412400.0,
+        3697200.0,
+        354.88300000000004
+      ],
+      "bytes": 62050,
+      "sha256": "f32bcf9c67f215d1ea69d3844a9d9082920e06f09b544ae0248530959b7590f8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3697200,
+      "count": 102,
+      "bounds": [
+        412000.0,
+        3697200.0,
+        352.495,
+        412400.0,
+        3697600.0,
+        355.48600000000005
+      ],
+      "bytes": 45502,
+      "sha256": "23293b0df7c0d743c3d921779d93776db74ee7784db64be5f6fc89feda7f31c9",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3697200.0,
+        352.495,
+        412400.0,
+        3697600.0,
+        355.48600000000005
+      ],
+      "bytes": 442693,
+      "sha256": "2d75c091ea9a976c2ce3263098e6e431294960586d7360fbaa9e530cf816dde0",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3697200,
+      "count": 863,
+      "bounds": [
+        412000.0,
+        3697200.0,
+        352.495,
+        412400.0,
+        3697600.0,
+        355.48600000000005
+      ],
+      "bytes": 116759,
+      "sha256": "94184da9aa597df55b8d4786e5698e14b9b0dc0f1e928bfafc03c376dd274812",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3697600,
+      "count": 163,
+      "bounds": [
+        412000.0,
+        3697600.0,
+        352.46400000000006,
+        412400.0,
+        3698000.0,
+        354.91900000000004
+      ],
+      "bytes": 77461,
+      "sha256": "9dd30253149ea08dfe798f5b9026f3127afbd39ce1d0bc582b6c78f195d8207c",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3697600.0,
+        352.46400000000006,
+        412400.0,
+        3698000.0,
+        354.91900000000004
+      ],
+      "bytes": 516932,
+      "sha256": "16d99798adeba969413672fa95694dc74cd17c0691e10b03282b8f2d1f1196ea",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3697600,
+      "count": 1142,
+      "bounds": [
+        412000.0,
+        3697600.0,
+        352.46400000000006,
+        412400.0,
+        3698000.0,
+        354.91900000000004
+      ],
+      "bytes": 154897,
+      "sha256": "fc806c5eb58f7d8d6d6e781e3972e178f91e848058d60d1943cc7eee3065e4c8",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3698000,
+      "count": 151,
+      "bounds": [
+        412000.0,
+        3698000.0,
+        353.028,
+        412400.0,
+        3698400.0,
+        356.09000000000003
+      ],
+      "bytes": 65485,
+      "sha256": "644d8de05c6fde8c191aba81451ce72903fc1f147e4b42db6fb6d4469082bae5",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3698000.0,
+        353.028,
+        412400.0,
+        3698400.0,
+        356.09000000000003
+      ],
+      "bytes": 506221,
+      "sha256": "1d637529c7f4398450faee13f7ab5f6ee45659c859ae24b78b295449b4db2830",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3698000,
+      "count": 1222,
+      "bounds": [
+        412000.0,
+        3698000.0,
+        353.028,
+        412400.0,
+        3698400.0,
+        356.09000000000003
+      ],
+      "bytes": 164023,
+      "sha256": "29349b9d264459e805adeced685d38aecb6c5dc4321281c94c8a3d27a93be4b9",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3698400,
+      "count": 91,
+      "bounds": [
+        412000.0,
+        3698400.0,
+        352.29,
+        412400.0,
+        3698800.0,
+        370.733
+      ],
+      "bytes": 35593,
+      "sha256": "0e38d683460dbddb88949d215b41625098bab57d789c164bb1bdcf41ac4d0f3e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3698400.0,
+        352.29,
+        412400.0,
+        3698800.0,
+        370.733
+      ],
+      "bytes": 437235,
+      "sha256": "228f2982d3c6810fe45a5bac1be44042e2566bb56c874aa4f75241e34a720473",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3698400,
+      "count": 782,
+      "bounds": [
+        412000.0,
+        3698400.0,
+        352.29,
+        412400.0,
+        3698800.0,
+        370.733
+      ],
+      "bytes": 105999,
+      "sha256": "520becb6208c55314f722080e9c5bde3f306bc84ca9c64216f5a8250cc1bc072",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412000_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412000,
+      "north": 3698800,
+      "count": 86,
+      "bounds": [
+        412000.0,
+        3698800.0,
+        352.30600000000004,
+        412400.0,
+        3699200.0,
+        355.345
+      ],
+      "bytes": 29046,
+      "sha256": "ce1befd76a9b57887a83d5387a2b997af8eebf43a12e268b64ee9d9749b5bcb1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412000_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412000_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412000,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        412000.0,
+        3698800.0,
+        352.30600000000004,
+        412400.0,
+        3699200.0,
+        355.345
+      ],
+      "bytes": 449965,
+      "sha256": "edb1c7a78c9ed8e937499219628f4894d88e82353d5394cddd340e6588ee7c82",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412000_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412000_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412000,
+      "north": 3698800,
+      "count": 746,
+      "bounds": [
+        412000.0,
+        3698800.0,
+        352.30600000000004,
+        412400.0,
+        3699200.0,
+        355.345
+      ],
+      "bytes": 98575,
+      "sha256": "7c4fdfb97ab41fe0d7571b31353dafc48c52ecb7753cf4d2bc5f873d0d15d013",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412000_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3696000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3696000,
+      "count": 137,
+      "bounds": [
+        412400.0,
+        3696000.0,
+        355.153,
+        412800.0,
+        3696400.0,
+        357.567
+      ],
+      "bytes": 74750,
+      "sha256": "80590baa023567528958e14ad510e7949e5a88d79fc5bbf1a0413764a249d2fe",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3696000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3696000,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3696000.0,
+        355.153,
+        412800.0,
+        3696400.0,
+        357.567
+      ],
+      "bytes": 539113,
+      "sha256": "30d39bd22b10cbbb808f42b42c78f6835cf596a349c8c6523489f601e4695ec0",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3696000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3696000,
+      "count": 740,
+      "bounds": [
+        412400.0,
+        3696000.0,
+        355.153,
+        412800.0,
+        3696400.0,
+        357.567
+      ],
+      "bytes": 100423,
+      "sha256": "8c6e9b5714366bb95a9f365f780e48e523a145bb78e4d7eb87985d4b4aafb994",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3696000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3696400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3696400,
+      "count": 99,
+      "bounds": [
+        412400.0,
+        3696400.0,
+        354.26000000000005,
+        412800.0,
+        3696800.0,
+        356.48400000000004
+      ],
+      "bytes": 59257,
+      "sha256": "8f6edde96214d66d480247adfbfb8ff3450ab260c4bd5fb6d6ac724f87c82248",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3696400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3696400,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3696400.0,
+        354.26000000000005,
+        412800.0,
+        3696800.0,
+        356.48400000000004
+      ],
+      "bytes": 481375,
+      "sha256": "94d7ce880fd6c4244bb71895360adf12df221bf4d40e4b73bc9fe0ad7aa57184",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3696400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3696400,
+      "count": 817,
+      "bounds": [
+        412400.0,
+        3696400.0,
+        354.26000000000005,
+        412800.0,
+        3696800.0,
+        356.48400000000004
+      ],
+      "bytes": 111306,
+      "sha256": "0b9f6892dca2b7259f6817da2effd1ac6d5ebc09f1b40dc5db2689ac6008d89e",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3696400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3696800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3696800,
+      "count": 69,
+      "bounds": [
+        412400.0,
+        3696800.0,
+        350.42600000000004,
+        412800.0,
+        3697200.0,
+        355.814
+      ],
+      "bytes": 39254,
+      "sha256": "f5bd3abaaf6646ad2d5798ebe2eef9fff68bb1152730079587d0c0ecf0324edb",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3696800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3696800,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3696800.0,
+        350.42600000000004,
+        412800.0,
+        3697200.0,
+        355.814
+      ],
+      "bytes": 447837,
+      "sha256": "6b7452234d1dea4e02f1e1e70369fd2befec9a366ef5970721bd80bfd16f660d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3696800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3696800,
+      "count": 711,
+      "bounds": [
+        412400.0,
+        3696800.0,
+        350.42600000000004,
+        412800.0,
+        3697200.0,
+        355.814
+      ],
+      "bytes": 96811,
+      "sha256": "a71f3893e5b4e60c3750de5bf99bdfc05066aeb3d6c5f2d1d33d7bbab3aa266a",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3696800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3697200.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3697200,
+      "count": 53,
+      "bounds": [
+        412400.0,
+        3697200.0,
+        349.00300000000004,
+        412800.0,
+        3697600.0,
+        355.52900000000005
+      ],
+      "bytes": 42578,
+      "sha256": "002b0ebf3d27e909ad17b68618eafb6204562532b21a1c259a0f113f482201e9",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3697200.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3697200,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3697200.0,
+        349.00300000000004,
+        412800.0,
+        3697600.0,
+        355.52900000000005
+      ],
+      "bytes": 431028,
+      "sha256": "5fd176034f57fbce1d0e7cce8c894fef02f4f59c84a8c591ea360f555e86abbf",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3697200.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3697200,
+      "count": 808,
+      "bounds": [
+        412400.0,
+        3697200.0,
+        349.00300000000004,
+        412800.0,
+        3697600.0,
+        355.52900000000005
+      ],
+      "bytes": 110520,
+      "sha256": "9ca42f59ef54449dfbf30d87cd6f0d17b10adfd32d3c5bde1a45febfded7095c",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3697200.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3697600.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3697600,
+      "count": 90,
+      "bounds": [
+        412400.0,
+        3697600.0,
+        353.81100000000004,
+        412800.0,
+        3698000.0,
+        364.71000000000004
+      ],
+      "bytes": 54638,
+      "sha256": "b963af19291266e39ad0beb22437e9411b8e56c9dcabf9f19dd63034d241ffd2",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3697600.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3697600,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3697600.0,
+        353.81100000000004,
+        412800.0,
+        3698000.0,
+        364.71000000000004
+      ],
+      "bytes": 449774,
+      "sha256": "4ebc5096dc8a1fb40767e280c34caa756d8cc644d3b12009a5af9f396e5d247d",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3697600.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3697600,
+      "count": 906,
+      "bounds": [
+        412400.0,
+        3697600.0,
+        353.81100000000004,
+        412800.0,
+        3698000.0,
+        364.71000000000004
+      ],
+      "bytes": 122130,
+      "sha256": "b0a32a72b7de53fe879ebbfcdc290d6b7a03afa20257993bf5742a9e46bf84be",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3697600.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3698000,
+      "count": 99,
+      "bounds": [
+        412400.0,
+        3698000.0,
+        350.538,
+        412800.0,
+        3698400.0,
+        356.56500000000005
+      ],
+      "bytes": 59305,
+      "sha256": "67651559abeb5b8bcb864755b45490de43a6ed5cebbaa2d93e0ba51dc10f1d14",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3698000.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3698000,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3698000.0,
+        350.538,
+        412800.0,
+        3698400.0,
+        356.56500000000005
+      ],
+      "bytes": 461284,
+      "sha256": "edc2f3ac37d8319e6921679a8da2ba8c03cc0d8056c2058bf377627f75f837d4",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3698000,
+      "count": 861,
+      "bounds": [
+        412400.0,
+        3698000.0,
+        350.538,
+        412800.0,
+        3698400.0,
+        356.56500000000005
+      ],
+      "bytes": 116088,
+      "sha256": "e6bc81fd3c939fdf7bd3fc6480480544289a7eb8a18c2f32650fc4cdfadfb4e2",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3698000.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3698400.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3698400,
+      "count": 43,
+      "bounds": [
+        412400.0,
+        3698400.0,
+        353.47,
+        412800.0,
+        3698800.0,
+        369.92
+      ],
+      "bytes": 27217,
+      "sha256": "c4b42282aec30305182baa381a5941e5385b821384b2e256e4d1b7714a907082",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3698400.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3698400,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3698400.0,
+        353.47,
+        412800.0,
+        3698800.0,
+        369.92
+      ],
+      "bytes": 406152,
+      "sha256": "e8156f311d8089f7fc67d41f112d2c333a8ed2bc310a9280fc8cd5dc10f2c3e7",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3698400.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3698400,
+      "count": 713,
+      "bounds": [
+        412400.0,
+        3698400.0,
+        353.47,
+        412800.0,
+        3698800.0,
+        369.92
+      ],
+      "bytes": 95009,
+      "sha256": "d950d8a77a00bda50c2dfb502bc71b28f8b32d8fa6e9bbb01fbbf7d1d525f834",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3698400.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "buildings/412400_3698800.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 412400,
+      "north": 3698800,
+      "count": 42,
+      "bounds": [
+        412400.0,
+        3698800.0,
+        352.199,
+        412800.0,
+        3699200.0,
+        383.47200000000004
+      ],
+      "bytes": 52165,
+      "sha256": "b63235a2d7ff2ab8cf962f27ed645ff131912c209f4ac6e87e34814561a654a1",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/buildings/412400_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "terrain/412400_3698800.city.jsonl.gz",
+      "layer": "terrain",
+      "east": 412400,
+      "north": 3698800,
+      "count": 1,
+      "bounds": [
+        412400.0,
+        3698800.0,
+        352.199,
+        412800.0,
+        3699200.0,
+        383.47200000000004
+      ],
+      "bytes": 427907,
+      "sha256": "503412d9f984d1af27a53bc9bbd51466570f0cd8633eb175045420201d563561",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/terrain/412400_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    },
+    {
+      "file": "vegetation/412400_3698800.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 412400,
+      "north": 3698800,
+      "count": 768,
+      "bounds": [
+        412400.0,
+        3698800.0,
+        352.199,
+        412800.0,
+        3699200.0,
+        383.47200000000004
+      ],
+      "bytes": 100750,
+      "sha256": "85a9a604f5a0c77bd7dacfd33aee1c447f60a7d0cea673d1be46f4791ee593be",
+      "url": "https://raw.githubusercontent.com/EnvironmentalSystemsLab/USA-LOD2/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator/vegetation/412400_3698800.city.jsonl.gz",
+      "sourceBatch": "128_1155"
+    }
+  ]
+}

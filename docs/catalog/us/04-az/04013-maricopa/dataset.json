@@ -134,5 +134,18 @@
     "basemap": "geo/maricopa.json"
   },
   "note": "The county viewer includes 646 completed cells from 8 validated batches. Countywide processing continues.",
-  "coverageFile": "coverage.geojson"
+  "coverageFile": "coverage.geojson",
+  "demonstrator": {
+    "name": "CityJSON files",
+    "city": "Tempe, Arizona",
+    "location": "Tempe, Arizona",
+    "timeZone": "America/Phoenix",
+    "center": [
+      -111.94862421461062,
+      33.41592415224072
+    ],
+    "featuredTile": "411600_3697600",
+    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator",
+    "catalogue": "catalog/us/04-az/04013-maricopa/municipal-demonstrator/catalogue.json"
+  }
 }
