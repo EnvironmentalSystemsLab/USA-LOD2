@@ -12,8 +12,9 @@ Open the [Downloads index](https://es.aap.cornell.edu/USA-LOD2/#downloads) to ch
 
 County previews each include one aligned 500 m cell with buildings, vegetation, and terrain:
 [Albany](https://es.aap.cornell.edu/USA-LOD2/#county=36001&tile=598500_4723500) ·
-[Maricopa](https://es.aap.cornell.edu/USA-LOD2/#county=04013&tile=432500_3698000) ·
 [Tompkins](https://es.aap.cornell.edu/USA-LOD2/#county=36109&tile=376000_4698500&preview=1).
+
+[Explore Tempe in 3D](https://es.aap.cornell.edu/USA-LOD2/#county=04013&tile=413600_3699600) across 753 published 400 m cells. The opening tile shows classified ground cover, including water, open ground and pavement. [Download Maricopa County tiles](https://es.aap.cornell.edu/USA-LOD2/#downloads&county=04013&dataset=county-completed).
 
 
 [Browse the Ithaca tile table](catalog/us/36-ny/36109-tompkins/ithaca/README.md) · [Buildings](catalog/us/36-ny/36109-tompkins/ithaca/buildings/) · [Vegetation](catalog/us/36-ny/36109-tompkins/ithaca/vegetation/) · [Terrain](catalog/us/36-ny/36109-tompkins/ithaca/terrain/)

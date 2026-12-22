@@ -77,21 +77,21 @@
   },
   "assets": [
     {
-      "label": "County preview \u00b7 Buildings",
+      "label": "County sample \u00b7 Buildings",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/buildings/432500_3698000.city.jsonl.gz",
       "bytes": 148961,
       "sha256": "4fcefd7de323dfaef3205dbe078dc5e62bf59ebb2360a54400aa5743fd00f015"
     },
     {
-      "label": "County preview \u00b7 Vegetation",
+      "label": "County sample \u00b7 Vegetation",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/vegetation/432500_3698000.city.jsonl.gz",
       "bytes": 88347,
       "sha256": "6fcb61328ee257894293c2adf1ed1337ca3dcaf381c2bb689883984a27b5d436"
     },
     {
-      "label": "County preview \u00b7 Terrain",
+      "label": "County sample \u00b7 Terrain",
       "format": "CityJSONSeq 2.0 (gzip)",
       "url": "https://es.aap.cornell.edu/USA-LOD2/catalog/us/04-az/04013-maricopa/county-preview/terrain/432500_3698000.city.jsonl.gz",
       "bytes": 369323,
@@ -121,31 +121,18 @@
   ],
   "viewer": {
     "name": "CityJSON files",
-    "city": "Maricopa County completed tiles",
-    "location": "Maricopa County completed tiles",
-    "timeZone": "America/Phoenix",
-    "center": [
-      -111.72429862780787,
-      33.42165787713824
-    ],
-    "featuredTile": "432502_3698108",
-    "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/04-az/04013-maricopa/county-completed",
-    "catalogue": "catalog/us/04-az/04013-maricopa/county-completed/catalogue.json",
-    "basemap": "geo/maricopa.json"
-  },
-  "note": "The county viewer includes 646 completed cells from 8 validated batches. Countywide processing continues.",
-  "coverageFile": "coverage.geojson",
-  "demonstrator": {
-    "name": "CityJSON files",
-    "city": "Tempe, Arizona",
+    "city": "Tempe",
     "location": "Tempe, Arizona",
     "timeZone": "America/Phoenix",
     "center": [
-      -111.97415203800641,
-      33.390472339043
+      -111.9273077113688,
+      33.43412391670937
     ],
-    "featuredTile": "409200_3694800",
+    "featuredTile": "413600_3699600",
     "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator",
-    "catalogue": "catalog/us/04-az/04013-maricopa/municipal-demonstrator/catalogue.json"
-  }
+    "catalogue": "catalog/us/04-az/04013-maricopa/municipal-demonstrator/catalogue.json",
+    "defaultMode": "cover"
+  },
+  "note": "Explore the 753 published Tempe cells in 3D. Maricopa County files are available in County downloads as processing continues.",
+  "coverageFile": "coverage.geojson"
 }

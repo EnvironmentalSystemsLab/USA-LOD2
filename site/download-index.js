@@ -100,7 +100,7 @@ export function downloadIndex({ get, elem, link, entries, counties, states, labe
     }
   }
 
-  function show(geoid, state) {
+  function show(geoid, state, datasetName) {
     request?.abort();
     const requested = counties.get(geoid);
     stateField.value = requested?.id.slice(0, 2) ?? (participating.has(state) ? state : "");
@@ -143,6 +143,8 @@ export function downloadIndex({ get, elem, link, entries, counties, states, labe
       return;
     }
     datasetField.replaceChildren(...catalogues.map(({ title }, index) => new Option(title, String(index))));
+    const index = catalogues.findIndex(({ path }) => path.split("/").at(-2) === datasetName);
+    datasetField.selectedIndex = Math.max(0, index);
     get("data-tiles").hidden = false;
     loadDataset();
   }

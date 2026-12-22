@@ -467,7 +467,8 @@ async function start() {
       picker.replaceChildren(...tiles.map((tile) =>
         new Option(`${tile.id.replace("_", ", ")} · ${format(tile.buildings.count)} buildings`, tile.id)));
       $("city-controls").hidden = grid;
-      const tile = tiles.find((item) => item.id === (requestedTile ?? source.featuredTile)) ?? tiles[0];
+      const tile = tiles.find((item) => item.id === requestedTile)
+        ?? tiles.find((item) => item.id === source.featuredTile) ?? tiles[0];
       if (grid) {
         $("grid-size").textContent = `${tiles[0].size} m tiles`;
         $("grid-zoom-out").disabled = true;
@@ -513,6 +514,7 @@ async function start() {
 
   async function chooseTile(tile, { updateHash = true } = {}) {
     if (!city || !tile) return;
+    const defaultMode = city.active ? undefined : city.source.defaultMode;
     $("tile-picker").open = false;
     $("tooltip").hidden = true;
     hoveredTile = undefined;
@@ -564,7 +566,10 @@ async function start() {
       $("terrain-toggle").hidden = !relief;
       $("elevation-mode").disabled = !relief;
       $("cover-mode").disabled = !relief?.classified;
-      if ((!relief && $("mode").value === "elevation") || (!relief?.classified && $("mode").value === "cover")) {
+      if (defaultMode === "cover" && relief?.classified) {
+        $("mode").value = "cover";
+        updateMode();
+      } else if ((!relief && $("mode").value === "elevation") || (!relief?.classified && $("mode").value === "cover")) {
         $("mode").value = "massing";
         updateMode();
       }
@@ -640,6 +645,11 @@ async function start() {
     if (entry.previewViewer) references.append(
       link("Open county preview in 3D", modelLink(county, entry.previewViewer.featuredTile, true)),
       link("County preview catalog JSON", entry.previewViewer.catalogue));
+    const countyDownloads = entry.downloadCatalogues?.find(({ view }) => !view);
+    if (countyDownloads) {
+      const dataset = countyDownloads.path.split("/").at(-2);
+      references.append(link("County downloads", "#downloads&county=" + county.id + "&dataset=" + dataset));
+    }
     references.append(link("Dataset manifest", entry.path));
     if (entry.license) references.append(link(entry.license, "./data-notice.txt"));
     if (entry.coverageFile) {
@@ -875,7 +885,7 @@ async function start() {
       : nationwide ? "United States" : byState.get(region.value)?.properties.name;
     $("map-description").textContent = nationwide ? "Choose a state to see counties. Markers link directly to data and processing status."
       : !focused ? "Select a county to see its cities and coverage."
-      : selectedEntry?.viewer ? "Choose the city marker to browse 500 m tiles."
+      : selectedEntry?.viewer ? "Choose the city marker to browse " + selectedEntry.viewer.city + " tiles."
       : selectedEntry?.status === "processing" ? "Reconstruction is underway. No tiles are published yet."
       : selectedEntry ? "See county details for available data." : "No data is listed for this county.";
     draw();
@@ -1053,7 +1063,7 @@ async function start() {
       $("coverage").hidden = true;
       $("coverage-nav").setAttribute("aria-current", "false");
       $("grid-nav").disabled = $("model-nav").disabled = !featuredCounty;
-      dataIndex.show(params.get("county"), params.get("state"));
+      dataIndex.show(params.get("county"), params.get("state"), params.get("dataset"));
       return;
     }
     dataIndex.close();
