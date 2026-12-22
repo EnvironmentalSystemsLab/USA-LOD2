@@ -141,10 +141,10 @@
     "location": "Tempe, Arizona",
     "timeZone": "America/Phoenix",
     "center": [
-      -111.94862421461062,
-      33.41592415224072
+      -111.97415203800641,
+      33.390472339043
     ],
-    "featuredTile": "411600_3697600",
+    "featuredTile": "409200_3694800",
     "url": "https://github.com/EnvironmentalSystemsLab/USA-LOD2/tree/main/catalog/us/04-az/04013-maricopa/municipal-demonstrator",
     "catalogue": "catalog/us/04-az/04013-maricopa/municipal-demonstrator/catalogue.json"
   }
